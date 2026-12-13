@@ -484,7 +484,7 @@
 /* 11. From Uiverse.io by Cksunandh (Tooltips/Cksunandh_afraid-snail-51.html) */
 .gal-tip-cksunandh .tooltip-container {
   color: #ffffff;
-  --background: #00a36d;
+  --background: #cc7626;
   position: relative;
   background: var(--background);
   cursor: pointer;
@@ -497,7 +497,7 @@
 }
 
 .gal-tip-cksunandh .tooltip {
-  background-color: #00a36d;
+  background-color: #cc7626;
   position: absolute;
   top: 0;
   left: 50%;
@@ -512,7 +512,7 @@
 }
 
 .gal-tip-cksunandh .tooltip::before {
-  background-color: #00a36d;
+  background-color: #cc7626;
   position: absolute;
   content: "";
   height: 0.6em;

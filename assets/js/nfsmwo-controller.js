@@ -134,7 +134,7 @@
           navigator.clipboard.writeText(link).then(() => {
             const originalText = btnCopyRef.textContent;
             btnCopyRef.textContent = "¡LINK COPIADO!";
-            btnCopyRef.style.background = "#10b981";
+            btnCopyRef.style.background = "#e58f3c";
             btnCopyRef.style.color = "#ffffff";
             setTimeout(() => {
               btnCopyRef.textContent = originalText;

@@ -415,7 +415,7 @@
 
       card.innerHTML = `
         <div class="tuning-car-hero">
-          <img src="${car.image}" alt="${car.name}" loading="lazy" class="tuning-car-img" onerror="this.src='assets/img/bmw-m3-gtr.jpg'">
+          <img src="${car.image}" alt="${car.name}" loading="lazy" class="tuning-car-img" onerror="this.src='assets/img/cars/bmw-m3-gtr.jpg'">
           <div class="tuning-car-overlay"></div>
           <div class="tuning-car-badges">
             <span class="tuning-badge-main">${car.badge || 'COMPETICIÓN'}</span>

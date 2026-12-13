@@ -118,9 +118,9 @@
 .mwo-hud-ping-dot {
   width: 8px;
   height: 8px;
-  background: #10b981;
+  background: #e58f3c;
   border-radius: 50%;
-  box-shadow: 0 0 8px #10b981;
+  box-shadow: 0 0 8px #e58f3c;
   animation: mwoPulse 1.8s infinite;
 }
 

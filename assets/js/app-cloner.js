@@ -1523,7 +1523,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nodesSvg = preset.pts
       .map(
         ([cx, cy, label, lx, ly]) => `
-        <circle cx="${cx}" cy="${cy}" r="5.5" fill="#e8d59a" stroke="#0c0d0f" stroke-width="2.2" />
+        <circle cx="${cx}" cy="${cy}" r="5.5" fill="#ffffff" stroke="#e58f3c" stroke-width="2.4" />
         <text x="${lx}" y="${ly}" fill="#ffffff" font-family="'Barlow Condensed', 'Inter', sans-serif" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="0.04em">${label}</text>
       `
       )
@@ -1576,12 +1576,11 @@ document.addEventListener("DOMContentLoaded", () => {
           <path d="M84 166 L162 152 L226 172" />
         </g>
 
-        <!-- Glowing Cream-Gold Track Route (Outer Halo + Main Path + Center Groove + Interactive Hover Pulse) -->
-        <path d="${preset.d}" fill="none" stroke="rgba(236, 214, 146, 0.24)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="${preset.d}" fill="none" stroke="rgba(248, 232, 180, 0.45)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="${preset.d}" fill="none" stroke="#f5e7bd" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="${preset.d}" fill="none" stroke="#23211a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-        <path class="nfsmw-tac-map-pulse" d="${preset.d}" pathLength="100" fill="none" stroke="#fff6b8" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- White Track Route with Harmonious Warm Orange Silhouette & Hover Pulse -->
+        <path d="${preset.d}" fill="none" stroke="rgba(229, 143, 60, 0.28)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${preset.d}" fill="none" stroke="rgba(224, 130, 42, 0.92)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${preset.d}" fill="none" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="nfsmw-tac-map-pulse" d="${preset.d}" pathLength="100" fill="none" stroke="#f4a34c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
 
         <!-- Checkered Start/Finish Flag -->
         <g transform="translate(${fx - 10}, ${fy - 8})">
@@ -1658,7 +1657,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </g>
             <!-- Mini NFSMW Skull Icon Bottom-Right -->
             <g transform="translate(318, 48)" fill="none" stroke="#090a07" stroke-width="2.2">
-              <path d="M6 18 C2 16 1 9 4 4 C8 0 18 0 22 4 C25 9 24 16 20 18 L20 25 L6 25 Z" fill="rgba(180,194,40,0.35)" />
+              <path d="M6 18 C2 16 1 9 4 4 C8 0 18 0 22 4 C25 9 24 16 20 18 L20 25 L6 25 Z" fill="rgba(229,143,60,0.35)" />
               <circle cx="9.5" cy="12" r="2.6" fill="#090a07" />
               <circle cx="16.5" cy="12" r="2.6" fill="#090a07" />
               <line x1="10" y1="21" x2="10" y2="25" />
@@ -1795,7 +1794,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
           </div>
           <div style="text-align: right;">
-            <div class="stitch-num" style="font-size: 13.5px; font-weight: 800; color: #34d399;">${formatStitchTimeHtml(formatRaceTimeStandard(rec.time))}</div>
+            <div class="stitch-num" style="font-size: 13.5px; font-weight: 800; color: #f2a85a;">${formatStitchTimeHtml(formatRaceTimeStandard(rec.time))}</div>
             <div style="font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted);">${escapeHtml(rec.car)}</div>
           </div>
         </div>
@@ -1937,6 +1936,21 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof desktopBannerMql.addEventListener === "function") {
     desktopBannerMql.addEventListener("change", syncResponsiveBannerMedia);
   }
+
+  function ensureCinematicVideosPlaying() {
+    document.querySelectorAll("video.hero-bg-video, video.mw-cinematic-video, video.section-bg-video").forEach((vid) => {
+      vid.muted = true;
+      vid.defaultMuted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      if (vid.paused) {
+        const p = vid.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      }
+    });
+  }
+  ensureCinematicVideosPlaying();
+  window.addEventListener("pageshow", ensureCinematicVideosPlaying);
 
   if (nfsHeroBanner) {
     nfsHeroBanner.addEventListener("mousemove", (e) => {
@@ -2202,7 +2216,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { bg: "linear-gradient(135deg, #2e1065, #09080e)", border: "rgba(168, 85, 247, 0.4)", text: "#c084fc" },
       { bg: "linear-gradient(135deg, #1e293b, #0f172a)", border: "rgba(56, 189, 248, 0.4)", text: "#38bdf8" },
       { bg: "linear-gradient(135deg, #431407, #180a06)", border: "rgba(255, 123, 0, 0.4)", text: "#fb923c" },
-      { bg: "linear-gradient(135deg, #064e3b, #022c22)", border: "rgba(52, 211, 153, 0.4)", text: "#34d399" },
+      { bg: "linear-gradient(135deg, #4a250a, #241205)", border: "rgba(242, 168, 90, 0.4)", text: "#f2a85a" },
       { bg: "linear-gradient(135deg, #18181b, #27272a)", border: "rgba(255, 255, 255, 0.2)", text: "#ffffff" },
       { bg: "linear-gradient(135deg, #312e81, #1e1b4b)", border: "rgba(129, 140, 248, 0.4)", text: "#818cf8" }
     ];
@@ -2248,7 +2262,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const known = KNOWN_DRIVERS_MAP[dKey] || { country: "ES // SPAIN", team: "Rockport Racing", setup: "Junkman Stage 3" };
         const rowMs = row.timeMs || parseTimeToMs(row.time);
         let deltaText = "● LÍDER WR";
-        let deltaColor = "#34d399";
+        let deltaColor = "#f2a85a";
         if (rankNum > 1 && top1Ms && rowMs && rowMs >= top1Ms) {
           deltaText = `+${((rowMs - top1Ms) / 1000).toFixed(3)}s`;
           deltaColor = rankNum === 2 ? "#e2e8f0" : rankNum === 3 ? "#fdba74" : "#fbbf24";
@@ -2505,6 +2519,20 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================================================
   // 4.5 SALÓN DE LA FAMA (#view-spotlight) & GLOBAL TELEMETRY AGGREGATOR
   // ==========================================================================
+  // Canonical Universal Motorsport Ranking comparator used across all Top Ranked tabs:
+  // 1. P1 (World Records) -> 2. P2 (Silver) -> 3. P3 (Bronze) -> 4. Best Pos -> 5. P4 -> 6. P5 -> 7. FIA Points -> 8. Entries -> 9. Name
+  function compareHallOfFameDrivers(a, b) {
+    if (b.wrs !== a.wrs) return b.wrs - a.wrs;
+    if (b.silver !== a.silver) return b.silver - a.silver;
+    if (b.bronze !== a.bronze) return b.bronze - a.bronze;
+    if ((a.bestPos || 999) !== (b.bestPos || 999)) return (a.bestPos || 999) - (b.bestPos || 999);
+    if ((b.p4 || 0) !== (a.p4 || 0)) return (b.p4 || 0) - (a.p4 || 0);
+    if ((b.p5 || 0) !== (a.p5 || 0)) return (b.p5 || 0) - (a.p5 || 0);
+    if ((b.points || 0) !== (a.points || 0)) return (b.points || 0) - (a.points || 0);
+    if ((b.entries || 0) !== (a.entries || 0)) return (b.entries || 0) - (a.entries || 0);
+    return a.name.localeCompare(b.name);
+  }
+
   function buildGlobalDriversDatabase(filterDiscipline) {
     const driverMap = {};
     const routeTypeMap = {};
@@ -2687,15 +2715,23 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (d.bestPos <= 5) {
         d.tierKey = "top5";
         d.tierLabel = "TOP 5 CONTENDER";
-        d.tierColor = "#34d399";
+        d.tierColor = "#f2a85a";
       } else {
         d.tierKey = "track";
         d.tierLabel = "TRACK SPECIALIST";
         d.tierColor = "#94a3b8";
       }
       d.records.sort((a, b) => a.rank - b.rank || a.route.localeCompare(b.route));
+      d.uniqueRoutesCount = new Set(d.records.map((r) => r.route).filter(Boolean)).size;
+      d.top5Count = (d.wrs || 0) + (d.silver || 0) + (d.bronze || 0) + (d.p4 || 0) + (d.p5 || 0);
       return d;
-    });
+    }).filter((d) => (d.entries > 0 || d.records.length > 0 || d.points > 0 || d.wrs > 0))
+      .sort(compareHallOfFameDrivers)
+      .map((d, idx, arr) => {
+        d.realRank = idx + 1;
+        d.disciplineTotal = arr.length;
+        return d;
+      });
   }
 
   const hofState = {
@@ -2704,12 +2740,383 @@ document.addEventListener("DOMContentLoaded", () => {
     epoch: "all",
     search: "",
     car: "all",
-    tier: "all"
+    tier: "all",
+    selectedProfileDriver: "",
+    lastRenderedList: [],
+    lastDiscipline: "global"
   };
+
+  function getHofDisciplineMeta(discKey, isEn) {
+    if (discKey === "Circuito") {
+      return {
+        key: "Circuito",
+        label: "TOP CIRCUIT",
+        shortLabel: isEn ? "CIRCUIT" : "CIRCUITO",
+        totalTracks: allRoutes.filter((r) => r.type === "Circuito").length || 29
+      };
+    }
+    if (discKey === "Sprint") {
+      return {
+        key: "Sprint",
+        label: "TOP SPRINT",
+        shortLabel: "SPRINT",
+        totalTracks: allRoutes.filter((r) => r.type === "Sprint").length || 46
+      };
+    }
+    if (discKey === "Drag") {
+      return {
+        key: "Drag",
+        label: "TOP DRAG",
+        shortLabel: "DRAG",
+        totalTracks: allRoutes.filter((r) => r.type === "Drag").length || 11
+      };
+    }
+    return {
+      key: "global",
+      label: "TOP GLOBAL",
+      shortLabel: "GLOBAL",
+      totalTracks: allRoutes.length || 86
+    };
+  }
+
+  function formatHofCategoryTag(catKey, isEn) {
+    const map = {
+      junkman_single: "JUNKMAN SINGLE",
+      junkman_fast: "JUNKMAN FAST LAP",
+      bmw_single: "BMW M3 SINGLE",
+      bmw_fast: "BMW M3 FAST LAP",
+      junkman: "JUNKMAN",
+      bmw: "BMW M3 GTR"
+    };
+    return map[catKey] || String(catKey || (isEn ? "VERIFIED" : "VERIFICADO")).toUpperCase();
+  }
+
+  function renderHofDriverSpotlightBanner(filteredList, rankedDrivers, activeDiscipline, totalTracks, activeLeaderMaxPts, isEn) {
+    const bannerEl = document.getElementById("hof-driver-spotlight-banner");
+    if (!bannerEl) return;
+
+    const searchQuery = String(hofState.search || "").trim();
+    if (!searchQuery) {
+      hofState.selectedProfileDriver = "";
+      bannerEl.hidden = true;
+      bannerEl.innerHTML = "";
+      return;
+    }
+
+    // Bind delegated controls once
+    if (!bannerEl.dataset.bound) {
+      bannerEl.dataset.bound = "true";
+      bannerEl.addEventListener("click", (e) => {
+        const jumpBtn = e.target.closest("[data-hof-jump-discipline]");
+        if (jumpBtn) {
+          const targetDisc = jumpBtn.dataset.hofJumpDiscipline || "global";
+          hofState.discipline = targetDisc;
+          document.querySelectorAll("[data-hof-discipline]").forEach((b) => {
+            b.classList.toggle("is-active", (b.dataset.hofDiscipline || "global") === targetDisc);
+          });
+          renderHallOfFameView();
+          return;
+        }
+
+        const selectBtn = e.target.closest("[data-hof-select-profile]");
+        if (selectBtn) {
+          hofState.selectedProfileDriver = selectBtn.dataset.hofSelectProfile || "";
+          renderHallOfFameView();
+          return;
+        }
+
+        const clearBtn = e.target.closest("[data-hof-clear-search]");
+        if (clearBtn) {
+          hofState.search = "";
+          hofState.selectedProfileDriver = "";
+          const searchInput = document.getElementById("hof-driver-search");
+          if (searchInput) {
+            searchInput.value = "";
+            searchInput.focus();
+          }
+          renderHallOfFameView();
+        }
+      });
+    }
+
+    // Build cross-discipline databases so we show true ranks across Global, Circuit, Sprint & Drag
+    const disciplineDatabases = {
+      global: activeDiscipline === "global" ? rankedDrivers : buildGlobalDriversDatabase("global"),
+      Circuito: activeDiscipline === "Circuito" ? rankedDrivers : buildGlobalDriversDatabase("Circuito"),
+      Sprint: activeDiscipline === "Sprint" ? rankedDrivers : buildGlobalDriversDatabase("Sprint"),
+      Drag: activeDiscipline === "Drag" ? rankedDrivers : buildGlobalDriversDatabase("Drag")
+    };
+
+    const qLower = searchQuery.toLowerCase();
+    let candidates = filteredList;
+    if (!candidates || candidates.length === 0) {
+      // Fallback to Global match when driver exists globally but has no times in the active tab (e.g. Top Drag)
+      candidates = disciplineDatabases.global.filter((d) =>
+        d.name.toLowerCase().includes(qLower) ||
+        d.team.toLowerCase().includes(qLower) ||
+        d.country.toLowerCase().includes(qLower) ||
+        d.signatureCar.toLowerCase().includes(qLower) ||
+        (d.device && d.device.toLowerCase().includes(qLower))
+      );
+    }
+
+    if (!candidates || candidates.length === 0) {
+      bannerEl.hidden = true;
+      bannerEl.innerHTML = "";
+      return;
+    }
+
+    // Pick spotlighted driver (honor user chip selection, else exact match -> startsWith -> highest ranked)
+    let chosen = null;
+    if (hofState.selectedProfileDriver) {
+      const selLower = hofState.selectedProfileDriver.toLowerCase();
+      chosen = candidates.find((d) => d.name.toLowerCase() === selLower) || null;
+    }
+    if (!chosen) {
+      chosen =
+        candidates.find((d) => d.name.toLowerCase() === qLower) ||
+        candidates.find((d) => d.name.toLowerCase().startsWith(qLower)) ||
+        candidates[0];
+    }
+
+    const driverKeyLower = chosen.name.toLowerCase();
+    const findIn = (arr) => arr.find((d) => d.name.toLowerCase() === driverKeyLower) || null;
+
+    const statsByDisc = {
+      global: findIn(disciplineDatabases.global),
+      Circuito: findIn(disciplineDatabases.Circuito),
+      Sprint: findIn(disciplineDatabases.Sprint),
+      Drag: findIn(disciplineDatabases.Drag)
+    };
+
+    const activeStats = statsByDisc[activeDiscipline] || null;
+    const baseDriver = activeStats || statsByDisc.global || chosen;
+    const activeMeta = getHofDisciplineMeta(activeDiscipline, isEn);
+    const activeTotalPilots = (disciplineDatabases[activeDiscipline] || []).length;
+
+    const isRankedInActive = Boolean(activeStats && activeStats.realRank);
+    const activeRankNum = isRankedInActive ? activeStats.realRank : null;
+    const activeRankDisplay = isRankedInActive ? `#${String(activeRankNum).padStart(2, "0")}` : (isEn ? "N/R" : "S/R");
+    const activePercentile = isRankedInActive && activeTotalPilots > 0
+      ? Math.max(1, Math.ceil((activeRankNum / activeTotalPilots) * 100))
+      : null;
+
+    const activeWrs = activeStats ? (activeStats.wrs || 0) : 0;
+    const activeSilver = activeStats ? (activeStats.silver || 0) : 0;
+    const activeBronze = activeStats ? (activeStats.bronze || 0) : 0;
+    const activePodiums = activeStats ? (activeStats.totalPodiums || 0) : 0;
+    const activePoints = activeStats ? Math.round(activeStats.points || 0) : 0;
+    const activeBestPos = activeStats && activeStats.bestPos < 999 ? `P${activeStats.bestPos}` : "--";
+    const activeTop5 = activeStats ? (activeStats.top5Count || 0) : 0;
+    const activeEntries = activeStats ? (activeStats.entries || 0) : 0;
+    const activeUniqueRoutes = activeStats ? (activeStats.uniqueRoutesCount || 0) : 0;
+    const activePtsPct = activeStats
+      ? Math.min(100, Math.max(activePoints > 0 ? 4 : 0, Math.round(((activeStats.points || 0) / Math.max(1, activeLeaderMaxPts)) * 100)))
+      : 0;
+
+    const devIcon = baseDriver.device && baseDriver.device.toLowerCase().includes("teclado")
+      ? "⌨"
+      : baseDriver.device && baseDriver.device.toLowerCase().includes("volante")
+      ? "☸"
+      : "🎮";
+
+    // Optional multi-match quick switcher chips (up to 6 matched pilots)
+    let switcherHtml = "";
+    if (candidates.length > 1) {
+      const chipItems = candidates.slice(0, 6).map((c) => {
+        const isSelected = c.name.toLowerCase() === driverKeyLower;
+        const cRank = c.realRank ? `#${String(c.realRank).padStart(2, "0")}` : "--";
+        return `
+          <button type="button" class="hof-match-chip ${isSelected ? "is-active" : ""}" data-hof-select-profile="${escapeHtml(c.name)}">
+            <span class="hof-match-chip-rank">${cRank}</span>
+            <span>${escapeHtml(c.name)}</span>
+          </button>
+        `;
+      }).join("");
+      switcherHtml = `
+        <div class="hof-profile-matches-bar">
+          <span class="hof-profile-matches-label">${isEn ? `MATCHED DRIVERS (${candidates.length})` : `PILOTOS COINCIDENTES (${candidates.length})`}</span>
+          <div class="hof-profile-matches-chips">${chipItems}</div>
+        </div>
+      `;
+    }
+
+    // 4-Discipline Cross-Ranking Matrix Cards
+    const discOrder = ["global", "Circuito", "Sprint", "Drag"];
+    const discCardsHtml = discOrder.map((discKey) => {
+      const meta = getHofDisciplineMeta(discKey, isEn);
+      const dData = statsByDisc[discKey];
+      const discTotal = (disciplineDatabases[discKey] || []).length;
+      const isCurrent = discKey === activeDiscipline;
+      const isRanked = Boolean(dData && dData.realRank);
+      const rankText = isRanked ? `#${String(dData.realRank).padStart(2, "0")}` : "--";
+      const rankTierClass = isRanked && dData.realRank === 1
+        ? "is-rank-1"
+        : isRanked && dData.realRank === 2
+        ? "is-rank-2"
+        : isRanked && dData.realRank === 3
+        ? "is-rank-3"
+        : "";
+      const summaryText = isRanked
+        ? `${dData.wrs} WR · ${Math.round(dData.points).toLocaleString()} PTS`
+        : (isEn ? "No records yet" : "Sin registros");
+
+      return `
+        <button type="button" class="hof-disc-rank-card ${isCurrent ? "is-active" : ""} ${!isRanked ? "is-unranked" : ""} ${rankTierClass}" data-hof-jump-discipline="${meta.key}" aria-pressed="${isCurrent ? "true" : "false"}">
+          <div class="hof-disc-card-top">
+            <span class="hof-disc-card-label">${meta.label}</span>
+            ${isCurrent ? `<span class="hof-disc-card-active-tag">${isEn ? "ACTIVE" : "ACTUAL"}</span>` : ""}
+          </div>
+          <div class="hof-disc-card-rank-row">
+            <span class="hof-disc-card-rank">${rankText}</span>
+            <span class="hof-disc-card-of">${isRanked ? `/ ${discTotal}` : ""}</span>
+          </div>
+          <div class="hof-disc-card-meta">${summaryText}</div>
+        </button>
+      `;
+    }).join("");
+
+    // Best 3 highlighted records in the active discipline
+    let topRunsHtml = "";
+    if (activeStats && activeStats.records && activeStats.records.length > 0) {
+      const top3Runs = activeStats.records.slice(0, 3);
+      topRunsHtml = `
+        <div class="hof-profile-runs-wrap">
+          <div class="hof-profile-subbar">
+            <span>${isEn ? `TOP VERIFIED RUNS IN ${activeMeta.label}` : `MEJORES TIEMPOS VERIFICADOS EN ${activeMeta.label}`}</span>
+            <span>${activeUniqueRoutes} / ${totalTracks} ${isEn ? "TRACKS COVERED" : "PISTAS CUBIERTAS"}</span>
+          </div>
+          <div class="hof-profile-runs-grid">
+            ${top3Runs.map((rec) => `
+              <div class="hof-profile-run-card ${rec.rank === 1 ? "is-wr" : ""}">
+                <div class="hof-run-card-head">
+                  <span class="hof-run-rank-badge ${rec.rank === 1 ? "p1" : rec.rank === 2 ? "p2" : rec.rank === 3 ? "p3" : ""}">P${rec.rank}${rec.rank === 1 ? " WR" : ""}</span>
+                  <span class="hof-run-cat">${escapeHtml(formatHofCategoryTag(rec.category, isEn))}</span>
+                </div>
+                <div class="hof-run-route">${escapeHtml(rec.route)}</div>
+                <div class="hof-run-foot">
+                  <span class="hof-run-time">${escapeHtml(rec.time || "--:--.--")}</span>
+                  <span class="hof-run-car">${escapeHtml(rec.car || baseDriver.signatureCar)}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    } else if (!isRankedInActive) {
+      topRunsHtml = `
+        <div class="hof-profile-unranked-note">
+          ${isEn
+            ? `${escapeHtml(baseDriver.name)} does not have verified times in ${activeMeta.label} yet. Click any ranked discipline card above to inspect their verified records.`
+            : `${escapeHtml(baseDriver.name)} aún no registra tiempos verificados en ${activeMeta.label}. Selecciona otra modalidad arriba para explorar sus récords.`}
+        </div>
+      `;
+    }
+
+    const activeRankHeroClass = activeRankNum === 1
+      ? "is-rank-1"
+      : activeRankNum === 2
+      ? "is-rank-2"
+      : activeRankNum === 3
+      ? "is-rank-3"
+      : !isRankedInActive
+      ? "is-unranked"
+      : "";
+
+    bannerEl.hidden = false;
+    bannerEl.innerHTML = `
+      ${switcherHtml}
+      <div class="hof-profile-card-shell">
+        <div class="hof-profile-hero">
+          <div class="hof-profile-rank-hero ${activeRankHeroClass}">
+            <span class="hof-profile-rank-eyebrow">${activeMeta.label}</span>
+            <div class="hof-profile-rank-number-row">
+              <span class="hof-profile-rank-big">${activeRankDisplay}</span>
+              ${isRankedInActive ? `<span class="hof-profile-rank-total">/ ${activeTotalPilots}</span>` : ""}
+            </div>
+            <span class="hof-profile-rank-sub">
+              ${isRankedInActive
+                ? (isEn ? `OFFICIAL STANDING · TOP ${activePercentile}%` : `POSICIÓN OFICIAL · TOP ${activePercentile}%`)
+                : (isEn ? "UNRANKED IN THIS TAB" : "SIN CLASIFICAR EN ESTA PESTAÑA")}
+            </span>
+          </div>
+
+          <div class="hof-profile-identity">
+            <div class="hof-profile-name-row">
+              <h3 class="hof-profile-name">${escapeHtml(baseDriver.name)}</h3>
+              <span class="v7-tier-pill tier-${baseDriver.tierKey}">${escapeHtml(baseDriver.tierLabel)}</span>
+            </div>
+            <div class="hof-profile-meta-pills">
+              <span class="hof-profile-meta-pill">🏎 ${escapeHtml(baseDriver.signatureCar)}</span>
+              <span class="hof-profile-meta-pill">${devIcon} ${escapeHtml((baseDriver.device || "DualSense").toUpperCase())}</span>
+              <span class="hof-profile-meta-pill">${escapeHtml(baseDriver.team || "Rockport Speed Labs")} · ${escapeHtml(baseDriver.country || "ROCKPORT")}</span>
+            </div>
+          </div>
+
+          <div class="hof-profile-actions">
+            <button type="button" class="hof-profile-cta-primary" data-open-pilot="${escapeHtml(baseDriver.name)}">
+              <span>${isEn ? "FULL TELEMETRY DOSSIER" : "VER EXPEDIENTE COMPLETO"}</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="hof-profile-cta-ghost" data-hof-clear-search="true">
+              <span>${isEn ? "CLEAR FILTER" : "LIMPIAR FILTRO"}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hof-profile-disciplines-wrap">
+          <div class="hof-profile-subbar">
+            <span>${isEn ? "CROSS-DISCIPLINE STANDINGS" : "POSICIÓN ACTUAL POR MODALIDAD"}</span>
+            <span>${isEn ? "CLICK A DISCIPLINE TO SWITCH VIEW" : "HAZ CLIC EN UNA MODALIDAD PARA CAMBIAR"}</span>
+          </div>
+          <div class="hof-profile-disciplines">
+            ${discCardsHtml}
+          </div>
+        </div>
+
+        <div class="hof-profile-kpi-banner">
+          <div class="hof-profile-subbar">
+            <span>${isEn ? `TELEMETRY HIGHLIGHTS // ${activeMeta.label}` : `ESTADÍSTICAS DESTACADAS // ${activeMeta.label}`}</span>
+            <span class="hof-profile-live-badge"><span class="hof-live-dot"></span>FIREBASE LIVE</span>
+          </div>
+          <div class="hof-profile-kpi-grid">
+            <div class="hof-kpi-stat ${activeWrs > 0 ? "is-accent" : ""}">
+              <div class="hof-kpi-value">${activeWrs}</div>
+              <div class="hof-kpi-label">${isEn ? "WORLD RECORDS (P1)" : "RÉCORDS MUNDIALES (P1)"}</div>
+              <div class="hof-kpi-sub">${isEn ? "1st Place Crown" : "Primeros Lugares"}</div>
+            </div>
+            <div class="hof-kpi-stat">
+              <div class="hof-kpi-value">${activePodiums}</div>
+              <div class="hof-kpi-label">${isEn ? "TOTAL PODIUMS" : "PODIOS TOTALES"}</div>
+              <div class="hof-kpi-sub">P2: ${activeSilver} · P3: ${activeBronze}</div>
+            </div>
+            <div class="hof-kpi-stat">
+              <div class="hof-kpi-value">${activePoints.toLocaleString()}</div>
+              <div class="hof-kpi-label">${isEn ? "FIA POINTS" : "PUNTOS FIA"}</div>
+              <div class="hof-kpi-bar"><span style="width: ${activePtsPct}%;"></span></div>
+              <div class="hof-kpi-sub">${activePtsPct}% ${isEn ? "vs #01 Leader" : "vs Líder #01"}</div>
+            </div>
+            <div class="hof-kpi-stat">
+              <div class="hof-kpi-value">${activeBestPos}</div>
+              <div class="hof-kpi-label">${isEn ? "BEST POSITION" : "MEJOR POSICIÓN"}</div>
+              <div class="hof-kpi-sub">TOP 5: ${activeTop5}</div>
+            </div>
+            <div class="hof-kpi-stat">
+              <div class="hof-kpi-value">${activeEntries}</div>
+              <div class="hof-kpi-label">${isEn ? "VERIFIED TIMES" : "TIEMPOS VERIFICADOS"}</div>
+              <div class="hof-kpi-sub">${activeUniqueRoutes} / ${totalTracks} ${isEn ? "Tracks" : "Pistas"}</div>
+            </div>
+          </div>
+        </div>
+
+        ${topRunsHtml}
+      </div>
+    `;
+  }
 
   function renderHallOfFameView() {
     const discipline = hofState.discipline || "global";
-    const drivers = buildGlobalDriversDatabase(discipline);
+    const rankedDrivers = buildGlobalDriversDatabase(discipline);
 
     const totalTracks = discipline === "Circuito"
       ? (allRoutes.filter(r => r.type === "Circuito").length || 29)
@@ -2736,7 +3143,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Populate Vehicle Dropdown
     const carSelect = document.getElementById("hof-car-filter");
     if (carSelect && carSelect.options.length <= 1) {
-      const distinctCars = Array.from(new Set(drivers.map(d => d.signatureCar).filter(Boolean))).sort();
+      const distinctCars = Array.from(new Set(rankedDrivers.map(d => d.signatureCar).filter(Boolean))).sort();
       distinctCars.forEach(c => {
         const opt = document.createElement("option");
         opt.value = c;
@@ -2745,12 +3152,11 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Filter & Sort Main Hall of Fame Table
+    // Filter Main Hall of Fame Table WITHOUT overwriting each driver's realRank
     const hofTbody = document.getElementById("hof-main-tbody");
     if (!hofTbody) return;
 
-    // Filter drivers
-    let list = drivers.filter((d) => {
+    const list = rankedDrivers.filter((d) => {
       if (hofState.tier !== "all" && d.tierKey !== hofState.tier) return false;
       if (hofState.car !== "all" && d.signatureCar !== hofState.car) return false;
       if (hofState.search) {
@@ -2763,30 +3169,11 @@ document.addEventListener("DOMContentLoaded", () => {
           (d.device && d.device.toLowerCase().includes(q));
         if (!match) return false;
       }
-      return (d.entries > 0 || d.records.length > 0 || d.points > 0 || d.wrs > 0);
+      return true;
     });
 
-    // Comprehensive Universal Motorsport Ranking:
-    // 1. Podios: 1er Lugar (Récords Mundiales)
-    // 2. Podios: 2do Lugar (Platas)
-    // 3. Podios: 3er Lugar (Bronces)
-    // 4. Mejor posición registrada en leaderboard (P4 < P5 < P6...)
-    // 5. Conteo de 4tos lugares
-    // 6. Conteo de 5tos lugares
-    // 7. Puntos FIA acumulados
-    // 8. Mayor cantidad de participaciones/rutas registradas
-    // 9. Desempate alfabético
-    list.sort((a, b) => {
-      if (b.wrs !== a.wrs) return b.wrs - a.wrs;
-      if (b.silver !== a.silver) return b.silver - a.silver;
-      if (b.bronze !== a.bronze) return b.bronze - a.bronze;
-      if ((a.bestPos || 999) !== (b.bestPos || 999)) return (a.bestPos || 999) - (b.bestPos || 999);
-      if ((b.p4 || 0) !== (a.p4 || 0)) return (b.p4 || 0) - (a.p4 || 0);
-      if ((b.p5 || 0) !== (a.p5 || 0)) return (b.p5 || 0) - (a.p5 || 0);
-      if ((b.points || 0) !== (a.points || 0)) return (b.points || 0) - (a.points || 0);
-      if ((b.entries || 0) !== (a.entries || 0)) return (b.entries || 0) - (a.entries || 0);
-      return a.name.localeCompare(b.name);
-    });
+    hofState.lastRenderedList = list;
+    hofState.lastDiscipline = discipline;
 
     const isEn = (typeof window !== "undefined" && window.getCurrentLanguage ? window.getCurrentLanguage() : "en") === "en";
 
@@ -2797,7 +3184,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const leaderNameEl = document.getElementById("hof-hud-leader-name");
     const leaderSubEl = document.getElementById("hof-hud-leader-sub");
 
-    if (totalDriversEl) totalDriversEl.textContent = `${list.length} ${isEn ? "Active Drivers" : "Pilotos Activos"}`;
+    if (totalDriversEl) totalDriversEl.textContent = `${rankedDrivers.length} ${isEn ? "Active Drivers" : "Pilotos Activos"}`;
     if (totalRoutesEl) {
       if (discipline === "Circuito") totalRoutesEl.textContent = isEn ? "29 Homologated Circuits" : "29 Circuitos Homologados";
       else if (discipline === "Sprint") totalRoutesEl.textContent = isEn ? "46 Sprint Routes" : "46 Rutas Sprint";
@@ -2807,7 +3194,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (syncStatusEl) {
       syncStatusEl.innerHTML = `<span class="hof-live-dot"></span>${isEn ? "LIVE 128Hz ✓" : "EN VIVO 128Hz ✓"}`;
     }
-    const leader = list[0];
+    const leader = rankedDrivers[0];
     if (leaderNameEl && leader) {
       leaderNameEl.textContent = `${leader.name} (${leader.wrs > 0 ? leader.wrs + ' WRs' : Math.round(leader.points) + ' pts'})`;
     }
@@ -2815,9 +3202,9 @@ document.addEventListener("DOMContentLoaded", () => {
       leaderSubEl.textContent = `${leader.country} • ${leader.team || 'Apex Motorsports'}`;
     }
 
-    const maxPts = list.length > 0 ? Math.max(1, list[0].points || 1) : 1;
+    const maxPts = rankedDrivers.length > 0 ? Math.max(1, rankedDrivers[0].points || 1) : 1;
 
-    // Render Table Rows
+    // Render Table Rows using true discipline realRank
     if (list.length === 0) {
       hofTbody.innerHTML = `
         <tr>
@@ -2829,7 +3216,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       hofTbody.innerHTML = list
         .map((d, index) => {
-          const rankNum = index + 1;
+          const rankNum = d.realRank || (index + 1);
           const rankClass = rankNum === 1 ? "v7-hof-rank-1" : rankNum === 2 ? "v7-hof-rank-2" : rankNum === 3 ? "v7-hof-rank-3" : "v7-hof-rank-rest";
           const devIcon = d.device && d.device.toLowerCase().includes("teclado") ? "⌨" : d.device && d.device.toLowerCase().includes("volante") ? "☸" : "🎮";
           const ptsPct = Math.min(100, Math.max(4, Math.round(((d.points || 0) / maxPts) * 100)));
@@ -2879,8 +3266,6 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
           }
 
-          const initials = d.name.slice(0, 2).toUpperCase();
-
           return `
             <tr class="${rankNum === 1 ? 'lb-row-rank-1' : rankNum === 2 ? 'lb-row-rank-2' : rankNum === 3 ? 'lb-row-rank-3' : 'lb-row-rank-rest'}" data-open-pilot="${escapeHtml(d.name)}" style="cursor: pointer;" title="${isEn ? 'View Telemetry Dossier of' : 'Ver Expediente de Telemetría de'} ${escapeHtml(d.name)}">
               <td style="text-align: center;">
@@ -2923,16 +3308,21 @@ document.addEventListener("DOMContentLoaded", () => {
         .join("");
     }
 
-    // CSV Export Handler
+    // Render Pro Driver Profile & Large-Number Stats Banner beneath the table when searching
+    renderHofDriverSpotlightBanner(list, rankedDrivers, discipline, totalTracks, maxPts, isEn);
+
+    // CSV Export Handler (dynamically exports latest filtered view with true realRank)
     const btnCsv = document.getElementById("btn-hof-export-csv");
     if (btnCsv && !btnCsv.dataset.bound) {
       btnCsv.dataset.bound = "true";
       btnCsv.addEventListener("click", () => {
+        const exportList = hofState.lastRenderedList || [];
+        const exportDisc = hofState.lastDiscipline || "global";
         const csvRows = [
           ["Rank", "Piloto", "Escuderia", "Pais", "WRs (P1)", "Segundos (P2)", "Terceros (P3)", "Mejor Puesto", "Puntos FIA", "Rutas Auditadas", "Dispositivo", "Vehiculo Insignia", "Rango de Honor"]
         ];
-        list.forEach((d, idx) => {
-          const rankNum = idx + 1;
+        exportList.forEach((d, idx) => {
+          const rankNum = d.realRank || (idx + 1);
           csvRows.push([
             rankNum,
             `"${(d.name || "").replace(/"/g, '""')}"`,
@@ -2953,7 +3343,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const encodedUri = encodeURI(csvContent);
         const link = document.createElement("a");
         link.setAttribute("href", encodedUri);
-        link.setAttribute("download", `Rockport_SalondeFama_${discipline}_${new Date().toISOString().slice(0, 10)}.csv`);
+        link.setAttribute("download", `Rockport_SalondeFama_${exportDisc}_${new Date().toISOString().slice(0, 10)}.csv`);
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -2963,8 +3353,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getDriverAvatarBg(name) {
     const colors = [
-      "#3b82f6", "#10b981", "#8b5cf6", "#f59e0b", "#ec4899",
-      "#06b6d4", "#6366f1", "#14b8a6", "#f97316", "#84cc16"
+      "#3b82f6", "#e58f3c", "#8b5cf6", "#f59e0b", "#ec4899",
+      "#06b6d4", "#6366f1", "#14b8a6", "#f97316", "#e89643"
     ];
     let hash = 0;
     for (let i = 0; i < (name || "").length; i++) {
@@ -3030,179 +3420,23 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ============================================================================
-  // DYNAMIC BROWSER TAB NOTIFICATION & FAVICON EFFECTS (Abrir y Cerrar Pestaña)
+  // DYNAMIC BROWSER TAB TITLE & FAVICON (Keep Tab Clean: Logo + Site Name Only)
   // ============================================================================
   function initDynamicTabEffects() {
-    const originalTitle = document.title || "Need for Speed Most Wanted (2005) - Rockport World Records";
-    let originalFavicon = "assets/img/favicon.svg";
-    const faviconLink = document.querySelector("link[rel*='icon']");
-    if (faviconLink && faviconLink.href) {
-      originalFavicon = faviconLink.href;
-    }
-
-    let awayInterval = null;
-    let welcomeTimeout = null;
-
-    function createDynamicFavicon(type) {
-      try {
-        const canvas = document.createElement("canvas");
-        canvas.width = 32;
-        canvas.height = 32;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return null;
-
-        if (type === "alert") {
-          ctx.fillStyle = "#0a0a0e";
-          ctx.beginPath();
-          ctx.arc(16, 16, 15, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.strokeStyle = "#ff7b00";
-          ctx.lineWidth = 3;
-          ctx.stroke();
-
-          ctx.fillStyle = "#ff7b00";
-          ctx.font = "bold 18px 'Inter', sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("!", 16, 16);
-        } else if (type === "welcome") {
-          ctx.fillStyle = "#064e3b";
-          ctx.beginPath();
-          ctx.arc(16, 16, 15, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.strokeStyle = "#10b981";
-          ctx.lineWidth = 3;
-          ctx.stroke();
-
-          ctx.fillStyle = "#34d399";
-          ctx.font = "bold 16px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("✓", 16, 16);
-        }
-        return canvas.toDataURL("image/png");
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function setFavicon(url) {
-      if (!url) return;
-      let links = document.querySelectorAll("link[rel*='icon']");
-      if (!links || links.length === 0) {
-        const link = document.createElement("link");
-        link.rel = "icon";
-        link.href = url;
-        document.head.appendChild(link);
-      } else {
-        links.forEach(l => l.href = url);
-      }
-    }
-
-    function getContextualTitle() {
-      const isEn = (typeof window !== "undefined" && window.getCurrentLanguage ? window.getCurrentLanguage() : "en") === "en";
-      const activeSection = document.querySelector(".view-section.active, .view-section.is-active");
-      const sectionId = activeSection ? activeSection.id : "";
-      if (sectionId === "view-leaderboard" && activeLeaderboardState.route) {
-        return `Leaderboard • ${activeLeaderboardState.route.name} (${activeLeaderboardState.route.type}) | NFSMW Ranks`;
-      }
-      if (sectionId === "view-spotlight") {
-        const discLabel = hofState.discipline === "Circuito" ? (isEn ? "Circuit Top" : "Top Circuito") : hofState.discipline === "Sprint" ? (isEn ? "Sprint Top" : "Top Sprint") : hofState.discipline === "Drag" ? (isEn ? "Drag Top" : "Top Drag") : (isEn ? "Global Top" : "Top Global");
-        return isEn ? `Hall of Fame • ${discLabel} | NFSMW Ranks` : `Salón de la Fama • ${discLabel} | NFSMW Ranks`;
-      }
-      if (sectionId === "view-challenges") {
-        return isEn ? "Routes & Circuits • Rockport City | NFSMW Ranks" : "Rutas y Circuitos • Rockport City | NFSMW Ranks";
-      }
-      if (sectionId === "view-blacklist") {
-        return isEn ? "Blacklist 15 • Rivals & Groups | NFSMW Ranks" : "Blacklist 15 • Rivales & Grupos | NFSMW Ranks";
-      }
-      return originalTitle;
-    }
-
-    const awayMessagesEn = [
-      "⚠️ Stay on track, driver! • NFSMW Ranks",
-      "⏱️ Real-time records waiting for you...",
-      "🏁 The Blacklist awaits • Return to the asphalt",
-      "⚡ Quantum 128Hz telemetry active"
-    ];
-    const awayMessagesEs = [
-      "⚠️ ¡No te desvíes piloto! • NFSMW Ranks",
-      "⏱️ Récords en tiempo real esperándote...",
-      "🏁 La Blacklist te espera • Vuelve al asfalto",
-      "⚡ Telemetría cuántica a 128Hz activa"
-    ];
-    let awayIndex = 0;
-
-    function handleTabAway() {
-      if (awayInterval) clearInterval(awayInterval);
-      if (welcomeTimeout) clearTimeout(welcomeTimeout);
-
-      const alertIcon = createDynamicFavicon("alert");
-      if (alertIcon) setFavicon(alertIcon);
-
-      const isEn = (typeof window !== "undefined" && window.getCurrentLanguage ? window.getCurrentLanguage() : "en") === "en";
-      const msgs = isEn ? awayMessagesEn : awayMessagesEs;
-      document.title = msgs[0];
-      awayIndex = 1;
-      awayInterval = setInterval(() => {
-        document.title = msgs[awayIndex % msgs.length];
-        awayIndex++;
-      }, 2600);
-    }
-
-    function handleTabReturn() {
-      if (awayInterval) {
-        clearInterval(awayInterval);
-        awayInterval = null;
-      }
-      if (welcomeTimeout) {
-        clearTimeout(welcomeTimeout);
-      }
-
-      const welcomeIcon = createDynamicFavicon("welcome");
-      if (welcomeIcon) setFavicon(welcomeIcon);
-
-      const isEn = (typeof window !== "undefined" && window.getCurrentLanguage ? window.getCurrentLanguage() : "en") === "en";
-      document.title = isEn ? "🟢 Back to the asphalt! 🔥" : "🟢 ¡De vuelta al asfalto! 🔥";
-
-      welcomeTimeout = setTimeout(() => {
-        document.title = getContextualTitle();
-        if (originalFavicon) {
-          setFavicon(originalFavicon);
-        }
-      }, 1800);
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        handleTabAway();
-      } else {
-        handleTabReturn();
-      }
-    });
-
-    window.addEventListener("blur", () => {
-      if (!awayInterval && document.hidden) {
-        handleTabAway();
-      }
-    });
-
-    window.addEventListener("focus", () => {
-      if (awayInterval || document.title.includes("⚠️") || document.title.includes("⏱️") || document.title.includes("🏁")) {
-        handleTabReturn();
-      }
+    document.title = "NFSMW Ranks";
+    document.querySelectorAll("link[rel*='icon']").forEach((l) => {
+      l.href = "assets/img/brand/favicon.svg";
     });
   }
 
-  // Initialize Dynamic Tab Effects
+  // Initialize Clean Tab Identity
   initDynamicTabEffects();
 
   const hofDriverSearch = document.getElementById("hof-driver-search");
   if (hofDriverSearch) {
     hofDriverSearch.addEventListener("input", (e) => {
       hofState.search = e.target.value.trim();
+      hofState.selectedProfileDriver = "";
       renderHallOfFameView();
     });
   }
@@ -3406,10 +3640,10 @@ document.addEventListener("DOMContentLoaded", () => {
           <!-- 7. DINERO DE RECOMPENSA -->
           <td style="text-align: right;">
             <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
-              <div style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 6px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);">
+              <div style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 6px; background: rgba(229, 143, 60, 0.12); border: 1px solid rgba(229, 143, 60, 0.45); box-shadow: 0 0 12px rgba(229, 143, 60, 0.2);">
                 <span style="font-size: 12px;">💰</span>
-                <span style="font-family: 'Chivo', 'Montserrat', var(--font-mono), monospace; font-size: 16px; font-weight: 900; font-style: italic; color: #00ffa3; letter-spacing: 0.02em;">
-                  $${repNum.toLocaleString('es-ES')} <span style="font-size: 10px; font-weight: 800; color: #34d399;">REP</span>
+                <span style="font-family: 'Chivo', 'Montserrat', var(--font-mono), monospace; font-size: 16px; font-weight: 900; font-style: italic; color: #f4b06a; letter-spacing: 0.02em;">
+                  $${repNum.toLocaleString('es-ES')} <span style="font-size: 10px; font-weight: 800; color: #f2a85a;">REP</span>
                 </span>
               </div>
               ${ptsBonus > 0 ? `
@@ -4593,10 +4827,10 @@ document.addEventListener("DOMContentLoaded", () => {
               <!-- 7. DINERO RECOMPENSA -->
               <td style="text-align: right;">
                 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
-                  <div style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 6px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);">
+                  <div style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 6px; background: rgba(229, 143, 60, 0.12); border: 1px solid rgba(229, 143, 60, 0.45); box-shadow: 0 0 12px rgba(229, 143, 60, 0.2);">
                     <span style="font-size: 12px;">💰</span>
-                    <span style="font-family: 'Chivo', 'Montserrat', var(--font-mono), monospace; font-size: 16px; font-weight: 900; font-style: italic; color: #00ffa3; letter-spacing: 0.02em;">
-                      $${repNum.toLocaleString('es-ES')} <span style="font-size: 10px; font-weight: 800; color: #34d399;">REP</span>
+                    <span style="font-family: 'Chivo', 'Montserrat', var(--font-mono), monospace; font-size: 16px; font-weight: 900; font-style: italic; color: #f4b06a; letter-spacing: 0.02em;">
+                      $${repNum.toLocaleString('es-ES')} <span style="font-size: 10px; font-weight: 800; color: #f2a85a;">REP</span>
                     </span>
                   </div>
                   ${ptsBonus > 0 ? `
@@ -4761,7 +4995,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
                 <div>
                   <div style="font-family: var(--font-mono); font-size: 9.5px; color: var(--text-muted); text-transform: uppercase;">WR Pista</div>
-                  <div class="stitch-num" style="font-size: 15px; font-weight: 800; color: #34d399;">${formatStitchTimeHtml(wr.time)}</div>
+                  <div class="stitch-num" style="font-size: 15px; font-weight: 800; color: #f2a85a;">${formatStitchTimeHtml(wr.time)}</div>
                 </div>
               </div>
 
@@ -4770,7 +5004,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08);">
               <div>
-                <div style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 800; color: #34d399;">+${escapeHtml(bountyStr)} REP</div>
+                <div style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 800; color: #f2a85a;">+${escapeHtml(bountyStr)} REP</div>
                 <div style="font-family: var(--font-mono); font-size: 10px; color: #fde047;">🏅 ${escapeHtml(badgeStr)}</div>
               </div>
               <div style="display: flex; gap: 6px; flex-wrap: wrap;">
@@ -4898,7 +5132,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <td style="text-align: center; font-family: var(--font-mono); color: #e2e8f0; font-weight: 700;">${r.silvers || 0}</td>
             <td style="text-align: center; font-family: var(--font-mono); color: #fb923c; font-weight: 700;">${r.bronzes || 0}</td>
             <td style="text-align: right; font-family: var(--font-mono); font-weight: 900; color: #fde047;">${Number(r.points || 0).toLocaleString("es-ES")} PTS</td>
-            <td style="text-align: right; font-family: var(--font-mono); font-weight: 800; color: #34d399;">${escapeHtml(r.bounty || "$0")}</td>
+            <td style="text-align: right; font-family: var(--font-mono); font-weight: 800; color: #f2a85a;">${escapeHtml(r.bounty || "$0")}</td>
           </tr>
         `;
       })
@@ -4963,7 +5197,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const isFinished = weekData.status === "finished";
     const statusPill = isFinished
-      ? `<span class="nfs-type-pill" style="background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; font-size: 11px; padding: 4px 10px; margin-left: 10px; vertical-align: middle; display: inline-flex; align-items: center; gap: 5px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399;"></span> ${escapeHtml(weekData.statusBadge || "🟢 FINALIZADA // HOMOLOGADA")}</span>`
+      ? `<span class="nfs-type-pill" style="background: rgba(229, 143, 60, 0.18); border: 1px solid rgba(229, 143, 60, 0.45); color: #f2a85a; font-size: 11px; padding: 4px 10px; margin-left: 10px; vertical-align: middle; display: inline-flex; align-items: center; gap: 5px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #f2a85a; box-shadow: 0 0 8px #f2a85a;"></span> ${escapeHtml(weekData.statusBadge || "FINALIZADA // HOMOLOGADA")}</span>`
       : `<span class="nfs-type-pill" style="background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; font-size: 11px; padding: 4px 10px; margin-left: 10px; vertical-align: middle; display: inline-flex; align-items: center; gap: 5px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 8px #fbbf24;"></span> ${escapeHtml(weekData.statusBadge || "🟡 EN DISPUTA")}</span>`;
 
     if (titleEl) {
@@ -5280,7 +5514,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   </div>
                   <div style="text-align: right; flex-shrink: 0; min-width: 75px;">
                     <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: #fde047;">+${ptsVal} PTS</div>
-                    <div style="font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: #34d399;">${repK}</div>
+                    <div style="font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: #f2a85a;">${repK}</div>
                   </div>
                 </div>
               `;
@@ -5468,7 +5702,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Generador de Confeti festivo y adornitos para la vitrina emblemática
   function generateChampConfettiHTML() {
-    const colors = ["#fbbf24", "#f59e0b", "#38bdf8", "#c084fc", "#ffffff", "#f97316", "#00ffa3", "#ef4444"];
+    const colors = ["#fbbf24", "#f59e0b", "#38bdf8", "#c084fc", "#ffffff", "#f97316", "#f4b06a", "#ef4444"];
     let html = "";
     for (let i = 0; i < 28; i++) {
       const left = ((i * 3.6) + (Math.sin(i) * 2)).toFixed(1);
@@ -5584,7 +5818,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div>
                   <div class="champ-runner-rank-tag">SUBCAMPEÓN #2</div>
                   <div class="champ-runner-name">${escapeHtml(runnerItem.driver.name)}</div>
-                  <div class="champ-runner-pts"><span style="color: #fde047;">${(runnerItem.totalPts || 0).toLocaleString("es-ES")} PTS</span> &bull; <span style="color: #00ffa3;">$${(((typeof runnerItem.driver._numericRep === "number") ? runnerItem.driver._numericRep : (parseInt(String(runnerItem.driver.rep || "0").replace(/[^0-9]/g, ""), 10) || 0))).toLocaleString("es-ES")} REP</span></div>
+                  <div class="champ-runner-pts"><span style="color: #fde047;">${(runnerItem.totalPts || 0).toLocaleString("es-ES")} PTS</span> &bull; <span style="color: #f4b06a;">$${(((typeof runnerItem.driver._numericRep === "number") ? runnerItem.driver._numericRep : (parseInt(String(runnerItem.driver.rep || "0").replace(/[^0-9]/g, ""), 10) || 0))).toLocaleString("es-ES")} REP</span></div>
                 </div>
               </div>
             ` : ''}
@@ -5595,7 +5829,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div>
                   <div class="champ-runner-rank-tag">TERCER PUESTO #3</div>
                   <div class="champ-runner-name">${escapeHtml(thirdItem.driver.name)}</div>
-                  <div class="champ-runner-pts"><span style="color: #fde047;">${(thirdItem.totalPts || 0).toLocaleString("es-ES")} PTS</span> &bull; <span style="color: #00ffa3;">$${(((typeof thirdItem.driver._numericRep === "number") ? thirdItem.driver._numericRep : (parseInt(String(thirdItem.driver.rep || "0").replace(/[^0-9]/g, ""), 10) || 0))).toLocaleString("es-ES")} REP</span></div>
+                  <div class="champ-runner-pts"><span style="color: #fde047;">${(thirdItem.totalPts || 0).toLocaleString("es-ES")} PTS</span> &bull; <span style="color: #f4b06a;">$${(((typeof thirdItem.driver._numericRep === "number") ? thirdItem.driver._numericRep : (parseInt(String(thirdItem.driver.rep || "0").replace(/[^0-9]/g, ""), 10) || 0))).toLocaleString("es-ES")} REP</span></div>
                 </div>
               </div>
             ` : ''}
@@ -5724,7 +5958,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <div class="v7-cockpit-kpi">
           <span class="v7-cockpit-kpi-label">REPUTACIÓN ($ REP)</span>
-          <strong style="font-size: 20px; color: #34d399;">$${escapeHtml(d.rep || "0")}</strong>
+          <strong style="font-size: 20px; color: #f2a85a;">$${escapeHtml(d.rep || "0")}</strong>
         </div>
         <div class="v7-cockpit-kpi">
           <span class="v7-cockpit-kpi-label">VEHÍCULO HOMOLOGADO</span>
@@ -5772,7 +6006,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-family: var(--font-mono); font-size: 12px;">
             <span style="color: #fff; font-weight: 800;">${escapeHtml(d.name)}</span>
-            <span style="color: ${ptsDiff >= 0 ? "#34d399" : "#f87171"}; font-weight: 800;">
+            <span style="color: ${ptsDiff >= 0 ? "#f2a85a" : "#f87171"}; font-weight: 800;">
               ${ptsDiff >= 0 ? "+" + ptsDiff : ptsDiff} PTS DIFERENCIA
             </span>
             <span style="color: #94a3b8;">${escapeHtml(rival.name)}</span>
@@ -5781,7 +6015,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div style="width: ${Math.min(90, Math.max(15, Math.round((totalPts / Math.max(1, totalPts + rivalPts)) * 100)))}%; background: linear-gradient(90deg, #9333ea, #ffae00);"></div>
           </div>
           <div style="margin-top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);">
-            Telemetría verificada a <strong>128Hz</strong> &bull; Estado: <strong style="color: #34d399;">HOMOLOGADO</strong>
+            Telemetría verificada a <strong>128Hz</strong> &bull; Estado: <strong style="color: #f2a85a;">HOMOLOGADO</strong>
           </div>
         </div>
       </div>
@@ -5897,7 +6131,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
                 <div>
                   <div style="color: var(--text-muted); font-size: 9.5px;">REPUTACIÓN</div>
-                  <div style="color: #34d399; font-weight: 800;">$${escapeHtml(d.rep || "0")}</div>
+                  <div style="color: #f2a85a; font-weight: 800;">$${escapeHtml(d.rep || "0")}</div>
                 </div>
               </div>
 
@@ -6080,9 +6314,9 @@ document.addEventListener("DOMContentLoaded", () => {
       champRegForm.reset();
       if (feedbackEl) {
         feedbackEl.style.display = "block";
-        feedbackEl.style.background = "rgba(16, 185, 129, 0.15)";
-        feedbackEl.style.border = "1px solid rgba(16, 185, 129, 0.4)";
-        feedbackEl.style.color = "#34d399";
+        feedbackEl.style.background = "rgba(229, 143, 60, 0.15)";
+        feedbackEl.style.border = "1px solid rgba(229, 143, 60, 0.4)";
+        feedbackEl.style.color = "#f2a85a";
         feedbackEl.textContent = `✔ Piloto ${name} ("${alias}") registrado con éxito y sincronizado en tiempo real con Firebase RTDB.`;
         setTimeout(() => {
           feedbackEl.style.display = "none";
@@ -6919,11 +7153,11 @@ document.addEventListener("DOMContentLoaded", () => {
       routesGrid.innerHTML = featured.map((route) => {
         const rKey = sanitizeFirebaseKey(route.name);
         const wr = getRouteWRData(route);
-        const meta = getRouteMeta(route.name, route.type);
+        const meta = getStitchRouteMetadata(route);
         const rawType = route.type || "Circuito";
         const typeUpper = rawType === "Circuito" ? "CIRCUIT" : String(rawType).toUpperCase();
         const mapSvg = buildTacticalRouteMapSvg(route.name, rawType);
-        const distVal = route.length || meta.distance || "7.4 km";
+        const distVal = route.length || meta.laps || "7.4 km";
 
         return `
           <article class="uiverse-cosmic-card stitch-track-card nfsmw-track-card nfsmw-tactical-card mw-home-route-card"
@@ -7150,13 +7384,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const allowParallax = isHomeActive && !reduceMotion && !isTouchHoverNone() && window.innerWidth > 992;
 
       if (isHomeActive) {
-        if (allowParallax) {
+        if (allowParallax && scrollY > 4) {
           const clampedY = Math.min(scrollY, 900);
           if (heroMedia) {
-            heroMedia.style.transform = `translate3d(0, ${(clampedY * 0.22).toFixed(1)}px, 0) scale(1.06)`;
+            heroMedia.style.transform = `translate3d(0, ${(clampedY * 0.18).toFixed(1)}px, 0) scale(1.035)`;
           }
           if (heroSmoke) {
-            heroSmoke.style.transform = `translate3d(0, ${(clampedY * 0.36).toFixed(1)}px, 0)`;
+            heroSmoke.style.transform = `translate3d(0, ${(clampedY * 0.30).toFixed(1)}px, 0)`;
           }
         } else {
           if (heroMedia && heroMedia.style.transform) heroMedia.style.transform = "";
@@ -7227,10 +7461,252 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Fullscreen Scroll-Driven 150-Frame WebP Sequence Showcase (#home-cinema-scroll-section)
+  function initHomeCinemaScrollSequence() {
+    const section = document.getElementById("home-cinema-scroll-section");
+    const stage = document.getElementById("mw-seq-sticky-stage");
+    const canvas = document.getElementById("mw-seq-canvas");
+    if (!section || !stage || !canvas) return;
+    if (section.dataset.seqInit === "1") return;
+    section.dataset.seqInit = "1";
+
+    const ctx = canvas.getContext("2d", { alpha: false });
+    if (!ctx) return;
+
+    const TOTAL_FRAMES = 150;
+    const FRAMES_PER_PART = 50;
+    const FRAME_BASE = "assets/img/close-up-engine-wheel-sequence/";
+    const progressFill = document.getElementById("mw-seq-progress-fill");
+    const beats = Array.from(section.querySelectorAll("[data-seq-beat]"));
+    const dots = Array.from(section.querySelectorAll("[data-seq-dot]"));
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const frames = new Array(TOTAL_FRAMES);
+    const frameLoaded = new Uint8Array(TOTAL_FRAMES);
+    const frameRequested = new Uint8Array(TOTAL_FRAMES);
+
+    let canvasW = 0;
+    let canvasH = 0;
+    let targetFrame = 0;
+    let renderedFrame = -1;
+    let smoothFrame = 0;
+    let currentBeat = 0;
+    let rafId = 0;
+    let allPreloadStarted = false;
+
+    function frameUrl(idx) {
+      const part = Math.floor(idx / FRAMES_PER_PART) + 1;
+      const frame = idx + 1;
+      return `${FRAME_BASE}part-${String(part).padStart(2, "0")}/frame_${String(frame).padStart(4, "0")}.webp`;
+    }
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = stage.getBoundingClientRect();
+      const cssW = Math.max(1, Math.round(rect.width || window.innerWidth));
+      const cssH = Math.max(1, Math.round(rect.height || window.innerHeight));
+      const nextW = Math.round(cssW * dpr);
+      const nextH = Math.round(cssH * dpr);
+      if (canvasW !== nextW || canvasH !== nextH) {
+        canvasW = nextW;
+        canvasH = nextH;
+        canvas.width = nextW;
+        canvas.height = nextH;
+        renderedFrame = -1;
+      }
+    }
+
+    function findNearestLoaded(idx) {
+      if (frameLoaded[idx]) return frames[idx];
+      for (let step = 1; step < TOTAL_FRAMES; step++) {
+        if (idx - step >= 0 && frameLoaded[idx - step]) return frames[idx - step];
+        if (idx + step < TOTAL_FRAMES && frameLoaded[idx + step]) return frames[idx + step];
+      }
+      return null;
+    }
+
+    function drawCover(img) {
+      if (!img || !img.naturalWidth || !img.naturalHeight || !canvasW || !canvasH) return;
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const canvasRatio = canvasW / canvasH;
+      let drawW = canvasW;
+      let drawH = canvasH;
+      let offsetX = 0;
+      let offsetY = 0;
+      if (canvasRatio > imgRatio) {
+        drawW = canvasW;
+        drawH = canvasW / imgRatio;
+        offsetY = (canvasH - drawH) * 0.5;
+      } else {
+        drawH = canvasH;
+        drawW = canvasH * imgRatio;
+        offsetX = (canvasW - drawW) * 0.5;
+      }
+      ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+    }
+
+    function renderIndex(idx, force) {
+      const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, idx));
+      if (!force && clamped === renderedFrame && frameLoaded[clamped]) return;
+      const img = findNearestLoaded(clamped);
+      if (!img) return;
+      drawCover(img);
+      renderedFrame = frameLoaded[clamped] ? clamped : renderedFrame;
+    }
+
+    function loadFrame(idx, onDone) {
+      if (idx < 0 || idx >= TOTAL_FRAMES) {
+        if (onDone) onDone();
+        return;
+      }
+      if (frameLoaded[idx]) {
+        if (onDone) onDone();
+        return;
+      }
+      if (frameRequested[idx]) {
+        if (onDone) onDone();
+        return;
+      }
+      frameRequested[idx] = 1;
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        frames[idx] = img;
+        frameLoaded[idx] = 1;
+        if (renderedFrame < 0 || Math.abs(Math.round(smoothFrame) - idx) <= 2) {
+          renderIndex(Math.round(smoothFrame), true);
+        }
+        if (onDone) onDone();
+      };
+      img.onerror = () => {
+        if (onDone) onDone();
+      };
+      img.src = frameUrl(idx);
+    }
+
+    function preloadKeyframes() {
+      loadFrame(0);
+      loadFrame(TOTAL_FRAMES - 1);
+      for (let i = 10; i < TOTAL_FRAMES - 1; i += 10) {
+        loadFrame(i);
+      }
+    }
+
+    function preloadAllFramesPolitely() {
+      if (allPreloadStarted) return;
+      allPreloadStarted = true;
+      const queue = [];
+      for (let i = 0; i < TOTAL_FRAMES; i++) {
+        if (!frameRequested[i]) queue.push(i);
+      }
+      let cursor = 0;
+      const CONCURRENCY = 6;
+      function pump() {
+        if (cursor >= queue.length) return;
+        const nextIdx = queue[cursor++];
+        loadFrame(nextIdx, pump);
+      }
+      for (let c = 0; c < CONCURRENCY; c++) pump();
+    }
+
+    function setActiveBeat(progress) {
+      let beatIdx = 0;
+      if (progress >= 0.79) beatIdx = 3;
+      else if (progress >= 0.53) beatIdx = 2;
+      else if (progress >= 0.25) beatIdx = 1;
+
+      if (beatIdx !== currentBeat) {
+        currentBeat = beatIdx;
+        beats.forEach((el, idx) => el.classList.toggle("is-active", idx === beatIdx));
+        dots.forEach((el, idx) => el.classList.toggle("is-active", idx === beatIdx));
+      }
+      if (progressFill) {
+        progressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+    }
+
+    function computeScrollProgress() {
+      const rect = section.getBoundingClientRect();
+      const stageHeight = stage.offsetHeight || window.innerHeight || 1;
+      const scrollable = Math.max(1, section.offsetHeight - stageHeight);
+      const raw = -rect.top / scrollable;
+      return Math.max(0, Math.min(1, raw));
+    }
+
+    function tick() {
+      rafId = 0;
+      const homeView = document.getElementById("view-elements");
+      if (homeView && !homeView.classList.contains("is-active")) return;
+      if (canvasW <= 2 || canvasH <= 2) resizeCanvas();
+
+      const progress = computeScrollProgress();
+      targetFrame = progress * (TOTAL_FRAMES - 1);
+      setActiveBeat(progress);
+
+      if (reduceMotion) {
+        smoothFrame = targetFrame;
+        renderIndex(Math.round(smoothFrame), false);
+        return;
+      }
+
+      const diff = targetFrame - smoothFrame;
+      if (Math.abs(diff) > 0.08) {
+        smoothFrame += diff * 0.24;
+        renderIndex(Math.round(smoothFrame), false);
+        rafId = requestAnimationFrame(tick);
+      } else {
+        smoothFrame = targetFrame;
+        renderIndex(Math.round(smoothFrame), false);
+      }
+    }
+
+    function scheduleUpdate() {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    resizeCanvas();
+    preloadKeyframes();
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            preloadAllFramesPolitely();
+            io.disconnect();
+          }
+        },
+        { rootMargin: "1200px 0px" }
+      );
+      io.observe(section);
+    } else {
+      preloadAllFramesPolitely();
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      renderIndex(Math.round(smoothFrame), true);
+      scheduleUpdate();
+    }, { passive: true });
+
+    window.refreshHomeCinemaSequence = () => {
+      resizeCanvas();
+      scheduleUpdate();
+      renderIndex(Math.round(smoothFrame), true);
+    };
+
+    scheduleUpdate();
+  }
+
+  window.scrollHomeToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   window.renderHomeLandingShowcase = renderHomeLandingShowcase;
   window.triggerHomeStaggerReveal = triggerHomeStaggerReveal;
   renderHomeLandingShowcase();
   initHomeInteractivePhysics();
+  initHomeCinemaScrollSequence();
   triggerHomeStaggerReveal();
 
   // Prefetch all 86 track leaderboards from Firebase RTDB in the background, then refresh Hall of Fame, Home & Telemetry
@@ -7429,5 +7905,137 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   updatePwaInstallButtons();
+
+  // ==========================================================================
+  // FESTIVE CHRISTMAS 2026 SNOWFALL ENGINE (Navbar + Hero BMW M3 GTR Video)
+  // ==========================================================================
+  (function initFestiveChristmasSnow() {
+    const prefersReduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function createSnowLayer(canvasId, opts) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return null;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+      let rafId = null;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, Math.floor(rect.width));
+        height = Math.max(1, Math.floor(rect.height));
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = Math.max(
+          opts.minCount,
+          Math.min(opts.maxCount, Math.round((width * height) / opts.density))
+        );
+        flakes = Array.from({ length: targetCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: opts.minRadius + Math.random() * (opts.maxRadius - opts.minRadius),
+          vy: opts.minSpeed + Math.random() * (opts.maxSpeed - opts.minSpeed),
+          vx: (Math.random() - 0.5) * opts.drift,
+          phase: Math.random() * Math.PI * 2,
+          sway: opts.sway * (0.4 + Math.random() * 0.8),
+          alpha: opts.minAlpha + Math.random() * (opts.maxAlpha - opts.minAlpha),
+          warmTint: Math.random() < opts.warmRatio
+        }));
+      }
+
+      function drawFrame(t) {
+        if (document.visibilityState === "hidden") {
+          rafId = requestAnimationFrame(drawFrame);
+          return;
+        }
+        if (opts.onlyWhenHomeVisible) {
+          const homeView = document.getElementById("view-elements");
+          if (homeView && !homeView.classList.contains("is-active")) {
+            rafId = requestAnimationFrame(drawFrame);
+            return;
+          }
+        }
+        ctx.clearRect(0, 0, width, height);
+        const sec = t * 0.001;
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          if (!prefersReduced) {
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(sec * 1.15 + f.phase) * f.sway;
+            if (f.y - f.r > height) {
+              f.y = -f.r - Math.random() * 14;
+              f.x = Math.random() * width;
+            }
+            if (f.x < -10) f.x = width + 10;
+            else if (f.x > width + 10) f.x = -10;
+          }
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.warmTint
+            ? `rgba(255, 224, 186, ${f.alpha.toFixed(3)})`
+            : `rgba(255, 255, 255, ${f.alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        if (!prefersReduced) {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      resize();
+      if (prefersReduced) {
+        drawFrame(0);
+      } else {
+        rafId = requestAnimationFrame(drawFrame);
+      }
+
+      window.addEventListener("resize", resize, { passive: true });
+      return { resize };
+    }
+
+    // Gentle festive snowfall inside top navbar
+    createSnowLayer("mw-navbar-snow-canvas", {
+      minCount: 28,
+      maxCount: 68,
+      density: 1550,
+      minRadius: 0.9,
+      maxRadius: 2.3,
+      minSpeed: 0.28,
+      maxSpeed: 0.85,
+      drift: 0.25,
+      sway: 0.18,
+      minAlpha: 0.28,
+      maxAlpha: 0.78,
+      warmRatio: 0.16,
+      onlyWhenHomeVisible: false
+    });
+
+    // Atmospheric snowfall drifting over the foggy BMW M3 GTR Hero video
+    createSnowLayer("mw-hero-snow-canvas", {
+      minCount: 55,
+      maxCount: 130,
+      density: 11500,
+      minRadius: 1.1,
+      maxRadius: 3.4,
+      minSpeed: 0.45,
+      maxSpeed: 1.55,
+      drift: 0.42,
+      sway: 0.34,
+      minAlpha: 0.26,
+      maxAlpha: 0.82,
+      warmRatio: 0.14,
+      onlyWhenHomeVisible: true
+    });
+  })();
 });
 

@@ -76,7 +76,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #34d399;
+  color: #f2a85a;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -85,7 +85,7 @@
   padding: 6px 14px;
   border-radius: 999px;
   background: rgba(10, 10, 12, 0.68);
-  border: 1px solid rgba(52, 211, 153, 0.3);
+  border: 1px solid rgba(242, 168, 90, 0.3);
   backdrop-filter: blur(8px);
   cursor: pointer;
 }
@@ -93,7 +93,7 @@
 .hero-green-update svg {
   width: 15px;
   height: 15px;
-  stroke: #34d399;
+  stroke: #f2a85a;
   stroke-width: 2;
   fill: none;
 }
@@ -319,7 +319,7 @@
 
 .wall-dots .dot-r { background-color: #ff3b5c; }
 .wall-dots .dot-y { background-color: #ffbe0b; }
-.wall-dots .dot-g { background-color: #00f566; }
+.wall-dots .dot-g { background-color: #ec9a46; }
 
 /* Tile 3: Morning Checkbox */
 .wall-morning-chk {
@@ -2614,7 +2614,7 @@ body.light-stages .element-stage {
 }
 
 .uiverse-heading-wr {
-  color: #34d399;
+  color: #f2a85a;
   font-family: var(--font-mono);
   font-size: 15.5px;
   font-weight: 800;
@@ -2818,7 +2818,7 @@ body.light-stages .element-stage {
   font-family: var(--font-mono);
   font-size: 19px;
   font-weight: 800;
-  color: #34d399;
+  color: #f2a85a;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
@@ -3403,7 +3403,7 @@ body.light-stages .element-stage {
 .avatar-purple { background: linear-gradient(135deg, #9333ea, #ec4899); }
 .avatar-indigo { background: linear-gradient(135deg, #4f46e5, #6366f1); }
 .avatar-orange { background: linear-gradient(135deg, #ea580c, #f59e0b); }
-.avatar-emerald { background: linear-gradient(135deg, #059669, #10b981); }
+.avatar-emerald { background: linear-gradient(135deg, #c97324, #e58f3c); }
 .avatar-cyan { background: linear-gradient(135deg, #0284c7, #38bdf8); }
 .avatar-amber { background: linear-gradient(135deg, #d97706, #fbbf24); }
 .avatar-rose { background: linear-gradient(135deg, #e11d48, #fb7185); }
@@ -4092,13 +4092,13 @@ body.light-stages .element-stage {
 }
 
 .nfs-group-pilot-row.is-open-slot {
-  background: rgba(16, 185, 129, 0.04);
-  border: 1px dashed rgba(16, 185, 129, 0.3);
+  background: rgba(229, 143, 60, 0.04);
+  border: 1px dashed rgba(229, 143, 60, 0.3);
 }
 
 .nfs-group-pilot-row.is-open-slot:hover {
-  background: rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.6);
+  background: rgba(229, 143, 60, 0.12);
+  border-color: rgba(229, 143, 60, 0.6);
 }
 
 /* Weekly Challenges Grid & Uiverse.io Style Cards */
@@ -4215,9 +4215,9 @@ body.light-stages .element-stage {
 }
 
 .nfs-route-time.has-time {
-  color: #34d399;
+  color: #f2a85a;
   font-weight: 800;
-  text-shadow: 0 0 10px rgba(52, 211, 153, 0.3);
+  text-shadow: 0 0 10px rgba(242, 168, 90, 0.3);
 }
 
 .nfs-route-time.is-pending {
@@ -4414,9 +4414,9 @@ body.light-stages .element-stage {
   font-family: var(--font-mono, 'JetBrains Mono', monospace) !important;
   font-size: 0.8rem !important;
   font-weight: 700 !important;
-  color: #10b981 !important;
-  background: rgba(16, 185, 129, 0.12) !important;
-  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  color: #e58f3c !important;
+  background: rgba(229, 143, 60, 0.12) !important;
+  border: 1px solid rgba(229, 143, 60, 0.35) !important;
   padding: 2px 7px !important;
   border-radius: 5px !important;
   display: inline-flex !important;
@@ -4432,7 +4432,7 @@ body.light-stages .element-stage {
 .champ-driver-rep-badge .rep-icon {
   font-size: 15px;
   line-height: 1;
-  color: #10b981 !important;
+  color: #e58f3c !important;
 }
 
 .driver-points-badge,
@@ -4531,8 +4531,8 @@ body.light-stages .element-stage {
 }
 
 .champ-driver-time.has-time {
-  color: #34d399;
-  text-shadow: 0 0 10px rgba(52, 211, 153, 0.3);
+  color: #f2a85a;
+  text-shadow: 0 0 10px rgba(242, 168, 90, 0.3);
 }
 
 .champ-driver-time.is-pending {
@@ -4852,8 +4852,8 @@ body.light-stages .element-stage {
 }
 
 .nfs-challenge-card.is-completed {
-  border-color: rgba(52, 211, 153, 0.45);
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.14);
+  border-color: rgba(242, 168, 90, 0.45);
+  box-shadow: 0 8px 24px rgba(229, 143, 60, 0.14);
 }
 
 /* Master-Detail Tactical Cockpit Dossier */
@@ -5290,9 +5290,9 @@ body.light-stages .element-stage {
   color: #fb923c;
 }
 .v7-tier-street {
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.5);
-  color: #34d399;
+  background: rgba(229, 143, 60, 0.15);
+  border: 1px solid rgba(229, 143, 60, 0.5);
+  color: #f2a85a;
 }
 .v7-group-title-text {
   font-family: var(--font-heading);
@@ -5393,7 +5393,7 @@ body.light-stages .element-stage {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  color: #34d399;
+  color: #f2a85a;
 }
 .v7-group-footer-bar {
   position: relative;
@@ -5877,9 +5877,9 @@ body.light-stages .element-stage {
   justify-content: center;
   padding: 6px 14px;
   border-radius: 8px;
-  background: linear-gradient(135deg, rgba(6, 78, 59, 0.45) 0%, rgba(4, 47, 46, 0.6) 100%);
-  border: 1px solid rgba(52, 211, 153, 0.35);
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: linear-gradient(135deg, rgba(74, 37, 10, 0.45) 0%, rgba(4, 47, 46, 0.6) 100%);
+  border: 1px solid rgba(242, 168, 90, 0.35);
+  box-shadow: 0 0 15px rgba(229, 143, 60, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
   overflow: hidden;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -5887,8 +5887,8 @@ body.light-stages .element-stage {
 
 .esports-mirror-cash:hover {
   transform: translateY(-2px) scale(1.02);
-  border-color: rgba(52, 211, 153, 0.7);
-  box-shadow: 0 0 25px rgba(16, 185, 129, 0.4), 0 8px 16px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border-color: rgba(242, 168, 90, 0.7);
+  box-shadow: 0 0 25px rgba(229, 143, 60, 0.4), 0 8px 16px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .esports-mirror-cash::after {
@@ -5934,8 +5934,8 @@ tr:hover .esports-mirror-cash::after {
   font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 900;
-  color: #34d399;
-  text-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+  color: #f2a85a;
+  text-shadow: 0 0 10px rgba(242, 168, 90, 0.5);
   letter-spacing: 0.5px;
   line-height: 1.1;
 }
@@ -5944,7 +5944,7 @@ tr:hover .esports-mirror-cash::after {
   font-family: var(--font-mono);
   font-size: 8px;
   font-weight: 800;
-  color: rgba(167, 243, 208, 0.75);
+  color: rgba(240, 205, 170, 0.75);
   letter-spacing: 1px;
   text-transform: uppercase;
 }

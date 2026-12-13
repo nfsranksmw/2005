@@ -1090,9 +1090,9 @@
   font-family: var(--font-mono, 'JetBrains Mono', monospace) !important;
   font-size: 0.8rem !important;
   font-weight: 700 !important;
-  color: #10b981 !important;
-  background: rgba(16, 185, 129, 0.12) !important;
-  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  color: #e58f3c !important;
+  background: rgba(229, 143, 60, 0.12) !important;
+  border: 1px solid rgba(229, 143, 60, 0.35) !important;
   padding: 2px 7px !important;
   border-radius: 5px !important;
   display: inline-flex !important;
@@ -1108,7 +1108,7 @@
 .champ-driver-rep-badge .rep-icon {
   font-size: 13px;
   line-height: 1;
-  color: #10b981 !important;
+  color: #e58f3c !important;
 }
 
 .driver-points-badge,
