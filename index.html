@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Need for Speed Most Wanted - Rockport World Records</title>
+  <title>NFSMW Ranks</title>
   <!-- Progressive Web App (PWA) Support for Mobile & Desktop -->
   <meta name="theme-color" content="#070708" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -12,10 +12,10 @@
   <meta name="apple-mobile-web-app-title" content="NFSMW Ranks" />
   <link rel="manifest" href="manifest.webmanifest" />
   <!-- High-Definition Browser Favicon & App Icons -->
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/pwa-icon-192.png" />
-  <link rel="shortcut icon" href="assets/img/favicon.svg" />
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/brand/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/brand/pwa-icon-192.png" />
+  <link rel="shortcut icon" href="assets/img/brand/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png" />
   <!-- Google Fonts: Outfit, Chakra Petch, Montserrat, Chivo, Rajdhani, Plus Jakarta Sans, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,19 +23,19 @@
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <!-- Modular Uiverse Stylesheets -->
-  <link rel="stylesheet" href="assets/css/reset-and-tokens.css" />
-  <link rel="stylesheet" href="assets/css/navbar-dropdowns.css" />
-  <link rel="stylesheet" href="assets/css/sidebar-and-grid.css?v=20261027_v11" />
-  <link rel="stylesheet" href="assets/css/uiverse-elements.css" />
-  <link rel="stylesheet" href="assets/css/community.css?v=20261027_v11" />
-  <link rel="stylesheet" href="assets/css/ticket-theme.css?v=20261027_v11" />
-  <link rel="stylesheet" href="assets/css/components.css?v=20261027_v11" />
+  <link rel="stylesheet" href="assets/css/reset-and-tokens.css?v=20261213_v18" />
+  <link rel="stylesheet" href="assets/css/navbar-dropdowns.css?v=20261213_v18" />
+  <link rel="stylesheet" href="assets/css/sidebar-and-grid.css?v=20261213_v18" />
+  <link rel="stylesheet" href="assets/css/uiverse-elements.css?v=20261213_v18" />
+  <link rel="stylesheet" href="assets/css/community.css?v=20261213_v18" />
+  <link rel="stylesheet" href="assets/css/ticket-theme.css?v=20261213_v18" />
+  <link rel="stylesheet" href="assets/css/components.css?v=20261213_v19" />
   <!-- Google Material Symbols (NFSMWO Web Section) -->
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
   <!-- NFSMWO Web Dedicated Stylesheet -->
-  <link rel="stylesheet" href="assets/css/nfsmwo-web.css?v=20261027_v11" />
-  <!-- Preload Static Home Banner Image on Mobile Devices Only -->
-  <link rel="preload" as="image" media="(max-width: 1024px)" href="assets/img/home-mobile-hero-bg.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="assets/css/nfsmwo-web.css?v=20261213_v18" />
+  <!-- Preload Key Hero Poster Image -->
+  <link rel="preload" as="image" href="assets/img/banners/BMW_M3_GTR_vinyl_color_4e1279ce.jpg" fetchpriority="high" />
   <!-- Single Page Apps for GitHub Pages & Custom Domain SPA Deep-Linking -->
   <script>
     (function(l) {
@@ -58,16 +58,22 @@
        1. TOP NAVBAR (HOME, ROUTES & CIRCUITS, CHALLENGES & TOURNAMENT, SALÓN DE LA FAMA, TELEMETRY)
        ======================================================================== -->
   <header class="uiverse-navbar">
+    <canvas id="mw-navbar-snow-canvas" class="mw-navbar-snow-canvas" aria-hidden="true"></canvas>
     <div class="navbar-wrap">
 
-      <!-- Left: Official SVG Logo (logonfsmwranks-svg.svg) + Main Menu Bar from nfsmw-records-v7 -->
+      <!-- Left: Official SVG Logo (logonfsmwranks-svg.svg) + Santa Hat + Main Menu Bar -->
       <div class="navbar-left">
-        <a href="#view-elements" class="uiverse-logo" data-view-target="view-elements" aria-label="NFS Most Wanted Ranks Home">
-          <img src="assets/img/logonfsmwranks-svg.svg" alt="NFS Most Wanted Ranks Logo" class="brand-logo-img" />
-          <span class="brand-logo-stack">
-            <span class="brand-logo-text">NFSMW RANKS</span>
-            <span class="brand-logo-sub">ROCKPORT OFFICIAL TELEMETRY &amp; WORLD RECORDS</span>
+        <a href="#view-elements" class="uiverse-logo" data-view-target="view-elements" aria-label="NFSMW Ranks">
+          <span class="mw-logo-santa-wrap">
+            <img src="assets/img/brand/logonfsmwranks-svg.svg" alt="NFSMW Ranks Logo" class="brand-logo-img" />
+            <svg class="mw-santa-hat-svg" viewBox="0 0 64 46" aria-hidden="true">
+              <path d="M12 32 C16 14 34 6 52 13 C55 14.5 57 18 55 22 C49 18 42 18 37 22 C33 25 32 29 33 32 Z" fill="#d92626" stroke="#7f1212" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M18 29 C22 17 34 11 46 13.5 C36 14.5 28 20 25 29 Z" fill="#ef4444" opacity="0.72"/>
+              <rect x="8" y="29" width="32" height="9.5" rx="4.75" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+              <circle cx="55" cy="21.5" r="5.4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+            </svg>
           </span>
+          <span class="brand-logo-text">NFSMW RANKS</span>
         </a>
 
         <nav aria-label="Main Navigation">
@@ -472,7 +478,7 @@
   <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Menú Móvil de Navegación" aria-hidden="true">
     <div class="mobile-drawer-header">
       <a href="#view-elements" class="uiverse-logo mobile-drawer-logo" data-view-target="view-elements">
-        <img src="assets/img/logonfsmwranks-svg.svg" alt="NFS Most Wanted Logo" class="brand-logo-img" />
+        <img src="assets/img/brand/logonfsmwranks-svg.svg" alt="NFS Most Wanted Logo" class="brand-logo-img" />
         <span class="brand-logo-text">NFSMW RANKS</span>
       </a>
       <button type="button" class="btn-mobile-drawer-close" id="btn-mobile-drawer-close" aria-label="Cerrar menú">
@@ -510,7 +516,7 @@
               <span>NEED FOR SPEED ONLINE</span>
             </span>
             <span class="mobile-acc-right">
-              <span class="mobile-acc-count" style="color: #10b981;">3 JUEGOS</span>
+              <span class="mobile-acc-count" style="color: #e58f3c;">3 JUEGOS</span>
               <span class="mobile-acc-arrow" aria-hidden="true">&#9662;</span>
             </span>
           </button>
@@ -689,34 +695,30 @@
 
     <!-- 1. TACTICAL ESPORTS HERO SECTION (100% WIDTH, MOST WANTED 2005) -->
     <section class="uiverse-hero mw-landing-hero" id="nfs-hero-banner" aria-label="Need for Speed Most Wanted Esports Hero">
-      <!-- Adaptive Media Stage: Static Carrera GT on Mobile, Moving Video on Desktop -->
+      <!-- Fullscreen Looping Muted Video Background: Title Left, Car Visible Right -->
       <div class="hero-bg-stage" id="hero-bg-stage" aria-hidden="true">
-        <img
+        <video
           class="hero-bg-video"
-          src="assets/img/home-mobile-hero-bg.jpg"
-          data-desktop-video-src="assets/img/BMW_M3_GTR_parked_street_20261017132334.mp4"
-          alt=""
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        />
+          src="assets/img/videos/Bmw_m3_gtr_with_fog_c6fb5bdf.mp4"
+          poster="assets/img/banners/BMW_M3_GTR_vinyl_color_4e1279ce.jpg"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+        ></video>
         <div class="mw-hero-industrial-layer"></div>
         <div class="mw-hero-smoke-layer"></div>
+        <canvas id="mw-hero-snow-canvas" class="mw-hero-snow-canvas" aria-hidden="true"></canvas>
         <div class="hero-bg-vignette mw-hero-vignette"></div>
       </div>
 
       <div class="mw-hero-container">
         <div class="mw-hero-content">
-          <div class="mw-hero-top-row">
-            <div class="mw-hud-eyebrow">
-              <span class="mw-hud-dot"></span>
-              <span data-i18n="landing.hero_eyebrow">// OFFICIAL ROCKPORT TELEMETRY &amp; RANKING ARCHIVE</span>
-            </div>
-
-            <div class="mw-hero-lang-toggle" id="hero-bilingual-toggle" role="group" aria-label="Language / Idioma">
-              <button type="button" class="mw-hero-lang-btn is-active" data-hero-lang="es" onclick="changeLanguage('es')">🇪🇸 ES</button>
-              <button type="button" class="mw-hero-lang-btn" data-hero-lang="en" onclick="changeLanguage('en')">🇺🇸 EN</button>
-            </div>
+          <div class="mw-xmas-2026-badge" aria-label="Merry Christmas 2026">
+            <span class="mw-xmas-flake" aria-hidden="true">&#10052;</span>
+            <span class="mw-xmas-text">MERRY CHRISTMAS 2026</span>
+            <span class="mw-xmas-flake" aria-hidden="true">&#10052;</span>
           </div>
 
           <h1 class="mw-hero-headline">
@@ -741,14 +743,7 @@
               <svg class="mw-hud-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
               <span data-i18n="landing.cta_tournaments">TORNEOS &amp; CHALLENGER</span>
             </button>
-
-            <button type="button" id="btn-install-pwa-hero" class="mw-hud-cta mw-hud-cta--utility btn-install-pwa" onclick="triggerPwaInstall()" data-text="INSTALAR APP WEB">
-              <span class="mw-hud-cta-corners" aria-hidden="true"></span>
-              <svg class="mw-hud-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-1-6h-3V8h-2v5H8l4 4 4-4z"/></svg>
-              <span data-pwa-install-label>INSTALAR APP WEB</span>
-            </button>
           </div>
-          <span class="hero-pwa-hint mw-hero-pwa-hint" id="hero-pwa-hint">Instala la App Web funcional en Android, iPhone o PC</span>
         </div>
 
         <!-- Bottom Live Telemetry Counter Strip (Connected to Firebase RTDB) -->
@@ -768,6 +763,49 @@
           <div class="mw-hero-stat-status">
             <span class="mw-live-pulse-dot" aria-hidden="true"></span>
             <span id="home-firebase-status-badge">FIREBASE LIVE SYNC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1B. FULLSCREEN SCROLL-DRIVEN DESIGN SEQUENCE (150 WEBP FRAMES) -->
+    <section class="mw-seq-scroll-section" id="home-cinema-scroll-section" aria-label="Secuencia interactiva de diseño e ingeniería">
+      <div class="mw-seq-sticky-stage" id="mw-seq-sticky-stage">
+        <canvas id="mw-seq-canvas" class="mw-seq-canvas" aria-hidden="true"></canvas>
+        <div class="mw-seq-vignette" aria-hidden="true"></div>
+
+        <div class="mw-seq-overlay-layer">
+          <article class="mw-seq-beat mw-seq-beat--left is-active" data-seq-beat="0">
+            <h2 class="mw-seq-beat-title" data-i18n="landing.seq_beat1_title">INGENIER&Iacute;A EN CARBONO</h2>
+            <p class="mw-seq-beat-desc" data-i18n="landing.seq_beat1_desc">Admisi&oacute;n twin-turbo y cubierta M.</p>
+          </article>
+
+          <article class="mw-seq-beat mw-seq-beat--right" data-seq-beat="1">
+            <h2 class="mw-seq-beat-title" data-i18n="landing.seq_beat2_title">GEOMETR&Iacute;A FORJADA</h2>
+            <p class="mw-seq-beat-desc" data-i18n="landing.seq_beat2_desc">Llantas forjadas, menor masa.</p>
+          </article>
+
+          <article class="mw-seq-beat mw-seq-beat--left" data-seq-beat="2">
+            <h2 class="mw-seq-beat-title" data-i18n="landing.seq_beat3_title">FRENADA DE PISTA</h2>
+            <p class="mw-seq-beat-desc" data-i18n="landing.seq_beat3_desc">Discos perforados y pinzas M.</p>
+          </article>
+
+          <article class="mw-seq-beat mw-seq-beat--right" data-seq-beat="3">
+            <h2 class="mw-seq-beat-title" data-i18n="landing.seq_beat4_title">PERFIL AERODIN&Aacute;MICO</h2>
+            <p class="mw-seq-beat-desc" data-i18n="landing.seq_beat4_desc">Splitter de carbono y &oacute;ptica LED.</p>
+          </article>
+        </div>
+
+        <!-- Minimal Bottom Sequence Progress Track -->
+        <div class="mw-seq-progress-bar" aria-hidden="true">
+          <div class="mw-seq-progress-track">
+            <div class="mw-seq-progress-fill" id="mw-seq-progress-fill"></div>
+          </div>
+          <div class="mw-seq-step-dots" id="mw-seq-step-dots">
+            <span class="mw-seq-step-dot is-active" data-seq-dot="0"></span>
+            <span class="mw-seq-step-dot" data-seq-dot="1"></span>
+            <span class="mw-seq-step-dot" data-seq-dot="2"></span>
+            <span class="mw-seq-step-dot" data-seq-dot="3"></span>
           </div>
         </div>
       </div>
@@ -853,37 +891,29 @@
           <span class="mw-telemetry-div-line"></span>
         </div>
 
-        <!-- 0. LIVE STREET RIVALRY SHOWCASE: BMW M3 GTR E46 VS PORSCHE CARRERA GT (PHOTOREALISTIC ACTION) -->
+        <!-- 0. LIVE STREET RIVALRY SHOWCASE: BMW M3 GTR E46 VS PORSCHE CARRERA GT -->
         <section class="mw-landing-section mw-sec-surface mw-sec-surface--grid mw-rivalry-duel-section" id="home-rivalry-duel-section" data-hud-sec="SEC_00" aria-label="BMW M3 GTR E46 vs Porsche Carrera GT Street Rivalry">
           <div class="mw-section-head">
-            <div>
-              <div class="mw-section-eyebrow" data-i18n="landing.rivalry_eyebrow">// DUELO DE ALTA VELOCIDAD &bull; ROCKPORT 2005 EDITION</div>
-              <h2 class="mw-section-title" data-i18n-html="landing.rivalry_title">BMW M3 GTR E46 <span class="mw-title-slash">VS</span> PORSCHE CARRERA GT</h2>
-            </div>
-            <div class="mw-section-meta" data-i18n="landing.rivalry_meta">WHEEL-TO-WHEEL // TELEMETR&Iacute;A 128HZ</div>
+            <h2 class="mw-section-title" data-i18n-html="landing.rivalry_title">BMW M3 GTR E46 <span class="mw-title-slash">VS</span> PORSCHE CARRERA GT</h2>
           </div>
 
-          <!-- Dual Photorealistic Action Racing Frames -->
+          <!-- Three-Panel Cinematic Gallery -->
           <div class="mw-rivalry-photo-grid">
             <article class="mw-rivalry-photo-card mw-rivalry-photo-card--primary">
               <span class="mw-card-corners" aria-hidden="true"></span>
               <div class="mw-rivalry-img-wrap">
                 <img
-                  src="assets/img/race-duel-m3-vs-carrera.jpg"
-                  alt="BMW M3 GTR E46 and Porsche Carrera GT racing wheel-to-wheel in Need for Speed Most Wanted 2005 Rockport City"
+                  src="assets/img/banners/BMW_M3_GTR_vinyl_color_4e1279ce.jpg"
+                  alt="BMW M3 GTR E46 con vinilo azul y plata en el muelle industrial de Rockport"
                   class="mw-rivalry-img"
                   loading="eager"
                   decoding="async"
                 />
                 <div class="mw-rivalry-img-scrim" aria-hidden="true"></div>
-                <div class="mw-rivalry-cam-badge">
-                  <span class="mw-live-pulse-dot" aria-hidden="true"></span>
-                  <span data-i18n="landing.cam1_tag">CAM 01 // DUELO EN CURVA INDUSTRIAL</span>
-                </div>
                 <div class="mw-rivalry-caption-bar">
                   <div>
-                    <strong data-i18n="landing.cam1_title">BATALLA RUEDA A RUEDA A +380 KM/H</strong>
-                    <span data-i18n="landing.cam1_sub">BMW M3 GTR E46 &amp; Porsche Carrera GT &bull; Asfalto h&uacute;medo de Rockport</span>
+                    <strong data-i18n="landing.cam1_title">BMW M3 GTR E46</strong>
+                    <span data-i18n="landing.cam1_sub">Vinilo oficial azul y plata</span>
                   </div>
                   <button type="button" class="mw-rivalry-quick-cta" onclick="openRankedSessionFromHome('bmw_fast')" data-i18n="landing.cam1_btn">VER TIEMPOS &rarr;</button>
                 </div>
@@ -893,24 +923,47 @@
             <article class="mw-rivalry-photo-card mw-rivalry-photo-card--secondary">
               <span class="mw-card-corners" aria-hidden="true"></span>
               <div class="mw-rivalry-img-wrap">
-                <img
-                  src="assets/img/race-overtake-carrera-m3.jpg"
-                  alt="Porsche Carrera GT attacking BMW M3 GTR E46 through overpass apex drift under highway bridge"
-                  class="mw-rivalry-img"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <video
+                  src="assets/img/videos/Porsche Carrera GT.mp4"
+                  poster="assets/img/cars/porsche-carrera-gt.jpg"
+                  class="mw-rivalry-img mw-cinematic-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
                 <div class="mw-rivalry-img-scrim" aria-hidden="true"></div>
-                <div class="mw-rivalry-cam-badge">
-                  <span class="mw-live-pulse-dot" aria-hidden="true"></span>
-                  <span data-i18n="landing.cam2_tag">CAM 02 // ADELANTAMIENTO EN PUENTE</span>
-                </div>
                 <div class="mw-rivalry-caption-bar">
                   <div>
-                    <strong data-i18n="landing.cam2_title">ATAQUE EN V&Eacute;RTICE // FRENOS AL ROJO</strong>
-                    <span data-i18n="landing.cam2_sub">Sector Downtown &bull; Competici&oacute;n Blacklist v1.3</span>
+                    <strong data-i18n="landing.cam2_title">+380 KM/H</strong>
+                    <span data-i18n="landing.cam2_sub">Sprint en asfalto h&uacute;medo</span>
                   </div>
                   <button type="button" class="mw-rivalry-quick-cta" onclick="openRankedSessionFromHome('junkman_fast')" data-i18n="landing.cam2_btn">DUELOS JUNKMAN &rarr;</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="mw-rivalry-photo-card mw-rivalry-photo-card--cinema">
+              <span class="mw-card-corners" aria-hidden="true"></span>
+              <div class="mw-rivalry-img-wrap">
+                <video
+                  src="assets/img/videos/Close_up_motorcycle_engine_wheel_81f0a4f8.mp4"
+                  poster="assets/img/banners/BMW_M3_GTR_vinyl_color_4e1279ce.jpg"
+                  class="mw-rivalry-img mw-cinematic-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+                <div class="mw-rivalry-img-scrim" aria-hidden="true"></div>
+                <div class="mw-rivalry-caption-bar">
+                  <div>
+                    <strong data-i18n="landing.cam3_title">MOTOR Y FRENOS</strong>
+                    <span data-i18n="landing.cam3_sub">Twin-turbo y pinzas forjadas</span>
+                  </div>
+                  <button type="button" class="mw-rivalry-quick-cta" data-view-target="view-tuning" data-i18n="landing.cam3_btn">VER SETUP &rarr;</button>
                 </div>
               </div>
             </article>
@@ -923,14 +976,14 @@
               <span class="mw-card-corners" aria-hidden="true"></span>
               <div class="mw-machine-head">
                 <div>
-                  <div class="mw-machine-tag" data-i18n="landing.m3_tag">ICONO HERO // CATEGOR&Iacute;A BMW NO JUNKMAN</div>
+                  <div class="mw-machine-tag" data-i18n="landing.m3_tag">&Iacute;CONO HERO // BMW NO JUNKMAN</div>
                   <h3 class="mw-machine-name">BMW M3 GTR E46 <span class="mw-machine-num">#46</span></h3>
                 </div>
                 <span class="mw-machine-class-pill">V8 RACING</span>
               </div>
 
               <p class="mw-machine-desc" data-i18n="landing.m3_desc">
-                La leyenda indiscutible de Rockport City. Chasis tubular de competici&oacute;n, alta carga aerodin&aacute;mica y el paso por curva m&aacute;s estable de toda la Blacklist.
+                Chasis tubular GT calibrado para curva.
               </p>
 
               <div class="mw-machine-specs-row">
@@ -969,14 +1022,14 @@
               <span class="mw-card-corners" aria-hidden="true"></span>
               <div class="mw-machine-head">
                 <div>
-                  <div class="mw-machine-tag" data-i18n="landing.cgt_tag">REY JUNKMAN // VELOCIDAD TERMINAL EXTREMA</div>
+                  <div class="mw-machine-tag" data-i18n="landing.cgt_tag">REY JUNKMAN // VELOCIDAD V10</div>
                   <h3 class="mw-machine-name">PORSCHE CARRERA GT <span class="mw-machine-num">V10</span></h3>
                 </div>
                 <span class="mw-machine-class-pill mw-pill-gold">FULL JUNKMAN</span>
               </div>
 
               <p class="mw-machine-desc" data-i18n="landing.cgt_desc">
-                La cumbre de la aceleraci&oacute;n y fuerza bruta con mejoras Junkman completas. El rival directo capaz de pulverizar r&eacute;cords en autopistas y sprints de alta velocidad.
+                V10 Junkman para m&aacute;xima velocidad terminal.
               </p>
 
               <div class="mw-machine-specs-row">
@@ -1108,7 +1161,7 @@
               <div class="mw-bento-panel-head">
                 <span class="mw-bento-tag">// DIRECT ACCESS</span>
                 <h3 class="mw-bento-title" data-i18n-html="landing.sessions_title">RANKED SESSIONS <span class="mw-title-slash">//</span> MODOS OFICIALES</h3>
-                <p class="mw-bento-desc" data-i18n="landing.sessions_desc">Accede directamente a los tiempos oficiales por categor&iacute;a t&eacute;cnica de preparaci&oacute;n y vuelta r&aacute;pida.</p>
+                <p class="mw-bento-desc" data-i18n="landing.sessions_desc">Clasificaciones oficiales por categor&iacute;a.</p>
               </div>
 
               <div class="mw-sessions-access-grid">
@@ -1167,9 +1220,7 @@
                   <span class="mw-bento-tag">SEASON 2026 // ROCKPORT</span>
                 </div>
                 <h3 class="mw-bento-title" data-i18n="landing.events_title">CHALLENGES &amp; BLACKLIST TOURNAMENTS</h3>
-                <p class="mw-bento-desc" data-i18n="landing.events_desc">
-                  Compite en retos comunitarios semanales de 4 niveles, escala en la clasificaci&oacute;n Blacklist 2026 y revisa llaves, brackets y resultados homologados.
-                </p>
+                <p class="mw-bento-desc" data-i18n="landing.events_desc">Retos semanales, llaves y Blacklist 2026.</p>
               </div>
 
               <div class="mw-event-highlights">
@@ -1197,20 +1248,24 @@
           </div>
         </section>
 
-        <!-- 4. MINIMALIST TACTICAL FOOTER (Telemetry Status & Socials) -->
-        <footer class="mw-landing-footer mw-landing-footer--slim" aria-label="Pie de página NFSMW Ranks">
-          <div class="mw-footer-bottom">
-            <span>&copy; 2026 NFSMW RANKS &bull; BLACK EDITION v1.3</span>
-            <div class="mw-footer-socials">
-              <a href="https://discord.gg/pgP45wSN8K" target="_blank" rel="noopener noreferrer" class="mw-footer-social-btn" aria-label="Discord Oficial">DISCORD</a>
-              <a href="https://www.youtube.com/results?search_query=NFSMW+World+Records" target="_blank" rel="noopener noreferrer" class="mw-footer-social-btn" aria-label="YouTube Récords">YOUTUBE</a>
-            </div>
-            <span class="mw-footer-db-status" id="home-footer-firebase-status">
-              <span class="mw-live-pulse-dot" aria-hidden="true"></span>
-              <span>FIREBASE RTDB // ONLINE SYNC</span>
-            </span>
+        <!-- 4. CIERRE VISUAL CON FOTO DE ESTUDIO Y BOTÓN VOLVER AL INICIO -->
+        <section class="mw-studio-closing" id="home-studio-closing" aria-label="Cierre visual BMW M3 GTR Studio">
+          <img
+            src="assets/img/cars/bmw-m3-gtr.jpg"
+            alt="BMW M3 GTR E46 #01 en estudio oscuro Blacklist"
+            class="mw-studio-closing-img"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="mw-studio-closing-scrim" aria-hidden="true"></div>
+          <div class="mw-studio-closing-inner">
+            <h2 class="mw-studio-closing-title" data-i18n="landing.closing_title">ARCHIVO #01 DE LA BLACKLIST</h2>
+            <button type="button" class="mw-hud-cta mw-hud-cta--primary" id="btn-back-to-top-hero" onclick="scrollHomeToTop()" data-text="VOLVER AL INICIO ↑">
+              <span class="mw-hud-cta-corners" aria-hidden="true"></span>
+              <span data-i18n="landing.closing_cta">VOLVER AL INICIO &uarr;</span>
+            </button>
           </div>
-        </footer>
+        </section>
 
       </main>
 
@@ -1226,16 +1281,18 @@
       <!-- Main Area for Rutas y Circuitos (Catalog & Filters Only) -->
       <main class="catalog-main" style="padding-top: calc(var(--navbar-height) + 28px);">
 
-        <!-- Banner for Rutas & Circuitos: Moving Video on Desktop, Static Image on Mobile -->
+        <!-- Banner for Rutas & Circuitos: Cinematic Close-Up Loop Video -->
         <div class="section-video-banner rc-stitch-banner" aria-label="Banner Rutas y Circuitos World Records">
-          <img
-            class="section-bg-video"
-            src="assets/img/routes-header-banner.jpg"
-            data-desktop-video-src="assets/img/Sports_car_driving_city_street_20261018145513.mp4"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
+          <video
+            class="section-bg-video mw-cinematic-video"
+            src="assets/img/videos/Close_up_motorcycle_engine_wheel_81f0a4f8.mp4"
+            poster="assets/img/banners/Convertir_foto_BMW_a_horizontal_a6d9b906.jpg"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+          ></video>
           <div class="section-bg-vignette"></div>
 
           <div class="rc-banner-content-wrap">
@@ -1326,27 +1383,28 @@
        Opened when clicking any route card in Circuito, Sprint, or Drag
        ======================================================================== -->
   <section id="view-leaderboard" class="view-section" aria-label="Leaderboard Oficial de Pista">
-    <!-- Full-Page Background: Moving Video on Desktop, Static Image on Mobile -->
+    <!-- Full-Page Background: Cinematic Close-Up Loop Video -->
     <div class="leaderboard-view-bg-video-wrap" aria-hidden="true">
-      <img
-        class="leaderboard-page-bg-video"
-        src="assets/img/bmw-m3-hero-dark.jpg"
-        data-desktop-video-src="assets/img/BMW_M3_GTR_parked_street_20261017132334.mp4"
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
+      <video
+        class="leaderboard-page-bg-video mw-cinematic-video"
+        src="assets/img/videos/Close_up_motorcycle_engine_wheel_81f0a4f8.mp4"
+        poster="assets/img/banners/BMW_M3_GTR_vinyl_color_4e1279ce.jpg"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="metadata"
+      ></video>
       <div class="leaderboard-page-bg-overlay"></div>
     </div>
 
     <div class="secondary-view-wrap" style="max-width: 1380px;">
 
-      <!-- Leaderboard Banner: Moving Video on Desktop, Static Image on Mobile -->
+      <!-- Leaderboard Banner: Horizontal Overpass BMW M3 GTR -->
       <div class="section-video-banner lb-video-banner leaderboard-banner-wrapper rc-stitch-banner" aria-label="Banner Leaderboard Oficial de Pistas">
         <img
           class="section-bg-video banner-video-bg"
-          src="assets/img/routes-header-banner.jpg"
-          data-desktop-video-src="assets/img/Sports_car_driving_city_street_20261018145513.mp4"
+          src="assets/img/banners/Convertir_foto_BMW_a_horizontal_a6d9b906.jpg"
           alt=""
           loading="lazy"
           decoding="async"
@@ -1633,6 +1691,9 @@
           </tbody>
         </table>
       </div>
+
+      <!-- Pro Driver Profile & Large-Number Stats Banner (shown dynamically on driver search) -->
+      <div id="hof-driver-spotlight-banner" class="hof-driver-spotlight-banner" aria-live="polite" hidden></div>
 
     </div>
   </section>
@@ -2005,7 +2066,7 @@
             </div>
             <div class="nfs-kpi-card kpi-purple">
               <div class="nfs-kpi-label">REGISTRATION STATUS</div>
-              <div class="nfs-kpi-value" style="color: #34d399;">OPEN &bull; 2026</div>
+              <div class="nfs-kpi-value" style="color: #f2a85a;">OPEN &bull; 2026</div>
               <div class="nfs-kpi-meta">Inscripciones Abiertas en Vivo</div>
             </div>
             <div class="nfs-kpi-card kpi-white">
@@ -2792,7 +2853,7 @@
       <!-- 1. HERO CARD: CARÁTULA OFICIAL BLACK EDITION + DESCARGA ESTILO RELÁMPAGO -->
       <div class="dl-hero-card">
         <div class="dl-cover-wrap">
-          <img src="assets/img/nfsmw-black-edition-cover.jpg" alt="Need for Speed Most Wanted Black Edition PC DVD Cover" class="dl-cover-img" />
+          <img src="assets/img/banners/nfsmw-black-edition-cover.jpg" alt="Need for Speed Most Wanted Black Edition PC DVD Cover" class="dl-cover-img" />
         </div>
 
         <div class="dl-hero-info">
@@ -2929,7 +2990,7 @@
         <span class="member-stat-icon">🏁</span>
         <div class="member-stat-info">
           <span class="member-stat-label">RANK C</span>
-          <span class="member-stat-val" id="members-stat-c" style="color: #a3e635;">60</span>
+          <span class="member-stat-val" id="members-stat-c" style="color: #e89643;">60</span>
         </div>
       </div>
     </div>
@@ -3008,7 +3069,7 @@
     <!-- 1. HERO LAUNCHER STAGE -->
     <div class="mwo-hero-stage">
       <!-- Atmospheric Visual Backing -->
-      <div class="mwo-hero-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQOx2c4q7r06CDf6nkmg9Zug3fnaT-KQEH_m3deDxR7f_nvk5K00b2gC0jnl6A5LWrug9TQ9PyaTdKOeXF1nvKjX9CeOLF_YiISpvjK5daGQPkpkj1JiJj33z0yzjrc1xF2e0v8d_XRU-ezKXH7Qf5q8sGEsh_iXVFR9Opa-M67S9z0rtA96YI2NxcKb2e9gNaoSqEOT8VypqzZ8anAZ3Sisi5KoweuHjbxDkuwtbS');"></div>
+      <div class="mwo-hero-bg" style="background-image: url('assets/img/banners/Convertir_foto_BMW_a_horizontal_a6d9b906.jpg');"></div>
       <div class="mwo-hero-vignette"></div>
       <div class="mwo-hero-radial"></div>
 
@@ -3026,7 +3087,7 @@
             <span>MOTOR: <strong>WEBGL 2.0 / 60 FPS</strong></span>
           </div>
           <div class="mwo-hud-item">
-            <span class="material-symbols-outlined" style="font-size: 16px; color: #10b981;">network_check</span>
+            <span class="material-symbols-outlined" style="font-size: 16px; color: #e58f3c;">network_check</span>
             <span>LATENCIA: <strong>~24ms P2P</strong></span>
           </div>
           <div class="mwo-hud-item">
@@ -3127,7 +3188,7 @@
         <div class="mwo-servers-header">
           <div>
             <div class="mwo-section-tag">
-              <span class="material-symbols-outlined" style="font-size: 14px; color: #10b981;">hub</span>
+              <span class="material-symbols-outlined" style="font-size: 14px; color: #e58f3c;">hub</span>
               <span>LOBBIES MULTIJUGADOR // TIEMPO REAL</span>
             </div>
             <h2 class="mwo-section-title">SERVIDORES ACTIVOS EN VIVO</h2>
@@ -3462,7 +3523,7 @@
             </div>
             <div>
               <div class="mwo-diag-meta">
-                <span class="material-symbols-outlined" style="font-size: 14px; color: #10b981;">check_circle</span>
+                <span class="material-symbols-outlined" style="font-size: 14px; color: #e58f3c;">check_circle</span>
                 <span>DIAGNÓSTICO DEL SISTEMA AUTOMÁTICO</span>
               </div>
               <h3 class="mwo-diag-heading">TU EQUIPO ESTÁ 100% LISTO PARA CORRER A 60 FPS</h3>
@@ -3778,7 +3839,7 @@
             <div class="creator-pill-meta">
               <span>28 WRs</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>912,240</strong>
               </span>
             </div>
@@ -3792,7 +3853,7 @@
             <div class="creator-pill-meta">
               <span>24 WRs</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>489,880</strong>
               </span>
             </div>
@@ -3806,7 +3867,7 @@
             <div class="creator-pill-meta">
               <span>19 WRs</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>468,140</strong>
               </span>
             </div>
@@ -3820,7 +3881,7 @@
             <div class="creator-pill-meta">
               <span>15 WRs</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>382,300</strong>
               </span>
             </div>
@@ -3834,7 +3895,7 @@
             <div class="creator-pill-meta">
               <span>12 WRs</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>363,160</strong>
               </span>
             </div>
@@ -3851,7 +3912,7 @@
             <div class="creator-pill-meta">
               <span>11 WRs</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>341,900</strong>
               </span>
             </div>
@@ -3865,7 +3926,7 @@
             <div class="creator-pill-meta">
               <span>9 WRs</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>322,680</strong>
               </span>
             </div>
@@ -3879,7 +3940,7 @@
             <div class="creator-pill-meta">
               <span>36 posts</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>303,030</strong>
               </span>
             </div>
@@ -3893,7 +3954,7 @@
             <div class="creator-pill-meta">
               <span>89 posts</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>298,780</strong>
               </span>
             </div>
@@ -3907,7 +3968,7 @@
             <div class="creator-pill-meta">
               <span>49 posts</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>273,330</strong>
               </span>
             </div>
@@ -3919,14 +3980,14 @@
       <div class="creators-row">
         <div class="creator-pill-card">
           <div class="creator-pill-avatar avatar-tool">
-            <img src="assets/img/firebase-logo.png" alt="Google Firebase" />
+            <img src="assets/img/brand/firebase-logo.png" alt="Google Firebase" />
           </div>
           <div class="creator-pill-info">
             <div class="creator-pill-name">Google Firebase</div>
             <div class="creator-pill-meta">
               <span>Realtime DB</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>86 Tracks</strong>
               </span>
             </div>
@@ -3935,14 +3996,14 @@
 
         <div class="creator-pill-card">
           <div class="creator-pill-avatar avatar-tool">
-            <img src="assets/img/spaceship-logo.png" alt="Spaceship" />
+            <img src="assets/img/brand/spaceship-logo.png" alt="Spaceship" />
           </div>
           <div class="creator-pill-info">
             <div class="creator-pill-name">Spaceship</div>
             <div class="creator-pill-meta">
               <span>DNS &amp; Cloud</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>258,190</strong>
               </span>
             </div>
@@ -3951,14 +4012,14 @@
 
         <div class="creator-pill-card">
           <div class="creator-pill-avatar avatar-tool">
-            <img src="assets/img/uiverse-mark.svg" alt="Uiverse.io" />
+            <img src="assets/img/brand/uiverse-mark.svg" alt="Uiverse.io" />
           </div>
           <div class="creator-pill-info">
             <div class="creator-pill-name">Uiverse.io Galaxy</div>
             <div class="creator-pill-meta">
               <span>UI Architecture</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>239,120</strong>
               </span>
             </div>
@@ -3967,14 +4028,14 @@
 
         <div class="creator-pill-card">
           <div class="creator-pill-avatar avatar-tool">
-            <img src="assets/img/logonfsmwranks-svg.svg" alt="NFSMW Telemetry" />
+            <img src="assets/img/brand/logonfsmwranks-svg.svg" alt="NFSMW Telemetry" />
           </div>
           <div class="creator-pill-info">
             <div class="creator-pill-name">Rockport 128Hz</div>
             <div class="creator-pill-meta">
               <span>Telemetry Engine</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>216,970</strong>
               </span>
             </div>
@@ -3988,7 +4049,7 @@
             <div class="creator-pill-meta">
               <span>Global Edge CDN</span>
               <span class="creator-pill-score">
-                <img src="assets/img/uiverse-mark.svg" alt="" />
+                <img src="assets/img/brand/uiverse-mark.svg" alt="" />
                 <strong>208,710</strong>
               </span>
             </div>
@@ -4059,87 +4120,22 @@
   </section>
 
   <!-- ========================================================================
-       4C. UIVERSE.IO 5-COLUMN SITE FOOTER
+       4C. SIMPLE BRAND & LINKS FOOTER
        ======================================================================== -->
-  <footer class="uiverse-site-footer" aria-label="Site Footer">
-    <div class="uiverse-footer-inner">
-
-      <!-- Column 1: Brand, License & Socials -->
-      <div class="footer-brand-col">
-        <a href="#view-elements" class="uiverse-logo" data-view-target="view-elements" style="margin-bottom: 12px;">
-          <img src="assets/img/logonfsmwranks-svg.svg" alt="Need for Speed Most Wanted Logo" class="brand-logo-img" />
-          <span class="brand-logo-text">NFSMW RANKS</span>
-        </a>
-        <p class="footer-tagline">Need for Speed Most Wanted | Rockport World Records</p>
-
-        <div class="footer-license-title">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 3v18M5 8l7-5 7 5M5 8l-2 7h4l-2-7zm14 0l-2 7h4l-2-7z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>MIT License &amp; 128Hz Telemetry</span>
-        </div>
-        <p class="footer-license-desc">
-          All content (World Records, Ghosts &amp; UI elements) on this site are synchronized with <a href="#view-challenges" data-view-target="view-challenges">Firebase Realtime DB</a>.
-        </p>
-
-        <div class="footer-socials">
-          <a href="#view-elements" aria-label="Instagram" class="footer-social-link">
-            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          </a>
-          <a href="#view-elements" aria-label="Twitter / X" class="footer-social-link">
-            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 5.8a8.49 8.49 0 0 1-2.36.64 4.13 4.13 0 0 0 1.81-2.27 8.21 8.21 0 0 1-2.61 1 4.1 4.1 0 0 0-7 3.74 11.64 11.64 0 0 1-8.45-4.29 4.16 4.16 0 0 0-.55 2.07 4.09 4.09 0 0 0 1.82 3.41 4.05 4.05 0 0 1-1.86-.51v.05a4.1 4.1 0 0 0 3.3 4 4.2 4.2 0 0 1-1.85.07 4.11 4.11 0 0 0 3.83 2.84A8.22 8.22 0 0 1 3 18.34a11.57 11.57 0 0 0 6.29 1.85A11.59 11.59 0 0 0 21 8.45v-.53A8.43 8.43 0 0 0 22 5.8z"/></svg>
-          </a>
-          <a href="#view-elements" aria-label="Discord" class="footer-social-link">
-            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.25a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04c-1.7.29-3.35.8-4.89 1.52a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.07 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .09.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Column 2: Tools -->
-      <div class="footer-nav-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="#view-elements" data-view-target="view-elements">Google Firebase RTDB</a></li>
-          <li><a href="#view-elements" data-view-target="view-elements">Spaceship Cloud DNS</a></li>
-          <li><a href="#view-elements" data-view-target="view-elements">Uiverse.io Galaxy</a></li>
-          <li><a href="#view-elements" data-view-target="view-elements">GitHub Pages CDN</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 3: Resources -->
-      <div class="footer-nav-col">
-        <h4>Resources</h4>
-        <ul>
-          <li><a href="#view-challenges" data-view-target="view-challenges">86 Official Tracks</a></li>
-          <li><a href="#view-elements" data-view-target="view-elements">Official Cars (10)</a></li>
-          <li><a href="#view-blog" data-view-target="view-blog">Blacklist 2026 Roster</a></li>
-          <li><a href="#view-spotlight" data-view-target="view-spotlight">Top Ranked</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 4: Information -->
-      <div class="footer-nav-col">
-        <h4>Information</h4>
-        <ul>
-          <li><a href="admin.html" style="color: #ffb800; font-weight: 700;">⚖️ Comisaría Oficial (Admin)</a></li>
-          <li><a href="#view-blog" data-view-target="view-blog">128Hz Telemetry Rules</a></li>
-          <li><a href="#view-challenges" data-view-target="view-challenges">Post Guidelines</a></li>
-          <li><a href="#view-elements" data-open-auth>Give feedback</a></li>
-          <li><a href="#view-elements" data-open-auth>Report bug</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 5: Legal -->
-      <div class="footer-nav-col">
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="#view-elements" data-view-target="view-elements">Terms and Conditions</a></li>
-          <li><a href="#view-elements" data-view-target="view-elements">Privacy policy</a></li>
-          <li><a href="#view-elements" data-view-target="view-elements">Cookie policy</a></li>
-          <li><a href="#view-elements" data-view-target="view-elements">Disclaimer</a></li>
-        </ul>
-      </div>
-
+  <footer class="uiverse-site-footer mw-simple-footer" aria-label="Pie de página NFSMW Ranks">
+    <div class="mw-simple-footer-inner">
+      <a href="#view-elements" class="mw-simple-footer-brand" data-view-target="view-elements">
+        <span>NFSMW RANKS</span>
+      </a>
+      <nav class="mw-simple-footer-links" aria-label="Enlaces del sitio">
+        <a href="#view-elements" data-view-target="view-elements" data-i18n="landing.footer_home">Inicio</a>
+        <a href="#view-challenges" data-view-target="view-challenges">Leaderboards</a>
+        <a href="#view-spotlight" data-view-target="view-spotlight">Ranked</a>
+        <a href="#view-blog" data-view-target="view-blog" data-i18n="landing.footer_tournaments">Torneos</a>
+        <a href="https://discord.gg/pgP45wSN8K" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="https://www.youtube.com/results?search_query=NFSMW+World+Records" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="admin.html">Admin</a>
+      </nav>
     </div>
   </footer>
 
@@ -4181,7 +4177,7 @@
   <div id="modal-submission-success" class="nfs-submission-modal" role="dialog" aria-modal="true" style="display: none;">
     <div class="nfs-sub-modal-content">
       <div class="nfs-sub-modal-header">
-        <span class="modal-badge-chip" style="font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: #22c55e;">✅ OFFICIAL CERTIFICATION • NFSRANKSMW</span>
+        <span class="modal-badge-chip" style="font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: #f2a85a;">OFFICIAL CERTIFICATION • NFSRANKSMW</span>
         <button type="button" class="nfs-sub-modal-close" onclick="closeSubmissionSuccessModal()">✕</button>
       </div>
       <div style="font-size: 40px; margin-bottom: 12px;">🏆</div>
@@ -4309,7 +4305,7 @@
     <div class="pwa-install-modal-card">
       <div class="pwa-install-modal-head">
         <div class="pwa-install-modal-brand">
-          <img src="assets/img/pwa-icon-192.png" alt="NFSMW Ranks App" class="pwa-install-modal-icon" />
+          <img src="assets/img/brand/pwa-icon-192.png" alt="NFSMW Ranks App" class="pwa-install-modal-icon" />
           <div>
             <h3 id="pwa-modal-title">INSTALAR NFSMW RANKS APP</h3>
             <p id="pwa-modal-subtitle">Aplicación Web Progresiva (PWA)</p>
@@ -4338,14 +4334,14 @@
   <script src="assets/js/tournaments-data.js?v=20261027_v10"></script>
   <script src="assets/js/tuning-data.js?v=20261027_v10"></script>
   <script src="assets/js/members-data.js?v=20261027_v10"></script>
-  <script src="assets/js/i18n.js?v=20261027_v11"></script>
+  <script src="assets/js/i18n.js?v=20261206_v14"></script>
   <!-- Community & Telemetry Controller -->
-  <script src="assets/js/community-controller.js?v=20261027_v11"></script>
+  <script src="assets/js/community-controller.js?v=20261211_v16"></script>
   <!-- UI Interactions & Dynamic Glitch Effects -->
   <script src="assets/js/ui-interactions.js?v=20261027_v11"></script>
   <!-- Main Interactive & Firebase Sync Engine -->
-  <script src="assets/js/app-cloner.js?v=20261027_v11"></script>
+  <script src="assets/js/app-cloner.js?v=20261213_v19"></script>
   <!-- NFSMWO Web Controller -->
-  <script src="assets/js/nfsmwo-controller.js?v=20261027_v11"></script>
+  <script src="assets/js/nfsmwo-controller.js?v=20261213_v18"></script>
 </body>
 </html>

@@ -14,19 +14,19 @@
   "categories": ["games", "sports", "entertainment"],
   "icons": [
     {
-      "src": "assets/img/pwa-icon-192.png",
+      "src": "assets/img/brand/pwa-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/img/pwa-icon-512.png",
+      "src": "assets/img/brand/pwa-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/img/pwa-icon-512.png",
+      "src": "assets/img/brand/pwa-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -37,19 +37,19 @@
       "name": "86 Rutas & Leaderboards",
       "short_name": "Rutas",
       "url": "./#view-challenges",
-      "icons": [{ "src": "assets/img/pwa-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "assets/img/brand/pwa-icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Top Ranked",
       "short_name": "Top Ranked",
       "url": "./#view-spotlight",
-      "icons": [{ "src": "assets/img/pwa-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "assets/img/brand/pwa-icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Driver Dossier",
       "short_name": "Driver",
       "url": "./#view-telemetry",
-      "icons": [{ "src": "assets/img/pwa-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "assets/img/brand/pwa-icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

@@ -1,28 +1,31 @@
 /* NFSMW Ranks Progressive Web App Service Worker */
-const CACHE_NAME = 'nfsmw-ranks-pwa-v1';
+const CACHE_NAME = 'nfsmw-ranks-pwa-v9';
 
 const APP_SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './assets/css/reset-and-tokens.css',
-  './assets/css/navbar-dropdowns.css',
-  './assets/css/sidebar-and-grid.css?v=20261027_v11',
-  './assets/css/uiverse-elements.css',
-  './assets/css/community.css?v=20261027_v11',
-  './assets/css/ticket-theme.css?v=20261027_v11',
-  './assets/css/components.css?v=20261027_v11',
-  './assets/css/nfsmwo-web.css?v=20261027_v11',
+  './assets/css/reset-and-tokens.css?v=20261213_v18',
+  './assets/css/navbar-dropdowns.css?v=20261213_v18',
+  './assets/css/sidebar-and-grid.css?v=20261213_v18',
+  './assets/css/uiverse-elements.css?v=20261213_v18',
+  './assets/css/community.css?v=20261213_v18',
+  './assets/css/ticket-theme.css?v=20261213_v18',
+  './assets/css/components.css?v=20261213_v19',
+  './assets/css/nfsmwo-web.css?v=20261213_v18',
   './assets/js/firebase-config.js?v=20261027_v10',
   './assets/js/routes-data.js?v=20261027_v10',
-  './assets/js/i18n.js?v=20261027_v11',
+  './assets/js/i18n.js?v=20261206_v14',
+  './assets/js/community-controller.js?v=20261211_v16',
   './assets/js/ui-interactions.js?v=20261027_v11',
-  './assets/js/app-cloner.js?v=20261027_v11',
-  './assets/img/home-mobile-hero-bg.jpg',
-  './assets/img/routes-header-banner.jpg',
-  './assets/img/pwa-icon-192.png',
-  './assets/img/pwa-icon-512.png',
-  './assets/img/favicon.svg'
+  './assets/js/app-cloner.js?v=20261213_v19',
+  './assets/img/banners/BMW_M3_GTR_vinyl_color_4e1279ce.jpg',
+  './assets/img/banners/Convertir_foto_BMW_a_horizontal_a6d9b906.jpg',
+  './assets/img/cars/bmw-m3-gtr.jpg',
+  './assets/img/close-up-engine-wheel-sequence/part-01/frame_0001.webp',
+  './assets/img/brand/pwa-icon-192.png',
+  './assets/img/brand/pwa-icon-512.png',
+  './assets/img/brand/favicon.svg'
 ];
 
 self.addEventListener('install', (event) => {
