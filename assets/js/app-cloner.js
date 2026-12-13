@@ -7461,7 +7461,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Fullscreen Scroll-Driven 150-Frame WebP Sequence Showcase (#home-cinema-scroll-section)
+  // Fullscreen Scroll-Driven Video Sequence Showcase (#home-cinema-scroll-section)
+  // Scrubs directly from assets/img/videos/Close_up_motorcycle_engine_wheel_81f0a4f8.mp4 (no extra frame folder needed for GitHub)
   function initHomeCinemaScrollSequence() {
     const section = document.getElementById("home-cinema-scroll-section");
     const stage = document.getElementById("mw-seq-sticky-stage");
@@ -7473,32 +7474,34 @@ document.addEventListener("DOMContentLoaded", () => {
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
-    const TOTAL_FRAMES = 150;
-    const FRAMES_PER_PART = 50;
-    const FRAME_BASE = "assets/img/close-up-engine-wheel-sequence/";
+    const VIDEO_SRC = "assets/img/videos/Close_up_motorcycle_engine_wheel_81f0a4f8.mp4";
+    const FALLBACK_POSTER = "assets/img/banners/BMW_M3_GTR_vinyl_color_4e1279ce.jpg";
     const progressFill = document.getElementById("mw-seq-progress-fill");
     const beats = Array.from(section.querySelectorAll("[data-seq-beat]"));
     const dots = Array.from(section.querySelectorAll("[data-seq-dot]"));
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const frames = new Array(TOTAL_FRAMES);
-    const frameLoaded = new Uint8Array(TOTAL_FRAMES);
-    const frameRequested = new Uint8Array(TOTAL_FRAMES);
+    const video = document.createElement("video");
+    video.src = VIDEO_SRC;
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.preload = "auto";
+    video.crossOrigin = "anonymous";
 
+    let fallbackImg = null;
+    let videoReady = false;
+    let videoDuration = 0;
+    let isSeeking = false;
+    let lastDrawnTime = -1;
     let canvasW = 0;
     let canvasH = 0;
-    let targetFrame = 0;
-    let renderedFrame = -1;
-    let smoothFrame = 0;
+    let targetProgress = 0;
+    let smoothProgress = 0;
     let currentBeat = 0;
     let rafId = 0;
-    let allPreloadStarted = false;
-
-    function frameUrl(idx) {
-      const part = Math.floor(idx / FRAMES_PER_PART) + 1;
-      const frame = idx + 1;
-      return `${FRAME_BASE}part-${String(part).padStart(2, "0")}/frame_${String(frame).padStart(4, "0")}.webp`;
-    }
+    let mobileUnlocked = false;
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -7512,101 +7515,56 @@ document.addEventListener("DOMContentLoaded", () => {
         canvasH = nextH;
         canvas.width = nextW;
         canvas.height = nextH;
-        renderedFrame = -1;
+        lastDrawnTime = -1;
       }
     }
 
-    function findNearestLoaded(idx) {
-      if (frameLoaded[idx]) return frames[idx];
-      for (let step = 1; step < TOTAL_FRAMES; step++) {
-        if (idx - step >= 0 && frameLoaded[idx - step]) return frames[idx - step];
-        if (idx + step < TOTAL_FRAMES && frameLoaded[idx + step]) return frames[idx + step];
-      }
-      return null;
-    }
-
-    function drawCover(img) {
-      if (!img || !img.naturalWidth || !img.naturalHeight || !canvasW || !canvasH) return;
-      const imgRatio = img.naturalWidth / img.naturalHeight;
+    function drawCover(media, mw, mh) {
+      if (!media || !mw || !mh || !canvasW || !canvasH) return;
+      const mediaRatio = mw / mh;
       const canvasRatio = canvasW / canvasH;
       let drawW = canvasW;
       let drawH = canvasH;
       let offsetX = 0;
       let offsetY = 0;
-      if (canvasRatio > imgRatio) {
+      if (canvasRatio > mediaRatio) {
         drawW = canvasW;
-        drawH = canvasW / imgRatio;
+        drawH = canvasW / mediaRatio;
         offsetY = (canvasH - drawH) * 0.5;
       } else {
         drawH = canvasH;
-        drawW = canvasH * imgRatio;
+        drawW = canvasH * mediaRatio;
         offsetX = (canvasW - drawW) * 0.5;
       }
-      ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+      ctx.drawImage(media, offsetX, offsetY, drawW, drawH);
     }
 
-    function renderIndex(idx, force) {
-      const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, idx));
-      if (!force && clamped === renderedFrame && frameLoaded[clamped]) return;
-      const img = findNearestLoaded(clamped);
-      if (!img) return;
-      drawCover(img);
-      renderedFrame = frameLoaded[clamped] ? clamped : renderedFrame;
-    }
-
-    function loadFrame(idx, onDone) {
-      if (idx < 0 || idx >= TOTAL_FRAMES) {
-        if (onDone) onDone();
-        return;
-      }
-      if (frameLoaded[idx]) {
-        if (onDone) onDone();
-        return;
-      }
-      if (frameRequested[idx]) {
-        if (onDone) onDone();
-        return;
-      }
-      frameRequested[idx] = 1;
-      const img = new Image();
-      img.decoding = "async";
-      img.onload = () => {
-        frames[idx] = img;
-        frameLoaded[idx] = 1;
-        if (renderedFrame < 0 || Math.abs(Math.round(smoothFrame) - idx) <= 2) {
-          renderIndex(Math.round(smoothFrame), true);
+    function paintCurrentFrame(force) {
+      if (canvasW <= 2 || canvasH <= 2) resizeCanvas();
+      if (videoReady && video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
+        if (force || Math.abs(video.currentTime - lastDrawnTime) > 0.004) {
+          drawCover(video, video.videoWidth, video.videoHeight);
+          lastDrawnTime = video.currentTime;
         }
-        if (onDone) onDone();
-      };
-      img.onerror = () => {
-        if (onDone) onDone();
-      };
-      img.src = frameUrl(idx);
-    }
-
-    function preloadKeyframes() {
-      loadFrame(0);
-      loadFrame(TOTAL_FRAMES - 1);
-      for (let i = 10; i < TOTAL_FRAMES - 1; i += 10) {
-        loadFrame(i);
+      } else if (fallbackImg && fallbackImg.naturalWidth > 0) {
+        drawCover(fallbackImg, fallbackImg.naturalWidth, fallbackImg.naturalHeight);
       }
     }
 
-    function preloadAllFramesPolitely() {
-      if (allPreloadStarted) return;
-      allPreloadStarted = true;
-      const queue = [];
-      for (let i = 0; i < TOTAL_FRAMES; i++) {
-        if (!frameRequested[i]) queue.push(i);
+    function seekVideoToProgress(prog) {
+      if (!videoReady || !videoDuration) return;
+      const maxTime = Math.max(0.01, videoDuration - 0.04);
+      const desiredTime = Math.max(0, Math.min(maxTime, prog * maxTime));
+      if (!isSeeking && Math.abs(desiredTime - video.currentTime) > 0.018) {
+        isSeeking = true;
+        try {
+          video.currentTime = desiredTime;
+        } catch (err) {
+          isSeeking = false;
+        }
+      } else if (!isSeeking) {
+        paintCurrentFrame(false);
       }
-      let cursor = 0;
-      const CONCURRENCY = 6;
-      function pump() {
-        if (cursor >= queue.length) return;
-        const nextIdx = queue[cursor++];
-        loadFrame(nextIdx, pump);
-      }
-      for (let c = 0; c < CONCURRENCY; c++) pump();
     }
 
     function setActiveBeat(progress) {
@@ -7639,24 +7597,23 @@ document.addEventListener("DOMContentLoaded", () => {
       if (homeView && !homeView.classList.contains("is-active")) return;
       if (canvasW <= 2 || canvasH <= 2) resizeCanvas();
 
-      const progress = computeScrollProgress();
-      targetFrame = progress * (TOTAL_FRAMES - 1);
-      setActiveBeat(progress);
+      targetProgress = computeScrollProgress();
+      setActiveBeat(targetProgress);
 
       if (reduceMotion) {
-        smoothFrame = targetFrame;
-        renderIndex(Math.round(smoothFrame), false);
+        smoothProgress = targetProgress;
+        seekVideoToProgress(smoothProgress);
         return;
       }
 
-      const diff = targetFrame - smoothFrame;
-      if (Math.abs(diff) > 0.08) {
-        smoothFrame += diff * 0.24;
-        renderIndex(Math.round(smoothFrame), false);
+      const diff = targetProgress - smoothProgress;
+      if (Math.abs(diff) > 0.0012) {
+        smoothProgress += diff * 0.22;
+        seekVideoToProgress(smoothProgress);
         rafId = requestAnimationFrame(tick);
       } else {
-        smoothFrame = targetFrame;
-        renderIndex(Math.round(smoothFrame), false);
+        smoothProgress = targetProgress;
+        seekVideoToProgress(smoothProgress);
       }
     }
 
@@ -7664,35 +7621,71 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!rafId) rafId = requestAnimationFrame(tick);
     }
 
-    resizeCanvas();
-    preloadKeyframes();
+    // Load instant fallback poster so canvas is never blank while video metadata buffers
+    const posterLoader = new Image();
+    posterLoader.decoding = "async";
+    posterLoader.onload = () => {
+      fallbackImg = posterLoader;
+      if (!videoReady) paintCurrentFrame(true);
+    };
+    posterLoader.src = FALLBACK_POSTER;
 
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            preloadAllFramesPolitely();
-            io.disconnect();
-          }
-        },
-        { rootMargin: "1200px 0px" }
-      );
-      io.observe(section);
-    } else {
-      preloadAllFramesPolitely();
+    video.addEventListener("loadedmetadata", () => {
+      if (video.duration && isFinite(video.duration)) {
+        videoDuration = video.duration;
+      }
+    });
+
+    video.addEventListener("loadeddata", () => {
+      videoReady = true;
+      if (video.duration && isFinite(video.duration)) {
+        videoDuration = video.duration;
+      }
+      paintCurrentFrame(true);
+      seekVideoToProgress(smoothProgress);
+    });
+
+    video.addEventListener("seeked", () => {
+      isSeeking = false;
+      paintCurrentFrame(true);
+      if (videoDuration) {
+        const maxTime = Math.max(0.01, videoDuration - 0.04);
+        const desiredTime = Math.max(0, Math.min(maxTime, smoothProgress * maxTime));
+        if (Math.abs(desiredTime - video.currentTime) > 0.025) {
+          scheduleUpdate();
+        }
+      }
+    });
+
+    // Silent unlock for mobile Safari/Chrome programmatic video seeking
+    function unlockVideoOnce() {
+      if (mobileUnlocked) return;
+      mobileUnlocked = true;
+      const p = video.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          video.pause();
+          seekVideoToProgress(smoothProgress);
+        }).catch(() => {});
+      }
     }
+    window.addEventListener("touchstart", unlockVideoOnce, { passive: true, once: true });
+    window.addEventListener("pointerdown", unlockVideoOnce, { passive: true, once: true });
+
+    resizeCanvas();
+    video.load();
 
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", () => {
       resizeCanvas();
-      renderIndex(Math.round(smoothFrame), true);
+      paintCurrentFrame(true);
       scheduleUpdate();
     }, { passive: true });
 
     window.refreshHomeCinemaSequence = () => {
       resizeCanvas();
+      paintCurrentFrame(true);
       scheduleUpdate();
-      renderIndex(Math.round(smoothFrame), true);
     };
 
     scheduleUpdate();
