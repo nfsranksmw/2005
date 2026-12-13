@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview Web Championship Standings</title>
+  <link rel="stylesheet" href="../assets/css/reset-and-tokens.css" />
+  <link rel="stylesheet" href="../assets/css/navbar-dropdowns.css" />
+  <link rel="stylesheet" href="../assets/css/sidebar-and-grid.css" />
+  <link rel="stylesheet" href="../assets/css/uiverse-elements.css" />
+  <link rel="stylesheet" href="../assets/css/community.css" />
+  <link rel="stylesheet" href="../assets/css/ticket-theme.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <style>
+    body {
+      background: #09080e;
+      color: #fff;
+      padding: 30px;
+      font-family: 'Montserrat', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h1 style="font-family: 'Cabinet Grotesk', 'Montserrat', sans-serif; font-size: 24px; color: #ff7700; text-transform: uppercase; margin: 0 0 6px 0; letter-spacing: 0.05em;">
+          🏆 CLASIFICACIÓN GENERAL // BLACKLIST 2026 (BOLSA ROCKPORT)
+        </h1>
+        <p style="color: #94a3b8; font-size: 13px; margin: 0;">
+          Tarjetas oficiales de clasificación: Sin textos secundarios bajo el nombre, ordenadas por mayor Dinero en Bolsa ($ REP de mayor a menor), con bonificación de +$500.000 por cada 1.000 PTS y efecto espejo en el premio acumulado.
+        </p>
+      </div>
+      <div>
+        <span style="display: inline-block; padding: 6px 14px; background: rgba(255,119,0,0.1); border: 1px solid rgba(255,119,0,0.3); color: #ff9d42; font-weight: 700; font-size: 12px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.08em;">
+          🏆 Mayor Dinero en Bolsa
+        </span>
+      </div>
+    </div>
+
+    <!-- Controles y métricas requeridas por renderBlacklistUI -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <span class="nfs-type-pill type-circuito" id="bl-standings-pilots-count">10 PILOTOS</span>
+        <span style="font-family: var(--font-mono); font-size: 13px; color: #fde047;" id="bl-standings-leader">Líder</span>
+        <span style="font-family: var(--font-mono); font-size: 13px; color: #34d399;" id="bl-standings-rep">$ REP</span>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <select id="filter-standings-group" class="nfs-lb-select"><option value="all" selected>Todos los Grupos</option></select>
+        <select id="filter-standings-sort" class="nfs-lb-select"><option value="esports" selected>🏆 Clasificación Oficial Rockport</option></select>
+      </div>
+    </div>
+
+    <!-- TABLA OFICIAL COMPLETA (Única Vista Oficial en Champion Standing) -->
+    <div class="nfs-table-wrap" id="standings-table-wrapper" style="display: block;">
+      <table class="nfs-uiverse-table" style="width: 100%;">
+        <thead>
+          <tr>
+            <th style="width: 68px; text-align: center;">#</th>
+            <th>Piloto &amp; Escudería</th>
+            <th style="text-align: center;">Grupo</th>
+            <th style="text-align: center; width: 64px;">P1</th>
+            <th style="text-align: center; width: 64px;">P2</th>
+            <th style="text-align: center; width: 64px;">P3</th>
+            <th style="text-align: center; width: 64px;">P4</th>
+            <th style="text-align: center;">Time Bonus</th>
+            <th style="text-align: right;">Total Points</th>
+            <th style="text-align: right;">Recompensa ($ REP)</th>
+            <th style="text-align: right;">Estado / Dossier</th>
+          </tr>
+        </thead>
+        <tbody id="torneo-standings-tbody">
+          <!-- Populated dynamically by renderBlacklistUI() -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="../assets/js/blacklist-data.js"></script>
+  <script src="../assets/js/routes-data.js"></script>
+  <script src="../assets/js/tuning-data.js"></script>
+  <script src="../assets/js/app-cloner.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        if (typeof window.torneoState !== 'undefined') {
+          window.torneoState.standingsSort = 'esports';
+          window.torneoState.viewMode = 'horizontal';
+          window.torneoState.standingsGroup = 'all';
+        }
+        if (typeof window.syncBlacklistWithRotationsAndStandings === 'function') {
+          window.syncBlacklistWithRotationsAndStandings();
+        }
+        if (typeof window.renderBlacklistUI === 'function') {
+          window.renderBlacklistUI();
+        }
+      }, 100);
+    });
+  </script>
+</body>
+</html>

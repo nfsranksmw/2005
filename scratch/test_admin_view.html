@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Test Admin Championship</title>
+</head>
+<body style="margin: 0; background: #07070a;">
+  <iframe id="admin-frame" src="../admin.html?tab=championship" style="width: 100vw; height: 100vh; border: none;"></iframe>
+  <script>
+    const iframe = document.getElementById('admin-frame');
+    iframe.onload = () => {
+      try {
+        const iWin = iframe.contentWindow;
+        if (typeof iWin.onAdminAuthenticated === 'function') {
+          iWin.onAdminAuthenticated({ email: 'comisario@nfsranks.online' });
+          iWin.switchAdminTab('championship');
+          iWin.selectChampionshipAdminWeek(1);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    };
+  </script>
+</body>
+</html>

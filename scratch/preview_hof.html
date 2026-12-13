@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview Hall of Fame (Roll de la Fama)</title>
+  <link rel="stylesheet" href="../assets/css/reset-and-tokens.css" />
+  <link rel="stylesheet" href="../assets/css/navbar-dropdowns.css" />
+  <link rel="stylesheet" href="../assets/css/sidebar-and-grid.css" />
+  <link rel="stylesheet" href="../assets/css/uiverse-elements.css" />
+  <link rel="stylesheet" href="../assets/css/community.css" />
+  <link rel="stylesheet" href="../assets/css/ticket-theme.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <style>
+    body {
+      background: #09080e;
+      color: #fff;
+      padding: 30px;
+      font-family: 'Montserrat', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div style="max-width: 1240px; margin: 0 auto;">
+    <div style="margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h1 style="font-family: 'Cabinet Grotesk', 'Montserrat', sans-serif; font-size: 24px; color: #ff7700; text-transform: uppercase; margin: 0 0 6px 0; letter-spacing: 0.05em;" id="hof-main-heading">
+          ROCKPORT ALL-TIME GLOBAL LEADERBOARD
+        </h1>
+        <p style="color: #94a3b8; font-size: 13px; margin: 0;" id="hof-main-subheading">
+          Clasificación consolidada de pilotos por victorias WR (P1), podios (P2/P3), mejor puesto y puntos FIA en Rockport.
+        </p>
+      </div>
+      <div>
+        <span style="display: inline-block; padding: 6px 14px; background: rgba(255,119,0,0.1); border: 1px solid rgba(255,119,0,0.3); color: #ff9d42; font-weight: 700; font-size: 12px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.08em;">
+          🏆 ROLL DE LA FAMA OFICIAL
+        </span>
+      </div>
+    </div>
+
+    <!-- Telemetry HUD strip -->
+    <div class="hof-hud-metrics-strip" id="hof-hud-metrics-strip" style="margin-bottom: 24px;">
+      <div class="hof-hud-card">
+        <div class="hof-hud-icon"><i class="fa-solid fa-users" style="color: #ff7b00;"></i></div>
+        <div class="hof-hud-data">
+          <span class="hof-hud-label">REGISTERED DRIVERS</span>
+          <span class="hof-hud-value" id="hof-hud-total-drivers">--</span>
+        </div>
+      </div>
+      <div class="hof-hud-card">
+        <div class="hof-hud-icon"><i class="fa-solid fa-route" style="color: #06b6d4;"></i></div>
+        <div class="hof-hud-data">
+          <span class="hof-hud-label">AUDITED ROUTES</span>
+          <span class="hof-hud-value" id="hof-hud-total-routes">86 Rutas</span>
+        </div>
+      </div>
+      <div class="hof-hud-card">
+        <div class="hof-hud-icon"><i class="fa-solid fa-bolt" style="color: #22c55e;"></i></div>
+        <div class="hof-hud-data">
+          <span class="hof-hud-label">FIREBASE RTDB</span>
+          <span class="hof-hud-value" id="hof-hud-sync-status" style="color: #22c55e;">LIVE 128Hz ✓</span>
+        </div>
+      </div>
+      <div class="hof-hud-card">
+        <div class="hof-hud-icon"><i class="fa-solid fa-trophy" style="color: #fde047;"></i></div>
+        <div class="hof-hud-data">
+          <span class="hof-hud-label">CURRENT GLOBAL LEADER</span>
+          <span class="hof-hud-value" id="hof-hud-leader-name">--</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden elements required by renderHallOfFameView -->
+    <div style="display: none;">
+      <select id="hof-car-filter"><option value="all">All</option></select>
+      <select id="hof-tier-filter"><option value="all">All</option></select>
+      <input type="text" id="hof-driver-search" value="" />
+    </div>
+
+    <!-- Main Table -->
+    <div class="nfs-table-wrap">
+      <table class="nfs-uiverse-table" id="hof-cyber-table" style="width: 100%;">
+        <thead>
+          <tr>
+            <th style="width: 80px; text-align: center;">RANK</th>
+            <th>DRIVER &amp; CREW</th>
+            <th style="min-width: 170px;">ACHIEVEMENTS &amp; PODIUMS</th>
+            <th style="min-width: 130px;">FIA POINTS</th>
+            <th style="text-align: center; width: 110px;">BEST POSITION</th>
+            <th>CAR &amp; HARDWARE</th>
+            <th>HONOR TIER</th>
+            <th style="text-align: right; width: 120px;">AUDIT / DOSSIER</th>
+          </tr>
+        </thead>
+        <tbody id="hof-main-tbody">
+          <!-- Populated dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="../assets/js/routes-data.js"></script>
+  <script src="../assets/js/tuning-data.js"></script>
+  <script src="../assets/js/blacklist-data.js"></script>
+  <script src="../assets/js/app-cloner.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        if (typeof window.renderHallOfFameView === 'function') {
+          window.renderHallOfFameView();
+        }
+      }, 100);
+    });
+  </script>
+</body>
+</html>

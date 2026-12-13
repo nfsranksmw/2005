@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview Rotation Cards</title>
+  <link rel="stylesheet" href="../assets/css/reset-and-tokens.css" />
+  <link rel="stylesheet" href="../assets/css/navbar-dropdowns.css" />
+  <link rel="stylesheet" href="../assets/css/sidebar-and-grid.css" />
+  <link rel="stylesheet" href="../assets/css/uiverse-elements.css" />
+  <link rel="stylesheet" href="../assets/css/community.css" />
+  <link rel="stylesheet" href="../assets/css/ticket-theme.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <style>
+    body {
+      background: #09080e;
+      color: #fff;
+      padding: 30px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .preview-header {
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-header">
+    <h2 style="font-size: 20px; color: #ff7b00; text-transform: uppercase;">Preview Semanas de Rotación (Grupo Alfa)</h2>
+  </div>
+
+  <div class="catalog-filter-pills" id="champ-weeks-pills" style="margin-bottom: 20px;">
+    <button type="button" class="filter-pill-btn glitch-nfs-btn" data-champ-week="1">Semana 1</button>
+    <button type="button" class="filter-pill-btn glitch-nfs-btn" data-champ-week="2" id="btn-w2">Semana 2</button>
+    <button type="button" class="filter-pill-btn glitch-nfs-btn" data-champ-week="3" id="btn-w3">Semana 3</button>
+  </div>
+  <div class="catalog-filter-pills" id="bl-group-filters" style="margin-bottom: 20px;"></div>
+  <div class="nfs-groups-grid" id="champ-groups-grid" style="display:none;"></div>
+  <div class="nfs-challenges-grid" id="champ-routes-results-grid"></div>
+
+  <!-- Scripts -->
+  <script src="../assets/js/blacklist-data.js"></script>
+  <script src="../assets/js/routes-data.js"></script>
+  <script src="../assets/js/tuning-data.js"></script>
+  <script src="../assets/js/app-cloner.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        if (typeof window.torneoState !== "undefined") {
+          window.torneoState.champWeek = 3;
+          window.torneoState.champGroupIdx = 0;
+        }
+        if (typeof window.renderChampionshipGroupsAndRoutes === "function") {
+          window.renderChampionshipGroupsAndRoutes();
+        }
+      }, 200);
+    });
+  </script>
+</body>
+</html>

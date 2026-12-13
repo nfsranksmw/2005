@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview Admin Championship Standings</title>
+  <link rel="stylesheet" href="../assets/css/reset-and-tokens.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <style>
+    body {
+      background: #09080e;
+      color: #fff;
+      padding: 30px;
+      font-family: 'Montserrat', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div style="max-width: 1300px; margin: 0 auto;">
+    <div style="margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h1 style="font-family: 'Cabinet Grotesk', 'Montserrat', sans-serif; font-size: 24px; color: #ff7700; text-transform: uppercase; margin: 0 0 6px 0; letter-spacing: 0.05em;">
+          ⚔️ PANEL ADMINISTRATIVO // CAMPEONATO BLACKLIST 2026
+        </h1>
+        <p style="color: #94a3b8; font-size: 13px; margin: 0;">
+          Clasificación oficial general: Orden Rockport por Mayor Dinero en Bolsa ($ REP de mayor a menor) &gt; PTS &gt; Victorias. Bonificación de +$500.000 por cada 1.000 PTS.
+        </p>
+      </div>
+      <div style="text-align: right;">
+        <span style="display: inline-block; padding: 6px 14px; background: rgba(0,255,163,0.1); border: 1px solid rgba(0,255,163,0.3); color: #00ffa3; font-weight: 700; font-size: 12px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.08em;">
+          ● 4 Semanas Homologadas
+        </span>
+      </div>
+    </div>
+
+    <!-- SUBSECCIÓN C: CLASIFICACIÓN GENERAL DEL CAMPEONATO -->
+    <div class="admin-card" style="padding: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px;">
+            <div>
+                <h3 style="font-size: 16px; color: #fff; font-family: var(--font-heading); margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.05em;">
+                    🏆 TABLA GENERAL DE CLASIFICACIÓN DEL CAMPEONATO
+                </h3>
+                <p style="font-size: 12px; color: var(--text-muted); margin: 0;">
+                    Ordenado por Mayor Dinero de Rockport en Bolsa ($ REP de mayor a menor), Puntos Oficiales y Victorias con bonificación de +$500.000 por cada 1.000 PTS y efecto espejo broadcast.
+                </p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" class="admin-btn admin-btn-sm" style="background: rgba(255,119,0,0.15); border: 1px solid rgba(255,119,0,0.4); color: #ff9d42; font-weight: 700; cursor: pointer;">
+                    🔄 Sincronizar Semanas (1, 2, 3 y 4)
+                </button>
+            </div>
+        </div>
+
+        <div class="admin-table-container">
+            <table class="admin-table championship-esports-table">
+                <thead>
+                    <tr>
+                        <th style="width: 70px; text-align: center;">Pos</th>
+                        <th>Piloto</th>
+                        <th style="text-align: center; width: 78px;">1° (P1)</th>
+                        <th style="text-align: center; width: 78px;">2° (P2)</th>
+                        <th style="text-align: center; width: 78px;">3° (P3)</th>
+                        <th style="text-align: center; width: 78px;">4° (P4)</th>
+                        <th style="text-align: center; width: 135px;">Puntos Ganados</th>
+                        <th style="text-align: right; width: 195px;">Bolsa Recompensa ($ REP)</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-championship-standings-admin">
+                    <!-- Filas renderizadas dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/routes-data.js"></script>
+  <script src="../assets/js/blacklist-data.js"></script>
+  <script src="../assets/js/admin.js"></script>
+  <script>
+    window.addEventListener('load', async () => {
+      if (typeof window.syncChampionshipWinnersInternal === 'function') {
+        await window.syncChampionshipWinnersInternal();
+      }
+      if (typeof window.renderChampionshipAdminStandingsTable === 'function') {
+        window.renderChampionshipAdminStandingsTable();
+      }
+    });
+  </script>
+</body>
+</html>
