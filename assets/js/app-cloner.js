@@ -120,14 +120,14 @@ const STITCH_VERIFIED_TRACK_RECORDS = {
 };
 
 const CITY_PERIMETER_DEFAULT_RECORDS = [
-  { rank: "#1", driver: "Lea4Speed0", country: "DE // GERMANY", team: "Team Speedrun DE", time: "01:20.750", timeMs: 80750, car: "Porsche Carrera GT", setup: "Junkman Stage 3 + Trans 0/0", device: "PlayStation DualSense", gearbox: "Manual", date: "27/09/2026", yt: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
-  { rank: "#2", driver: "SRTxAvenger", country: "US // UNITED STATES", team: "Apex Predator Club", time: "01:20.767", timeMs: 80767, car: "Porsche Carrera GT", setup: "Junkman Stage 3 / High Aero", device: "Logitech Dual Action", gearbox: "Auto", date: "23/04/2026", yt: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
-  { rank: "#3", driver: "Xman", country: "ES // SPAIN", team: "Rockport Syndicate", time: "01:20.780", timeMs: 80780, car: "Porsche Carrera GT", setup: "Junkman Stage 3 / Short Gear", device: "PlayStation DualShock 4", gearbox: "Manual", date: "27/09/2026", yt: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
-  { rank: "#4", driver: "Saitkb", country: "RU // INDEPENDENT", team: "Independent Driver", time: "01:20.840", timeMs: 80840, car: "Porsche Carrera GT", setup: "Junkman Stage 3", device: "PlayStation DualShock 4", gearbox: "Manual", date: "27/09/2026", verified: true, yt: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
-  { rank: "#5", driver: "ZimanX", country: "PL // POLAND", team: "Apex Predator Club", time: "01:20.870", timeMs: 80870, car: "Porsche Carrera GT", setup: "Junkman Stage 3", device: "Logitech Dual Action", gearbox: "Auto", date: "19/05/2018", verified: true, yt: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
-  { rank: "#6", driver: "Skymaster", country: "BR // BRAZIL", team: "Outlaw Tuning", time: "01:20.920", timeMs: 80920, car: "Porsche Carrera GT", setup: "Junkman Stage 3", device: "Xbox 360 Controller", gearbox: "Manual", date: "27/09/2026", verified: true, yt: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
-  { rank: "#7", driver: "JS", country: "UK // UNITED KINGDOM", team: "Blacklist Ops", time: "01:20.940", timeMs: 80940, car: "Porsche Carrera GT", setup: "Junkman Stage 3", device: "PlayStation DualShock 3", gearbox: "Manual", date: "27/09/2026", verified: true, yt: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
-  { rank: "#8", driver: "Darkrai", country: "ES // SPAIN", team: "Rockport Syndicate", time: "01:21.110", timeMs: 81110, car: "Porsche Carrera GT", setup: "Junkman Stage 3", device: "Logitech Dual Action", gearbox: "Auto", date: "12/11/2017", verified: true, yt: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" }
+  { rank: "#1", driver: "Lea4Speed0", country: "DE // GERMANY", team: "Team Speedrun DE", time: "01:20.750", timeMs: 80750, car: "Porsche Carrera GT", setup: "Junkman Stage 3 + Trans 0/0", device: "PlayStation DualSense", gearbox: "Manual", date: "27/09/2026", yt: "#", videoUrl: "#" },
+  { rank: "#2", driver: "SRTxAvenger", country: "US // UNITED STATES", team: "Apex Predator Club", time: "01:20.767", timeMs: 80767, car: "Porsche Carrera GT", setup: "Junkman Stage 3 / High Aero", device: "Logitech Dual Action", gearbox: "Auto", date: "23/04/2026", yt: "#", videoUrl: "#" },
+  { rank: "#3", driver: "Xman", country: "ES // SPAIN", team: "Rockport Syndicate", time: "01:20.780", timeMs: 80780, car: "Porsche Carrera GT", setup: "Junkman Stage 3 / Short Gear", device: "PlayStation DualShock 4", gearbox: "Manual", date: "27/09/2026", yt: "#", videoUrl: "#" },
+  { rank: "#4", driver: "Saitkb", country: "RU // INDEPENDENT", team: "Independent Driver", time: "01:20.840", timeMs: 80840, car: "Porsche Carrera GT", setup: "Junkman Stage 3", device: "PlayStation DualShock 4", gearbox: "Manual", date: "27/09/2026", verified: true, yt: "#", videoUrl: "#" },
+  { rank: "#5", driver: "ZimanX", country: "PL // POLAND", team: "Apex Predator Club", time: "01:20.870", timeMs: 80870, car: "Porsche Carrera GT", setup: "Junkman Stage 3", device: "Logitech Dual Action", gearbox: "Auto", date: "19/05/2018", verified: true, yt: "#", videoUrl: "#" },
+  { rank: "#6", driver: "Skymaster", country: "BR // BRAZIL", team: "Outlaw Tuning", time: "01:20.920", timeMs: 80920, car: "Porsche Carrera GT", setup: "Junkman Stage 3", device: "Xbox 360 Controller", gearbox: "Manual", date: "27/09/2026", verified: true, yt: "#", videoUrl: "#" },
+  { rank: "#7", driver: "JS", country: "UK // UNITED KINGDOM", team: "Blacklist Ops", time: "01:20.940", timeMs: 80940, car: "Porsche Carrera GT", setup: "Junkman Stage 3", device: "PlayStation DualShock 3", gearbox: "Manual", date: "27/09/2026", verified: true, yt: "#", videoUrl: "#" },
+  { rank: "#8", driver: "Darkrai", country: "ES // SPAIN", team: "Rockport Syndicate", time: "01:21.110", timeMs: 81110, car: "Porsche Carrera GT", setup: "Junkman Stage 3", device: "Logitech Dual Action", gearbox: "Auto", date: "12/11/2017", verified: true, yt: "#", videoUrl: "#" }
 ];
 
 const HOME_LIVE_LEADERBOARD_RECORDS = [
@@ -331,7 +331,12 @@ function getRouteWRData(route) {
       list = list.filter(Boolean);
       if (list.length > 0 && list[0].time && list[0].driver) {
         const rawVid = list[0].videoUrl || list[0].yt || list[0].video || "";
-        const validVid = String(rawVid).startsWith("http") ? String(rawVid).trim() : defaultYt(route.name, list[0].driver);
+        const resolvedWrVid = typeof window.resolveVerifiedLeaderboardVideo === "function"
+          ? window.resolveVerifiedLeaderboardVideo(rKey, catKey, list[0].driver, rawVid)
+          : (String(rawVid).startsWith("http") ? String(rawVid).trim() : "#");
+        const validVid = resolvedWrVid && resolvedWrVid !== "#" && String(resolvedWrVid).startsWith("http")
+          ? resolvedWrVid
+          : "";
         return {
           time: formatRaceTimeStandard(list[0].time),
           driver: list[0].driver,
@@ -389,6 +394,7 @@ async function fetchFirebaseRouteRecords(routeName) {
 
 function extractCategoryRecords(routeFirebaseData, categoryKey, routeObj) {
   const cKey = sanitizeFirebaseKey(categoryKey);
+  const rKey = routeObj && routeObj.name ? sanitizeFirebaseKey(routeObj.name) : "";
   let raw = (routeFirebaseData && (routeFirebaseData[cKey] || routeFirebaseData["default"])) || [];
   if (!Array.isArray(raw) && typeof raw === "object") {
     raw = Object.values(raw);
@@ -397,15 +403,20 @@ function extractCategoryRecords(routeFirebaseData, categoryKey, routeObj) {
   let list = (Array.isArray(raw) ? raw : [])
     .filter((item) => item && item.driver && String(item.driver).trim() !== "" && (item.time || item.declaredTime))
     .map((item) => {
+      const driverName = String(item.driver).trim();
       const timeStr = item.time || item.declaredTime || "--:--.---";
       const timeMs = item.timeMs !== undefined ? parseInt(item.timeMs, 10) : parseTimeToMs(timeStr);
-      let resolvedVideo = "#";
-      if (item.videoUrl && String(item.videoUrl).startsWith("http")) resolvedVideo = item.videoUrl.trim();
-      else if (item.yt && String(item.yt).startsWith("http")) resolvedVideo = item.yt.trim();
-      else if (item.video && String(item.video).startsWith("http")) resolvedVideo = item.video.trim();
+      let rawVideo = "#";
+      if (item.videoUrl && String(item.videoUrl).startsWith("http")) rawVideo = item.videoUrl.trim();
+      else if (item.yt && String(item.yt).startsWith("http")) rawVideo = item.yt.trim();
+      else if (item.video && String(item.video).startsWith("http")) rawVideo = item.video.trim();
+
+      const resolvedVideo = typeof window.resolveVerifiedLeaderboardVideo === "function"
+        ? window.resolveVerifiedLeaderboardVideo(rKey, cKey, driverName, rawVideo)
+        : rawVideo;
 
       return {
-        driver: String(item.driver).trim(),
+        driver: driverName,
         time: formatRaceTimeStandard(timeStr),
         timeMs: isNaN(timeMs) ? null : timeMs,
         car: item.car || (cKey.includes("bmw") ? "BMW M3 GTR" : "Porsche Carrera GT"),
@@ -454,8 +465,8 @@ function extractCategoryRecords(routeFirebaseData, categoryKey, routeObj) {
           device: fd.device,
           gearbox: fd.gearbox,
           date: "27/09/2026",
-          yt: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-          videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          yt: "#",
+          videoUrl: "#"
         };
       });
     }
@@ -2322,7 +2333,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   ? `<a href="${escapeHtml(row.videoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-nfs-white-cta btn-table-video no-glitch" title="Ver video oficial" style="padding: 5px 12px; font-size: 11px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
                       <span>VIDEO</span>
                     </a>`
-                  : `<span style="font-size: 11px; color: #52525b; font-weight: 600;">-</span>`
+                  : `<span style="font-size: 10.5px; color: #71717a; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">NO VIDEO</span>`
               }
             </td>
           </tr>
