@@ -1,5 +1,5 @@
 /* NFSMW Ranks Progressive Web App Service Worker */
-const CACHE_NAME = 'nfsmw-ranks-pwa-v11';
+const CACHE_NAME = 'nfsmw-ranks-pwa-v12';
 
 const APP_SHELL_ASSETS = [
   './',
@@ -18,7 +18,8 @@ const APP_SHELL_ASSETS = [
   './assets/js/i18n.js?v=20261206_v14',
   './assets/js/community-controller.js?v=20261211_v16',
   './assets/js/ui-interactions.js?v=20261027_v11',
-  './assets/js/app-cloner.js?v=20261213_v21',
+  './assets/js/verified-video-overrides.js?v=20261215_v22',
+  './assets/js/app-cloner.js?v=20261215_v22',
   './assets/img/banners/BMW_M3_GTR_vinyl_color_4e1279ce.jpg',
   './assets/img/banners/Convertir_foto_BMW_a_horizontal_a6d9b906.jpg',
   './assets/img/cars/bmw-m3-gtr.jpg',
