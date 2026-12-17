@@ -18495,6 +18495,919 @@ html body #view-spotlight .hof-kpi-bar > span {
   }
 }
 
+/* ============================================================================
+   20. TOURNAMENTS (CLEAN OBSIDIAN BACKDROP FOR BLACKLIST RIVALS, RANKED-THEME
+       REGISTRATION & PAST TOURNAMENTS WITH LARGE LEGIBLE WINNER NAMES) +
+       COMMUNITY (TUNING, OFFICIAL HOMOLOGATION & RULES BANNER TYPOGRAPHY)
+       — Discord (#view-members) intentionally untouched —
+   ============================================================================ */
+
+/* --- 20.1 Remove Illuminated Silhouette Backdrop in #view-blog (Blacklist Rivals & Tournaments) --- */
+html body #view-blog {
+  background-color: #050506 !important;
+  background-image: none !important;
+}
+
+html body #view-blog::before,
+html body #view-blog::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+
+html body #view-blog #torneo-panel-groups .nfs-torneo-controls-card,
+html body #view-blog #torneo-panel-groups .nfs-group-card,
+html body #view-blog #torneo-panel-groups .nfs-challenge-card {
+  background: linear-gradient(180deg, #0b0c0f 0%, #050506 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top: 2px solid #f5a64a !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* --- 20.2 Tournament Registration (#torneo-panel-register) — Ranked Theme & Crisp Spacing --- */
+html body #view-blog #torneo-panel-register .nfs-kpi-grid {
+  gap: 14px !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-kpi-card {
+  background: linear-gradient(180deg, #0c0d11 0%, #050506 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top: 2px solid #f5a64a !important;
+  border-radius: 16px !important;
+  padding: 20px 22px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6) !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-kpi-label {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  color: rgba(255, 255, 255, 0.58) !important;
+  margin-bottom: 8px !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-kpi-value {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  font-size: clamp(20px, 2vw, 26px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+  line-height: 1.15 !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-kpi-card.kpi-orange .nfs-kpi-value,
+html body #view-blog #torneo-panel-register .nfs-kpi-card.kpi-purple .nfs-kpi-value,
+html body #view-blog #torneo-panel-register .nfs-kpi-card.kpi-gold .nfs-kpi-value {
+  color: #ffc278 !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-kpi-meta {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12.5px !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  margin-top: 6px !important;
+  line-height: 1.4 !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-torneo-form-card {
+  background:
+    radial-gradient(540px circle at 10% 0%, rgba(245, 166, 74, 0.08), transparent 55%),
+    linear-gradient(180deg, #0b0c0f 0%, #050506 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top: 2px solid #f5a64a !important;
+  border-radius: 16px !important;
+  padding: clamp(22px, 2.8vw, 32px) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72) !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-sub-eyebrow {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  color: #ffc278 !important;
+  margin-bottom: 8px !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-sub-heading {
+  font-family: 'Anton', 'Barlow Condensed', Impact, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(24px, 2.5vw, 32px) !important;
+  letter-spacing: 0.035em !important;
+  line-height: 1.12 !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+  margin-bottom: 10px !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-torneo-form-card p {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  color: rgba(244, 244, 245, 0.74) !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-form-row {
+  gap: 18px !important;
+  margin-bottom: 16px !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-form-group label {
+  display: block;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  color: #ffffff !important;
+  margin-bottom: 8px !important;
+  line-height: 1.4 !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-lb-input {
+  min-height: 46px !important;
+  padding: 11px 14px !important;
+  background: rgba(8, 9, 12, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #ffffff !important;
+  line-height: 1.4 !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-lb-input::placeholder {
+  color: rgba(255, 255, 255, 0.42) !important;
+}
+
+html body #view-blog #torneo-panel-register .nfs-lb-input:focus {
+  border-color: #f5a64a !important;
+  box-shadow: 0 0 0 2px rgba(245, 166, 74, 0.28) !important;
+  outline: none !important;
+}
+
+html body #view-blog #torneo-panel-register #btn-submit-registration {
+  background: linear-gradient(135deg, #e88b32 0%, #c66b1c 100%) !important;
+  border: 1px solid #ffc278 !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  padding: 14px 26px !important;
+  box-shadow: 0 10px 26px rgba(232, 139, 50, 0.28) !important;
+}
+
+html body #view-blog #torneo-panel-register #btn-submit-registration:hover {
+  background: linear-gradient(135deg, #f39a42 0%, #d47724 100%) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Ranked-Style Registered Pilots List */
+html body #view-blog #torneo-panel-register .nfs-registered-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+html body #view-blog #torneo-panel-register .reg-pilot-ranked-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 12px 14px !important;
+  background: rgba(14, 15, 19, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease !important;
+}
+
+html body #view-blog #torneo-panel-register .reg-pilot-ranked-row:hover {
+  border-color: #ffc278 !important;
+  background: linear-gradient(90deg, rgba(245, 166, 74, 0.2) 0%, rgba(16, 16, 20, 0.96) 100%) !important;
+  transform: translateX(2px);
+}
+
+html body #view-blog #torneo-panel-register .reg-pilot-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+html body #view-blog #torneo-panel-register .reg-pilot-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+
+html body #view-blog #torneo-panel-register .reg-pilot-info {
+  min-width: 0;
+}
+
+html body #view-blog #torneo-panel-register .reg-pilot-name-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+html body #view-blog #torneo-panel-register .reg-pilot-name {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.01em !important;
+}
+
+html body #view-blog #torneo-panel-register .reg-pilot-alias {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #ffc278 !important;
+}
+
+html body #view-blog #torneo-panel-register .reg-pilot-meta {
+  margin-top: 3px;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: rgba(244, 244, 245, 0.68) !important;
+}
+
+html body #view-blog #torneo-panel-register .reg-pilot-schedule {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: #f4f4f5 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 8px !important;
+  padding: 5px 10px !important;
+  white-space: nowrap;
+}
+
+/* --- 20.3 Past Tournaments (#torneo-panel-past-tournaments) — Ranked Theme & Big Winner Names --- */
+html body #view-blog #torneo-panel-past-tournaments .nfs-torneo-controls-card,
+html body #view-blog #torneo-panel-past-tournaments .past-ranked-hero-card,
+html body #view-blog #torneo-panel-past-tournaments .past-bracket-section-card {
+  background:
+    radial-gradient(600px circle at 12% 0%, rgba(245, 166, 74, 0.08), transparent 55%),
+    linear-gradient(180deg, #0b0c0f 0%, #050506 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top: 2px solid #f5a64a !important;
+  border-radius: 16px !important;
+  padding: 22px 24px !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.7) !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-ranked-hero-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-ranked-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-edition-badge {
+  background: rgba(245, 166, 74, 0.2) !important;
+  color: #ffc278 !important;
+  border: 1px solid rgba(255, 194, 120, 0.55) !important;
+  border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-ranked-title {
+  font-family: 'Anton', 'Barlow Condensed', Impact, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(26px, 2.9vw, 38px) !important;
+  letter-spacing: 0.035em !important;
+  line-height: 1.08 !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+  margin: 0 0 8px 0 !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-ranked-desc {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  color: rgba(244, 244, 245, 0.74) !important;
+  max-width: 820px;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-ranked-hosts {
+  color: #ffc278;
+  font-weight: 700;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-challonge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  background: linear-gradient(135deg, #e88b32 0%, #c66b1c 100%) !important;
+  border: 1px solid #ffc278 !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase;
+}
+
+/* Past Tournaments Stats & Big Winner Cards */
+html body #view-blog #torneo-panel-past-tournaments .past-kpi-card {
+  background: linear-gradient(180deg, #0c0d11 0%, #050506 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top: 2px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 16px !important;
+  padding: 20px 22px !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-kpi-card.is-champion {
+  border-top: 2px solid #ffc278 !important;
+  background: linear-gradient(180deg, rgba(245, 166, 74, 0.14) 0%, #050506 100%) !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-kpi-card.is-runnerup {
+  border-top: 2px solid #e2e8f0 !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-kpi-card .nfs-kpi-label {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  color: rgba(255, 255, 255, 0.58) !important;
+  margin-bottom: 8px !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-kpi-card .nfs-kpi-value {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  font-size: clamp(22px, 2.3vw, 28px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+  line-height: 1.15 !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-kpi-unit {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-winner-highlight {
+  color: #ffc278 !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-runner-highlight {
+  color: #ffffff !important;
+}
+
+/* Past Tournaments Bracket Cards — Large, Crystal-Clear Winner Names */
+html body #view-blog #torneo-panel-past-tournaments .past-bracket-section-card {
+  margin-bottom: 22px !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-bracket-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-bracket-section-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Anton', 'Barlow Condensed', Impact, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(20px, 2vw, 26px) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase;
+  color: #ffffff !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-bracket-rounds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-bracket-round-col {
+  background: rgba(8, 9, 12, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-bracket-round-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em;
+  color: #ffc278 !important;
+  text-transform: uppercase;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-bracket-round-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-bracket-matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-card {
+  background: #101217;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-card:hover {
+  border-color: rgba(255, 194, 120, 0.55);
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-card.is-grand-final {
+  border-color: rgba(255, 194, 120, 0.72);
+  box-shadow: 0 0 22px rgba(245, 166, 74, 0.22);
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.46);
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-final-tag {
+  color: #ffc278;
+  font-weight: 800;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid transparent;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-row.is-winner {
+  background: linear-gradient(90deg, rgba(245, 166, 74, 0.24) 0%, rgba(245, 166, 74, 0.08) 100%);
+  border-left: 3px solid #ffc278;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-seed {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.48);
+  flex-shrink: 0;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-name {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: rgba(244, 244, 245, 0.78) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-row.is-winner .past-match-name {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-win-check {
+  color: #ffc278;
+  font-size: 14px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-score {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-match-row.is-winner .past-match-score {
+  font-size: 16px;
+  color: #ffc278;
+}
+
+/* Past Tournaments Podium Cards — Large Winner Names */
+html body #view-blog #torneo-panel-past-tournaments .past-podium-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  background: linear-gradient(180deg, #0c0d11 0%, #050506 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top: 2px solid #f5a64a !important;
+  border-radius: 16px !important;
+  padding: 22px 24px !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-podium-card.is-place-1 {
+  background: linear-gradient(180deg, rgba(245, 166, 74, 0.16) 0%, #050506 100%) !important;
+  border-top: 3px solid #ffc278 !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-podium-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-podium-badge {
+  background: rgba(245, 166, 74, 0.18) !important;
+  color: #ffc278 !important;
+  border: 1px solid rgba(255, 194, 120, 0.45) !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-podium-seed {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-podium-winner-name {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  font-size: clamp(22px, 2.4vw, 28px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+  margin: 0 0 8px 0 !important;
+  line-height: 1.12 !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-podium-note {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  color: rgba(244, 244, 245, 0.72) !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-podium-foot {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: 'Inter', sans-serif !important;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.48);
+  text-transform: uppercase;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-roster-driver-name {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+}
+
+html body #view-blog #torneo-panel-past-tournaments .past-roster-final-pos {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #ffc278 !important;
+}
+
+/* --- 20.4 Community: Tuning (#view-tuning), Official Homologation (#view-submit) & Rules (#view-rules)
+           Matching Exact Circuit / Leaderboard Banner Display Typography (Anton / Barlow Condensed)
+           and Ranked Obsidian / White / Warm Orange Cohesion (Discord #view-members UNTOUCHED) --- */
+
+html body :is(#view-tuning, #view-submit, #view-rules) .tracker-section-header {
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, #0b0c0f 0%, #050506 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top: 2px solid #f5a64a !important;
+}
+
+html body :is(#view-tuning, #view-submit, #view-rules) .tracker-header-sup {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  color: #ffc278 !important;
+}
+
+/* Exact Circuit / Leaderboard Banner Display Typography (replaces Rubik Distressed) */
+html body :is(#view-tuning, #view-submit, #view-rules) .tracker-header-title {
+  font-family: 'Anton', 'Barlow Condensed', Impact, sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: clamp(32px, 4.2vw, 54px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9) !important;
+}
+
+html body :is(#view-tuning, #view-submit, #view-rules) .tracker-header-title .title-main {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html body :is(#view-tuning, #view-submit, #view-rules) .tracker-header-title .title-accent {
+  color: #ffc278 !important;
+  -webkit-text-fill-color: #ffc278 !important;
+}
+
+html body :is(#view-tuning, #view-submit, #view-rules) .tracker-header-desc {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  color: rgba(244, 244, 245, 0.74) !important;
+  line-height: 1.55 !important;
+}
+
+/* Tuning (#view-tuning) Curved Controls, Inputs & Car Titles */
+html body #view-tuning .tuning-controls-bar {
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, #0b0c0f 0%, #050506 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-left: 3px solid #f5a64a !important;
+}
+
+html body #view-tuning .tuning-search-input,
+html body #view-tuning .tuning-filter-btn {
+  border-radius: 10px !important;
+}
+
+html body #view-tuning :is(.tuning-car-name, .tuning-card-title, .tuning-card h3) {
+  font-family: 'Anton', 'Barlow Condensed', Impact, sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+}
+
+/* Official Homologation (#view-submit) Banner Typography & Ranked Form Cohesion */
+html body #view-submit .homologation-container.form-container {
+  background: linear-gradient(180deg, #0b0c0f 0%, #050506 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top: 2px solid #f5a64a !important;
+  border-radius: 16px !important;
+}
+
+html body #view-submit .homologation-container .title {
+  font-family: 'Anton', 'Barlow Condensed', Impact, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(28px, 3vw, 40px) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+}
+
+html body #view-submit .homologation-container .subtitle {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  color: #ffc278 !important;
+}
+
+html body #view-submit .homologation-container :is(input, select) {
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* Rules (#view-rules & #torneo-panel-rules) Banner Typography & Clean Cards */
+html body #view-rules .rules-moderator-banner,
+html body #view-rules .rule-card-pro,
+html body #view-blog #torneo-panel-rules .nfs-rule-card {
+  background: linear-gradient(180deg, #0b0c0f 0%, #050506 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top: 2px solid #f5a64a !important;
+  border-radius: 16px !important;
+}
+
+html body #view-rules .rules-moderator-title,
+html body #view-rules .rule-header-title,
+html body #view-blog #torneo-panel-rules .nfs-rule-card h4 {
+  font-family: 'Anton', 'Barlow Condensed', Impact, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(20px, 2vw, 26px) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+}
+
+html body #view-rules .rule-item-check,
+html body #view-blog #torneo-panel-rules .v7-rule-list li {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  color: rgba(244, 244, 245, 0.84) !important;
+}
+
+/* 20.5 Polish: Rank pill non-clipping in Registration + Clean Ranked Active Pills
+   (removes legacy barbed-wire/drip overlays on Groups, Past Tournaments & Tuning only;
+    Discord #view-members remains 100% untouched) */
+html body #view-blog #torneo-panel-register .reg-pilot-ranked-row .nfs-rank-pill {
+  flex-shrink: 0 !important;
+  min-width: 44px !important;
+  text-align: center !important;
+  padding: 5px 8px !important;
+  border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+}
+
+html body #view-blog #torneo-panel-register .reg-pilot-avatar {
+  flex-shrink: 0 !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 10px !important;
+  object-fit: cover !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(245, 166, 74, 0.42) !important;
+}
+
+html body #view-blog #torneo-panel-register .reg-count-pill,
+html body #view-blog #torneo-panel-register [id*="count"] {
+  white-space: nowrap !important;
+}
+
+html body #view-blog #torneo-panel-groups :is(button, a):is(.nfs-filter-btn, .filter-pill-btn, .mw-tac-btn):not(#_):not(#__),
+html body #view-blog #torneo-panel-past-tournaments :is(button, a):is(.nfs-filter-btn, .filter-pill-btn, .past-event-btn, .past-subtab-btn, .mw-tac-btn):not(#_):not(#__),
+html body #view-tuning :is(button, a):is(.nfs-filter-btn, .tuning-filter-btn, .filter-pill-btn, .mw-tac-btn):not(#_):not(#__) {
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(14, 15, 20, 0.94) !important;
+  background-color: rgba(14, 15, 20, 0.94) !important;
+  background-image: none !important;
+  color: rgba(244, 244, 245, 0.88) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  padding: 10px 16px !important;
+  box-shadow: none !important;
+  outline: none !important;
+  filter: none !important;
+  clip-path: none !important;
+  text-shadow: none !important;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+}
+
+html body #view-blog #torneo-panel-groups :is(button, a):is(.nfs-filter-btn, .filter-pill-btn, .mw-tac-btn):not(#_):not(#__)::before,
+html body #view-blog #torneo-panel-groups :is(button, a):is(.nfs-filter-btn, .filter-pill-btn, .mw-tac-btn):not(#_):not(#__)::after,
+html body #view-blog #torneo-panel-past-tournaments :is(button, a):is(.nfs-filter-btn, .filter-pill-btn, .past-event-btn, .past-subtab-btn, .mw-tac-btn):not(#_):not(#__)::before,
+html body #view-blog #torneo-panel-past-tournaments :is(button, a):is(.nfs-filter-btn, .filter-pill-btn, .past-event-btn, .past-subtab-btn, .mw-tac-btn):not(#_):not(#__)::after,
+html body #view-tuning :is(button, a):is(.nfs-filter-btn, .tuning-filter-btn, .filter-pill-btn, .mw-tac-btn):not(#_):not(#__)::before,
+html body #view-tuning :is(button, a):is(.nfs-filter-btn, .tuning-filter-btn, .filter-pill-btn, .mw-tac-btn):not(#_):not(#__)::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  border: none !important;
+}
+
+html body #view-blog #torneo-panel-groups :is(button, a):is(.nfs-filter-btn, .filter-pill-btn, .mw-tac-btn):not(#_):not(#__):hover,
+html body #view-blog #torneo-panel-past-tournaments :is(button, a):is(.nfs-filter-btn, .filter-pill-btn, .past-event-btn, .past-subtab-btn, .mw-tac-btn):not(#_):not(#__):hover,
+html body #view-tuning :is(button, a):is(.nfs-filter-btn, .tuning-filter-btn, .filter-pill-btn, .mw-tac-btn):not(#_):not(#__):hover {
+  border-color: rgba(245, 166, 74, 0.65) !important;
+  background: rgba(245, 166, 74, 0.16) !important;
+  background-color: rgba(245, 166, 74, 0.16) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+
+html body #view-blog #torneo-panel-groups :is(button, a):is(.nfs-filter-btn, .filter-pill-btn, .mw-tac-btn):not(#_):not(#__):is(.active, .is-active),
+html body #view-blog #torneo-panel-past-tournaments :is(button, a):is(.nfs-filter-btn, .filter-pill-btn, .past-event-btn, .past-subtab-btn, .mw-tac-btn):not(#_):not(#__):is(.active, .is-active),
+html body #view-tuning :is(button, a):is(.nfs-filter-btn, .tuning-filter-btn, .filter-pill-btn, .mw-tac-btn):not(#_):not(#__):is(.active, .is-active) {
+  background: linear-gradient(135deg, #f5a64a 0%, #d87a24 100%) !important;
+  background-color: #e58f3c !important;
+  background-image: linear-gradient(135deg, #f5a64a 0%, #d87a24 100%) !important;
+  border: 1px solid rgba(255, 214, 158, 0.88) !important;
+  color: #050506 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 20px rgba(245, 166, 74, 0.30) !important;
+  text-shadow: none !important;
+}
+
+html body #view-tuning .tuning-search-input,
+html body #view-tuning input[type="search"],
+html body #view-tuning input[type="text"] {
+  min-width: 280px !important;
+}
+
+/* 20.6 Submit Records (#view-submit) — Exact Download Center "Fix LAN" Lightning CTA Style */
+html body #view-submit #btn-submit-time.dl-btn-lightning,
+html body #modal-submission-success .btn-submit-record-lightning.dl-btn-lightning {
+  width: 100% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 15px 28px !important;
+  margin-top: 6px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #ffcc00 0%, #ff7b00 100%) !important;
+  background-image: linear-gradient(135deg, #ffcc00 0%, #ff7b00 100%) !important;
+  color: #09080d !important;
+  font-family: 'Barlow Condensed', 'Chivo', sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  border: 1px solid #ffe066 !important;
+  box-shadow: 0 0 26px rgba(255, 165, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.6) !important;
+  cursor: pointer !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html body #view-submit #btn-submit-time.dl-btn-lightning:hover,
+html body #modal-submission-success .btn-submit-record-lightning.dl-btn-lightning:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 0 38px rgba(255, 184, 0, 0.75), 0 12px 26px rgba(0, 0, 0, 0.75) !important;
+}
+
+html body #view-submit #btn-submit-time.dl-btn-lightning:disabled {
+  opacity: 0.7 !important;
+  cursor: wait !important;
+}
+
+
+
+
 
 
 
