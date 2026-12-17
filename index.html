@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="assets/css/uiverse-elements.css?v=20261213_v18" />
   <link rel="stylesheet" href="assets/css/community.css?v=20261213_v18" />
   <link rel="stylesheet" href="assets/css/ticket-theme.css?v=20261213_v18" />
-  <link rel="stylesheet" href="assets/css/components.css?v=20261213_v19" />
+  <link rel="stylesheet" href="assets/css/components.css?v=20261217_v27" />
   <!-- Google Material Symbols (NFSMWO Web Section) -->
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
   <!-- NFSMWO Web Dedicated Stylesheet -->
@@ -340,8 +340,8 @@
                     <span class="submenu-label" data-i18n="nav.tuning_guides">TUNING (Setups)</span>
                   </button>
 
-                  <!-- 2. OFICIAL -->
-                  <button type="button" class="mega-item submenu-item dropdown-glitch-item" data-view-target="view-submit" data-text="OFFICIAL (Homologation)">
+                  <!-- 2. SUBMIT RECORDS -->
+                  <button type="button" class="mega-item submenu-item dropdown-glitch-item" data-view-target="view-submit" data-text="SUBMIT RECORDS">
                     <span class="uiverse-menu-icon-box submenu-icon">
                       <svg viewBox="0 0 24 24" fill="none">
                         <polygon points="23 7 16 12 23 17 23 7" stroke="#ff7b00" stroke-width="1.8" fill="rgba(255,123,0,0.3)"></polygon>
@@ -349,7 +349,7 @@
                         <circle cx="8.5" cy="12" r="2.5" fill="#e2e8f0"></circle>
                       </svg>
                     </span>
-                    <span class="submenu-label" data-i18n="nav.official_homologation">OFFICIAL (Homologation)</span>
+                    <span class="submenu-label" data-i18n="nav.official_homologation">Submit Records</span>
                   </button>
 
                   <!-- 3. REGLAS -->
@@ -650,8 +650,8 @@
               <span class="mobile-sub-tag">10 Autos</span>
             </button>
             <button type="button" class="mobile-subnav-item" data-view-target="view-submit">
-              <span>📹 OFICIAL (Homologación)</span>
-              <span class="mobile-sub-tag">Video Proof</span>
+              <span data-i18n="nav.official_homologation_mobile">📹 SUBMIT RECORDS</span>
+              <span class="mobile-sub-tag" data-i18n="nav.video_proof">Video Proof</span>
             </button>
             <button type="button" class="mobile-subnav-item" data-view-target="view-rules">
               <span>🛡️ REGLAS (Código Deportivo)</span>
@@ -680,7 +680,7 @@
         </div>
       </div>
       <button type="button" class="mobile-quick-action-btn submit-btn mobile-drawer-submit-btn mw-hud-olive-barbed" data-view-target="view-submit">
-        <span>➕ SUBMIT RECORD</span>
+        <span data-i18n="nav.submit_mobile">➕ SUBMIT RECORD</span>
       </button>
       <button type="button" class="mobile-quick-action-btn pwa-install-drawer-btn btn-install-pwa" id="btn-install-pwa-drawer" onclick="triggerPwaInstall()">
         <span>📲 <span data-pwa-install-label>INSTALAR APP</span></span>
@@ -2153,7 +2153,7 @@
 
                 <div class="nfs-form-group" style="margin-bottom: 18px;">
                   <label style="display: flex; align-items: flex-start; gap: 10px; font-family: var(--font-sans); font-size: 12.5px; color: #cbd5e1; cursor: pointer; text-transform: none; letter-spacing: normal;">
-                    <input type="checkbox" id="reg-terms" required style="margin-top: 3px; accent-color: #9333ea;" />
+                    <input type="checkbox" id="reg-terms" required style="margin-top: 3px; accent-color: #f5a64a;" />
                     <span>Acepto el reglamento oficial del <strong>Torneo Blacklist Event Rank 2026</strong>: competir con juego limpio (v1.3 sin entrenadores de físicas ni speedhacks) y adjuntar evidencia en vídeo si es requerida para homologar mejores tiempos.</span>
                   </label>
                 </div>
@@ -2514,40 +2514,40 @@
   </section>
 
   <!-- ========================================================================
-       COMMUNITY SECTION 2: OFFICIAL TIME HOMOLOGATION (#view-submit)
+       COMMUNITY SECTION 2: SUBMIT RECORDS (#view-submit)
        ======================================================================== -->
-  <section id="view-submit" class="view-section" aria-label="Homologación y Registro Oficial de Tiempos">
+  <section id="view-submit" class="view-section" aria-label="Submit Records & Official Time Registration">
     <div class="tracker-section-header">
       <div class="tracker-header-badge">
         <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
       </div>
       <div class="tracker-header-content">
-        <div class="tracker-header-sup">OFFICIAL CERTIFICATION • VIDEO TELEMETRY</div>
+        <div class="tracker-header-sup" data-i18n="submit.header_sup">OFFICIAL RECORD SUBMISSION • VIDEO TELEMETRY</div>
         <h2 class="tracker-header-title">
-          <span class="title-main">OFFICIAL TIME REGISTRATION</span>
-          <span class="title-accent">// VIDEO VERIFIED</span>
+          <span class="title-main" data-i18n="submit.header_main">SUBMIT RECORDS</span>
+          <span class="title-accent" data-i18n="submit.header_accent">// VIDEO VERIFIED</span>
         </h2>
-        <p class="tracker-header-desc">Submit your time with YouTube or Twitch video proof for certification on the Official Rockport City Leaderboard.</p>
+        <p class="tracker-header-desc" data-i18n="submit.header_desc">Submit your time with YouTube or Twitch video proof for certification on the Official Rockport City Leaderboard.</p>
       </div>
     </div>
 
     <div class="homologation-container form-container">
-      <div class="title">Homologación Oficial</div>
-      <div class="subtitle">Comité de Arbitraje Técnico // Registro y Certificación</div>
+      <div class="title" data-i18n="submit.form_title">SUBMIT RECORD</div>
+      <div class="subtitle" data-i18n="submit.form_subtitle">Technical Arbitration Committee // Registration &amp; Certification</div>
       <form id="form-submit-time" onsubmit="handleTimeSubmit(event)">
 
         <!-- Season Challenge Linked Banner -->
         <div id="sub-season-banner" style="display: none; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; align-items: center; justify-content: space-between;">
           <div>
-            <div style="font-family: var(--font-display, sans-serif); font-size: 14px; font-weight: 800; color: #38bdf8;" id="sub-season-banner-title">
+            <div style="font-family: var(--font-display, sans-serif); font-size: 14px; font-weight: 800; color: #38bdf8;" id="sub-season-banner-title" data-i18n="submit.season_linked_title">
               ⚡ SEASON CHALLENGE LINKED
             </div>
-            <div style="font-size: 12px; color: #cbd5e1; margin-top: 2px;" id="sub-season-banner-desc">
+            <div style="font-size: 12px; color: #cbd5e1; margin-top: 2px;" id="sub-season-banner-desc" data-i18n="submit.season_linked_desc">
               Your record will compete in the season standings and score points for the official ranking.
             </div>
           </div>
-          <button type="button" onclick="unlinkSeasonChallenge()" style="padding: 6px 12px; font-size: 11px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #ffffff; cursor: pointer;">
-            ✕ Desvincular
+          <button type="button" onclick="unlinkSeasonChallenge()" data-i18n="submit.season_unlink" style="padding: 6px 12px; font-size: 11px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #ffffff; cursor: pointer;">
+            ✕ Unlink
           </button>
         </div>
 
@@ -2557,102 +2557,103 @@
         <input type="hidden" id="sub-reward-desc" value="" />
 
         <div class="form-group-grid">
-          <!-- Piloto / Alias -->
+          <!-- Driver / Alias -->
           <div class="input-group">
-            <label for="sub-driver">👤 Driver / Alias *</label>
-            <input type="text" id="sub-driver" name="sub-driver" required placeholder="Ej: ZimanX, MysticX, DarkShido..." autocomplete="off" />
+            <label for="sub-driver" data-i18n="submit.label_driver">👤 Driver / Alias *</label>
+            <input type="text" id="sub-driver" name="sub-driver" required placeholder="e.g. ZimanX, MysticX, DarkShido..." data-i18n-placeholder="submit.ph_driver" autocomplete="off" />
           </div>
 
-          <!-- Modalidad -->
+          <!-- Mode -->
           <div class="input-group">
-            <label for="sub-mode">🌐 Modalidad *</label>
+            <label for="sub-mode" data-i18n="submit.label_mode">🌐 Mode *</label>
             <select id="sub-mode" name="sub-mode" required>
-              <option value="Online" selected>Online (LAN / Tunngle)</option>
-              <option value="Offline">Offline (Singleplayer)</option>
+              <option value="Online" selected data-i18n="submit.opt_mode_online">Online (LAN / Radmin VPN)</option>
+              <option value="Offline" data-i18n="submit.opt_mode_offline">Offline (Singleplayer)</option>
             </select>
           </div>
 
-          <!-- Pista Oficial -->
+          <!-- Official Track -->
           <div class="input-group">
-            <label for="sub-route">🏁 Pista Oficial (86 Rutas) *</label>
+            <label for="sub-route" data-i18n="submit.label_route">🏁 Official Track (86 Routes) *</label>
             <select id="sub-route" name="sub-route" required>
-              <option value="">-- Selecciona una de las 86 pistas oficiales --</option>
+              <option value="" data-i18n="submit.opt_route_default">-- Select one of the 86 official tracks --</option>
             </select>
           </div>
 
-          <!-- Categoría / Clasificación -->
+          <!-- Category / Class -->
           <div class="input-group">
-            <label for="sub-category">⚙️ Categoría / Clasificación *</label>
+            <label for="sub-category" data-i18n="submit.label_category">⚙️ Category / Class *</label>
             <select id="sub-category" name="sub-category" required>
-              <option value="Junkman">Junkman (Mejoras Máximas)</option>
-              <option value="BMW M3 GTR">BMW M3 GTR (Clase Específica)</option>
-              <option value="Stock">Stock (Vehículo de Serie)</option>
+              <option value="Junkman" data-i18n="submit.opt_cat_junkman">Junkman (Max Upgrades)</option>
+              <option value="BMW M3 GTR" data-i18n="submit.opt_cat_bmw">BMW M3 GTR (Spec Class)</option>
+              <option value="Stock" data-i18n="submit.opt_cat_stock">Stock (Factory Car)</option>
             </select>
           </div>
 
-          <!-- Tiempo Logrado -->
+          <!-- Time Achieved -->
           <div class="input-group">
-            <label for="sub-time">⏱️ Tiempo Logrado *</label>
-            <input type="text" id="sub-time" name="sub-time" required placeholder="MM:SS.mmm (ej: 01:24.890)" />
+            <label for="sub-time" data-i18n="submit.label_time">⏱️ Time Achieved *</label>
+            <input type="text" id="sub-time" name="sub-time" required placeholder="MM:SS.mmm (e.g. 01:24.890)" data-i18n-placeholder="submit.ph_time" />
           </div>
 
-          <!-- Transmisión -->
+          <!-- Transmission -->
           <div class="input-group">
-            <label for="sub-gearbox">🕹️ Transmisión *</label>
+            <label for="sub-gearbox" data-i18n="submit.label_gearbox">🕹️ Transmission *</label>
             <select id="sub-gearbox" name="sub-gearbox" required>
-              <option value="Manual" selected>Manual</option>
-              <option value="Automático">Automático</option>
+              <option value="Manual" selected data-i18n="submit.opt_gear_manual">Manual</option>
+              <option value="Automático" data-i18n="submit.opt_gear_auto">Automatic</option>
             </select>
           </div>
 
-          <!-- Vehículo Utilizado -->
+          <!-- Vehicle Used -->
           <div class="input-group">
-            <label for="sub-car">🚗 Vehículo Utilizado *</label>
-            <input type="text" id="sub-car" name="sub-car" required placeholder="Ej: Porsche Carrera GT, Lotus Elise..." />
+            <label for="sub-car" data-i18n="submit.label_car">🚗 Vehicle Used *</label>
+            <input type="text" id="sub-car" name="sub-car" required placeholder="e.g. Porsche Carrera GT, Lotus Elise..." data-i18n-placeholder="submit.ph_car" />
           </div>
 
-          <!-- Fecha del Registro -->
+          <!-- Record Date -->
           <div class="input-group">
-            <label for="sub-date">📅 Fecha del Registro *</label>
+            <label for="sub-date" data-i18n="submit.label_date">📅 Record Date *</label>
             <input type="date" id="sub-date" name="sub-date" required />
           </div>
 
-          <!-- Dispositivo de Entrada (Lista Oficial Homologada) -->
+          <!-- Input Device -->
           <div class="input-group full-width">
-            <label for="inputDevice">🎮 Dispositivo de Entrada *</label>
+            <label for="inputDevice" data-i18n="submit.label_device">🎮 Input Device *</label>
             <select id="inputDevice" name="inputDevice" required>
-              <option value="" disabled selected>Selecciona tu dispositivo de entrada...</option>
-              <option value="PlayStation 5 (DualSense)">Mando PlayStation 5 (DualSense)</option>
-              <option value="PlayStation 4 (DualShock 4)">Mando PlayStation 4 (DualShock 4)</option>
-              <option value="PlayStation 3 (DualShock 3)">Mando PlayStation 3 (DualShock 3)</option>
-              <option value="Xbox Series X/S">Mando Xbox Series X/S</option>
-              <option value="Xbox One">Mando Xbox One</option>
-              <option value="Xbox 360">Mando Xbox 360</option>
+              <option value="" disabled selected data-i18n="submit.opt_dev_default">Select your input device...</option>
+              <option value="PlayStation 5 (DualSense)" data-i18n="submit.opt_dev_ps5">PlayStation 5 Controller (DualSense)</option>
+              <option value="PlayStation 4 (DualShock 4)" data-i18n="submit.opt_dev_ps4">PlayStation 4 Controller (DualShock 4)</option>
+              <option value="PlayStation 3 (DualShock 3)" data-i18n="submit.opt_dev_ps3">PlayStation 3 Controller (DualShock 3)</option>
+              <option value="Xbox Series X/S" data-i18n="submit.opt_dev_xsx">Xbox Series X/S Controller</option>
+              <option value="Xbox One" data-i18n="submit.opt_dev_xone">Xbox One Controller</option>
+              <option value="Xbox 360" data-i18n="submit.opt_dev_x360">Xbox 360 Controller</option>
               <option value="Logitech Dual Action">Logitech Dual Action</option>
               <option value="Logitech F310">Logitech F310</option>
               <option value="Logitech F710">Logitech F710</option>
-              <option value="Volante Logitech">Volante Logitech (G29 / G920 / Driving Force)</option>
+              <option value="Volante Logitech" data-i18n="submit.opt_dev_wheel">Logitech Wheel (G29 / G920 / Driving Force)</option>
             </select>
           </div>
 
-          <!-- Enlace de Video de Demostración -->
+          <!-- Video Proof Link -->
           <div class="input-group full-width">
-            <label for="sub-video">📹 Enlace del Video de Demostración (YouTube o Twitch) *</label>
-            <input type="url" id="sub-video" name="sub-video" required placeholder="https://www.youtube.com/watch?v=... o Twitch VOD" />
+            <label for="sub-video" data-i18n="submit.label_video">📹 Video Proof Link (YouTube or Twitch) *</label>
+            <input type="url" id="sub-video" name="sub-video" required placeholder="https://www.youtube.com/watch?v=... or Twitch VOD" data-i18n-placeholder="submit.ph_video" />
           </div>
 
-          <!-- Juramento deportivo -->
+          <!-- Sportsmanship Oath -->
           <div class="input-group full-width">
             <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 12.5px; color: #cbd5e1; text-transform: none; letter-spacing: normal;">
-              <input type="checkbox" id="sub-terms" required style="accent-color: #ff7b00; width: 16px; height: 16px;" />
-              <span>Declaro bajo juramento deportivo que esta carrera se completó sin trainers, scripts de aceleración artificial ni hacks de colisión.</span>
+              <input type="checkbox" id="sub-terms" required style="accent-color: #f5a64a; width: 16px; height: 16px;" />
+              <span data-i18n="submit.oath_text">I solemnly declare under sportsmanship oath that this run was completed without trainers, artificial acceleration scripts, or collision hacks.</span>
             </label>
           </div>
 
-          <!-- Botón de Envío Oficial -->
+          <!-- Submit Record Button (Download Center Fix LAN Lightning Style) -->
           <div class="input-group full-width">
-            <button type="submit" id="btn-submit-time" class="btn-submit-homologation btn-nfs-white-cta" data-text="ENVIAR HOMOLOGACIÓN">
-              <span>ENVIAR HOMOLOGACIÓN</span>
+            <button type="submit" id="btn-submit-time" class="dl-btn-lightning btn-submit-record-lightning" data-text="SUBMIT RECORD">
+              <span class="dl-bolt-icon">⚡</span>
+              <span data-i18n="submit.btn_submit_record">SUBMIT RECORD</span>
             </button>
             <div id="sub-status" class="sub-status-box" style="margin-top: 14px; display: none;"></div>
           </div>
@@ -4181,19 +4182,20 @@
         <button type="button" class="nfs-sub-modal-close" onclick="closeSubmissionSuccessModal()">✕</button>
       </div>
       <div style="font-size: 40px; margin-bottom: 12px;">🏆</div>
-      <h3 style="margin: 0 0 10px; font-family: var(--font-display); font-size: 20px; font-weight: 900; color: #ffffff;">¡RÉCORD ENVIADO A HOMOLOGACIÓN!</h3>
+      <h3 style="margin: 0 0 10px; font-family: var(--font-display); font-size: 20px; font-weight: 900; color: #ffffff;" data-i18n="submit.modal_title">RECORD SUBMITTED!</h3>
       <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 16px;">
-        Tu tiempo de <strong id="succ-modal-time" style="color: #ff7b00; font-family: var(--font-mono);">--:--.---</strong> en <strong id="succ-modal-track" style="color: #ffffff;">--</strong> con <strong id="succ-modal-car" style="color: #ffffff;">--</strong> ha sido recibido con éxito en la cola de revisión técnica.
+        <span data-i18n="submit.modal_p1">Your time of</span> <strong id="succ-modal-time" style="color: #ff7b00; font-family: var(--font-mono);">--:--.---</strong> <span data-i18n="submit.modal_p2">on</span> <strong id="succ-modal-track" style="color: #ffffff;">--</strong> <span data-i18n="submit.modal_p3">with</span> <strong id="succ-modal-car" style="color: #ffffff;">--</strong> <span data-i18n="submit.modal_p4">has been successfully received in the technical review queue.</span>
       </p>
-      <div style="background: rgba(255, 255, 255, ); border: 1px solid rgba(255, 255, 255, ); border-radius: 12px; padding: 12px; margin-bottom: 16px; text-align: left;">
-        <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: #c084fc; margin-bottom: 4px;">🔬 REVISIÓN TÉCNICA DE COMISARIOS</div>
-        <p style="margin: 0; font-size: 11.5px; color: #94a3b8; line-height: 1.4;">Un comisario oficial verificará la integridad del video y la telemetría (tolerancia 50ms). Una vez validado, tu tiempo aparecerá automáticamente en la clasificación oficial.</p>
+      <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 12px; margin-bottom: 16px; text-align: left;">
+        <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: #f5a64a; margin-bottom: 4px;" data-i18n="submit.modal_review_title">🔬 STEWARDS TECHNICAL REVIEW</div>
+        <p style="margin: 0; font-size: 11.5px; color: #94a3b8; line-height: 1.4;" data-i18n="submit.modal_review_desc">An official steward will verify video integrity and telemetry (50ms tolerance). Once validated, your time will appear automatically on the official leaderboard.</p>
       </div>
       <div style="font-family: var(--font-mono); font-size: 11px; color: #64748b; margin-bottom: 20px;">
-        <span>ID DE SOLICITUD: </span><strong id="succ-modal-id" style="color: #ffffff;">SUB-XXXXX</strong>
+        <span data-i18n="submit.modal_id_label">SUBMISSION ID: </span><strong id="succ-modal-id" style="color: #ffffff;">SUB-XXXXX</strong>
       </div>
-      <button type="button" class="btn-submit-official btn-nfs-white-cta" onclick="closeSubmissionSuccessModal()" style="padding: 12px 20px; font-size: 13px;">
-        <span>ENTENDIDO</span>
+      <button type="button" class="dl-btn-lightning btn-submit-record-lightning" onclick="closeSubmissionSuccessModal()" style="padding: 12px 24px; font-size: 15px; width: 100%; justify-content: center;">
+        <span class="dl-bolt-icon">⚡</span>
+        <span data-i18n="submit.modal_ok">GOT IT</span>
       </button>
     </div>
   </div>
@@ -4334,15 +4336,15 @@
   <script src="assets/js/tournaments-data.js?v=20261027_v10"></script>
   <script src="assets/js/tuning-data.js?v=20261027_v10"></script>
   <script src="assets/js/members-data.js?v=20261027_v10"></script>
-  <script src="assets/js/i18n.js?v=20261206_v14"></script>
+  <script src="assets/js/i18n.js?v=20261217_v27"></script>
   <!-- Community & Telemetry Controller -->
-  <script src="assets/js/community-controller.js?v=20261211_v16"></script>
+  <script src="assets/js/community-controller.js?v=20261217_v27"></script>
   <!-- UI Interactions & Dynamic Glitch Effects -->
   <script src="assets/js/ui-interactions.js?v=20261027_v11"></script>
   <!-- Verified Leaderboard Video Overrides & Audit Guard -->
   <script src="assets/js/verified-video-overrides.js?v=20261215_v22"></script>
   <!-- Main Interactive & Firebase Sync Engine -->
-  <script src="assets/js/app-cloner.js?v=20261215_v22"></script>
+  <script src="assets/js/app-cloner.js?v=20261215_v26"></script>
   <!-- NFSMWO Web Controller -->
   <script src="assets/js/nfsmwo-controller.js?v=20261213_v18"></script>
 </body>

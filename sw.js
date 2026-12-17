@@ -1,5 +1,5 @@
 /* NFSMW Ranks Progressive Web App Service Worker */
-const CACHE_NAME = 'nfsmw-ranks-pwa-v12';
+const CACHE_NAME = 'nfsmw-ranks-pwa-v17';
 
 const APP_SHELL_ASSETS = [
   './',
@@ -11,15 +11,15 @@ const APP_SHELL_ASSETS = [
   './assets/css/uiverse-elements.css?v=20261213_v18',
   './assets/css/community.css?v=20261213_v18',
   './assets/css/ticket-theme.css?v=20261213_v18',
-  './assets/css/components.css?v=20261213_v19',
+  './assets/css/components.css?v=20261217_v27',
   './assets/css/nfsmwo-web.css?v=20261213_v18',
   './assets/js/firebase-config.js?v=20261027_v10',
   './assets/js/routes-data.js?v=20261027_v10',
-  './assets/js/i18n.js?v=20261206_v14',
-  './assets/js/community-controller.js?v=20261211_v16',
+  './assets/js/i18n.js?v=20261217_v27',
+  './assets/js/community-controller.js?v=20261217_v27',
   './assets/js/ui-interactions.js?v=20261027_v11',
   './assets/js/verified-video-overrides.js?v=20261215_v22',
-  './assets/js/app-cloner.js?v=20261215_v22',
+  './assets/js/app-cloner.js?v=20261215_v26',
   './assets/img/banners/BMW_M3_GTR_vinyl_color_4e1279ce.jpg',
   './assets/img/banners/Convertir_foto_BMW_a_horizontal_a6d9b906.jpg',
   './assets/img/cars/bmw-m3-gtr.jpg',
