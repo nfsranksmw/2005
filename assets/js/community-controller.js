@@ -65,13 +65,36 @@
     return String(str).toLowerCase().trim().replace(/[^a-z0-9_-]/g, '_');
   }
 
+  function refreshSubmitFormI18n() {
+    const select = document.getElementById('sub-route');
+    if (!select) return;
+    const isEs = (typeof window.getCurrentLanguage === 'function' && window.getCurrentLanguage() === 'es');
+    const firstOpt = select.querySelector('option[value=""]');
+    if (firstOpt) {
+      firstOpt.textContent = isEs
+        ? '-- Selecciona una de las 86 pistas oficiales --'
+        : '-- Select one of the 86 official tracks --';
+    }
+    select.querySelectorAll('optgroup').forEach(og => {
+      const count = og.querySelectorAll('option').length;
+      const type = og.dataset.routeGroup;
+      if (type === 'Circuito') og.label = `${isEs ? '🏁 Circuitos' : '🏁 Circuits'} (${count})`;
+      else if (type === 'Sprint') og.label = `⚡ Sprints (${count})`;
+      else if (type === 'Drag') og.label = `🔥 Drags (${count})`;
+    });
+  }
+
   function initSubmitRouteSelector() {
     const select = document.getElementById('sub-route');
     if (!select) return;
-    if (select.options && select.options.length > 5) return; // Already populated
+    if (select.options && select.options.length > 5) {
+      refreshSubmitFormI18n();
+      return; // Already populated
+    }
 
+    const isEs = (typeof window.getCurrentLanguage === 'function' && window.getCurrentLanguage() === 'es');
     const currentValue = select.value;
-    select.innerHTML = '<option value="">-- Selecciona una de las 86 pistas oficiales --</option>';
+    select.innerHTML = `<option value="" data-i18n="submit.opt_route_default">${isEs ? '-- Selecciona una de las 86 pistas oficiales --' : '-- Select one of the 86 official tracks --'}</option>`;
 
     const routes = typeof routesData !== 'undefined' ? routesData : (window.routesData || []);
     if (!routes || !routes.length) return;
@@ -80,8 +103,9 @@
     const sprintTracks = routes.filter(r => r.type === 'Sprint');
     const dragTracks = routes.filter(r => r.type === 'Drag');
 
-    const createGroup = (label, tracks) => {
+    const createGroup = (typeKey, label, tracks) => {
       const optgroup = document.createElement('optgroup');
+      optgroup.dataset.routeGroup = typeKey;
       optgroup.label = `${label} (${tracks.length})`;
       tracks.forEach(track => {
         const opt = document.createElement('option');
@@ -92,9 +116,9 @@
       return optgroup;
     };
 
-    if (circuitTracks.length) select.appendChild(createGroup('🏁 Circuitos', circuitTracks));
-    if (sprintTracks.length) select.appendChild(createGroup('⚡ Sprints', sprintTracks));
-    if (dragTracks.length) select.appendChild(createGroup('🔥 Drags', dragTracks));
+    if (circuitTracks.length) select.appendChild(createGroup('Circuito', isEs ? '🏁 Circuitos' : '🏁 Circuits', circuitTracks));
+    if (sprintTracks.length) select.appendChild(createGroup('Sprint', '⚡ Sprints', sprintTracks));
+    if (dragTracks.length) select.appendChild(createGroup('Drag', '🔥 Drags', dragTracks));
 
     if (currentValue) select.value = currentValue;
   }
@@ -105,6 +129,7 @@
     const btn = document.getElementById('btn-submit-time');
     const status = document.getElementById('sub-status');
     if (!btn || !status) return false;
+    const isEs = (typeof window.getCurrentLanguage === 'function' && window.getCurrentLanguage() === 'es');
 
     const driver = (document.getElementById('sub-driver')?.value || '').trim();
     const mode = (document.getElementById('sub-mode')?.value || 'Online').trim();
@@ -127,7 +152,9 @@
     if (declaredMs === null) {
       status.className = 'mt-4 font-headline-sm text-sm text-red-400 bg-red-950/40 p-3 rounded-xl border border-red-800/60';
       status.style.display = 'block';
-      status.innerText = '❌ Formato inválido en el Tiempo Logrado. Usa MM:SS.mmm (ej: 01:20.750).';
+      status.innerText = isEs
+        ? '❌ Formato inválido en el Tiempo Logrado. Usa MM:SS.mmm (ej: 01:20.750).'
+        : '❌ Invalid Time Achieved format. Use MM:SS.mmm (e.g. 01:20.750).';
       document.getElementById('sub-time')?.focus();
       return false;
     }
@@ -138,7 +165,9 @@
     if (!isYouTube && !isTwitch) {
       status.className = 'mt-4 font-headline-sm text-sm text-red-400 bg-red-950/40 p-3 rounded-xl border border-red-800/60';
       status.style.display = 'block';
-      status.innerText = '❌ Por favor introduce un enlace válido de YouTube o Twitch (ej: https://www.youtube.com/watch?v=...).';
+      status.innerText = isEs
+        ? '❌ Por favor introduce un enlace válido de YouTube o Twitch (ej: https://www.youtube.com/watch?v=...).'
+        : '❌ Please enter a valid YouTube or Twitch link (e.g. https://www.youtube.com/watch?v=...).';
       document.getElementById('sub-video')?.focus();
       return false;
     }
@@ -146,10 +175,12 @@
     // Loading UI
     btn.disabled = true;
     const originalBtnHtml = btn.innerHTML;
-    btn.innerHTML = `<span class="material-symbols-outlined text-[20px] animate-spin">sync</span><span>ENVIANDO A HOMOLOGACIÓN...</span>`;
+    btn.innerHTML = `<span class="dl-bolt-icon">⚡</span><span>${isEs ? 'ENVIANDO RÉCORD...' : 'SUBMITTING RECORD...'}</span>`;
     status.className = 'mt-4 font-headline-sm text-sm text-primary-container bg-primary-container/10 p-3 rounded-xl border border-primary-container/30';
     status.style.display = 'block';
-    status.innerText = 'Registrando récord en la cola de homologación oficial...';
+    status.innerText = isEs
+      ? 'Registrando récord en la cola de verificación oficial...'
+      : 'Submitting record to the official verification queue...';
 
     // Route type and Category Key
     const routes = typeof routesData !== 'undefined' ? routesData : (window.routesData || []);
@@ -193,12 +224,14 @@
         body: JSON.stringify(submissionData)
       });
 
-      if (!res.ok) throw new Error('Error de conexión con el servidor de homologación');
+      if (!res.ok) throw new Error(isEs ? 'Error de conexión con el servidor' : 'Server connection error');
 
       // Success feedback
       status.className = 'mt-4 font-headline-sm text-sm text-techgreen-400 bg-techgreen-500/10 p-3 rounded-xl border border-techgreen-500/30';
       status.style.display = 'block';
-      status.innerText = '✅ ¡RÉCORD ENVIADO CON ÉXITO! Entrará a revisión técnica por los comisarios.';
+      status.innerText = isEs
+        ? '✅ ¡RÉCORD ENVIADO CON ÉXITO! Entrará a revisión técnica por los comisarios.'
+        : '✅ RECORD SUBMITTED SUCCESSFULLY! It is now queued for technical steward review.';
 
       // Open Success Modal
       openSubmissionSuccessModal(submissionData);
@@ -214,7 +247,9 @@
       console.error('Error submitting time:', err);
       status.className = 'mt-4 font-headline-sm text-sm text-red-400 bg-red-950/40 p-3 rounded-xl border border-red-800/60';
       status.style.display = 'block';
-      status.innerText = '❌ Error al conectar con Firebase. Por favor revisa tu conexión a Internet e inténtalo de nuevo.';
+      status.innerText = isEs
+        ? '❌ Error al conectar con Firebase. Por favor revisa tu conexión a Internet e inténtalo de nuevo.'
+        : '❌ Error connecting to Firebase. Please check your internet connection and try again.';
     } finally {
       btn.disabled = false;
       btn.innerHTML = originalBtnHtml;
@@ -960,6 +995,7 @@
   // ==========================================
 
   window.handleTimeSubmit = handleTimeSubmit;
+  window.refreshSubmitFormI18n = refreshSubmitFormI18n;
   window.initSubmitRouteSelector = initSubmitRouteSelector;
   window.openSubmissionSuccessModal = openSubmissionSuccessModal;
   window.closeSubmissionSuccessModal = closeSubmissionSuccessModal;

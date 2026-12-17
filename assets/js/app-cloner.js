@@ -3989,8 +3989,16 @@ document.addEventListener("DOMContentLoaded", () => {
     15: "assets/img/drivers/driver-15-skyhigh.svg"
   };
 
+  function resolveAssetUrl(relPath) {
+    if (!relPath || /^(https?:|data:|\/)/i.test(relPath)) return relPath;
+    if (typeof window !== "undefined" && window.location && window.location.protocol !== "file:") {
+      return getAppBasePath() + "/" + relPath.replace(/^\/+/, "");
+    }
+    return relPath;
+  }
+
   function getDriverAvatar(driverOrRank) {
-    if (!driverOrRank) return "assets/img/drivers/driver-01-zimanx.svg";
+    if (!driverOrRank) return resolveAssetUrl("assets/img/drivers/driver-01-zimanx.svg");
     let rank = null;
     let explicitAvatar = null;
     if (typeof driverOrRank === "number" || /^\d+$/.test(String(driverOrRank).trim())) {
@@ -4006,12 +4014,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
     if (explicitAvatar && !explicitAvatar.includes("nfsranksmwlogo") && !explicitAvatar.includes("logo.svg") && !explicitAvatar.includes("logo-badge")) {
-      return explicitAvatar;
+      return resolveAssetUrl(explicitAvatar);
     }
     if (rank && DRIVER_UNIQUE_AVATARS[rank]) {
-      return DRIVER_UNIQUE_AVATARS[rank];
+      return resolveAssetUrl(DRIVER_UNIQUE_AVATARS[rank]);
     }
-    return "assets/img/drivers/driver-01-zimanx.svg";
+    return resolveAssetUrl("assets/img/drivers/driver-01-zimanx.svg");
   }
 
   function findBlacklistDriver(identifier, driversPool) {
@@ -6265,20 +6273,21 @@ document.addEventListener("DOMContentLoaded", () => {
         const rankNum = idx + 1;
         const cleanName = String(p.alias || p.name || "").replace(/™/g, "").trim();
         return `
-          <div class="nfs-group-pilot-row" data-open-pilot="${escapeHtml(cleanName)}">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <span class="nfs-rank-pill ${rankNum <= 3 ? "rank-" + rankNum : ""}" style="width: 28px; height: 28px;">#${rankNum}</span>
-              <img src="${escapeHtml(getDriverAvatar(p))}" alt="${escapeHtml(p.name)}" style="width: 34px; height: 34px; border-radius: 8px; object-fit: cover;" loading="lazy" />
-              <div>
-                <div style="font-size: 13.5px; font-weight: 800; color: #fff;">
-                  ${escapeHtml(p.name)} <span style="color: #ffae00; font-size: 11px;">"${escapeHtml(p.alias || p.name)}"</span>
+          <div class="nfs-group-pilot-row reg-pilot-ranked-row" data-open-pilot="${escapeHtml(cleanName)}">
+            <div class="reg-pilot-left">
+              <span class="nfs-rank-pill ${rankNum <= 3 ? "rank-" + rankNum : ""}">#${String(rankNum).padStart(2, "0")}</span>
+              <img src="${escapeHtml(getDriverAvatar(p))}" alt="${escapeHtml(p.name)}" class="reg-pilot-avatar" loading="lazy" />
+              <div class="reg-pilot-info">
+                <div class="reg-pilot-name-row">
+                  <span class="reg-pilot-name">${escapeHtml(p.name)}</span>
+                  <span class="reg-pilot-alias">"${escapeHtml(p.alias || p.name)}"</span>
                 </div>
-                <div style="font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary);">
+                <div class="reg-pilot-meta">
                   ${escapeHtml(p.car)} &bull; ${escapeHtml(p.specialty || "Polivalente")}
                 </div>
               </div>
             </div>
-            <span class="creator-slug">${escapeHtml(p.schedule || "20:00 GMT")}</span>
+            <span class="creator-slug reg-pilot-schedule">${escapeHtml(p.schedule || "20:00 GMT")}</span>
           </div>
         `;
       })
@@ -6401,23 +6410,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!heroEl) return;
 
     heroEl.innerHTML = `
-      <div class="nfs-torneo-controls-card" style="display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden;">
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
-          <div>
-            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px;">
-              <span class="info-card-badge" style="background: rgba(255, 184, 0, 0.2); color: #ffb800; border: 1px solid rgba(255, 184, 0, 0.4);">${escapeHtml(t.edition)}</span>
-              <span class="creator-slug" style="font-size: 11px;">${escapeHtml(t.date)}</span>
+      <div class="nfs-torneo-controls-card past-ranked-hero-card">
+        <div class="past-ranked-hero-inner">
+          <div class="past-ranked-hero-copy">
+            <div class="past-ranked-badges-row">
+              <span class="info-card-badge past-edition-badge">${escapeHtml(t.edition)}</span>
+              <span class="creator-slug past-meta-chip">${escapeHtml(t.date)}</span>
               <span class="nfs-type-pill type-circuito">${escapeHtml(t.category)}</span>
               <span class="nfs-district-tag">${escapeHtml(t.format)}</span>
             </div>
-            <h2 style="font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.01em;">${escapeHtml(t.title)}</h2>
-            <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px; max-width: 820px; line-height: 1.55;">
-              Organizado y disputado bajo las normas oficiales de <strong>${escapeHtml(t.platform)}</strong>. ${t.hosts ? `Coordinación y arbitraje: <span style="color: #ffb800; font-weight: 700;">${escapeHtml(t.hosts)}</span>.` : ""}
+            <h2 class="past-ranked-title">${escapeHtml(t.title)}</h2>
+            <p class="past-ranked-desc">
+              Organizado y disputado bajo las normas oficiales de <strong>${escapeHtml(t.platform)}</strong>. ${t.hosts ? `Coordinación y arbitraje: <span class="past-ranked-hosts">${escapeHtml(t.hosts)}</span>.` : ""}
             </p>
           </div>
-          <div style="flex-shrink: 0;">
-            <a href="${escapeHtml(t.challongeUrl)}" target="_blank" rel="noopener noreferrer" class="filter-pill-btn mw-tac-btn mw-tac-btn--silver is-active" data-text="Ver Bracket en Challonge ↗" style="text-decoration: none;">
-              <span class="mw-tac-label">Ver Bracket en Challonge ↗</span>
+          <div class="past-ranked-hero-cta">
+            <a href="${escapeHtml(t.challongeUrl)}" target="_blank" rel="noopener noreferrer" class="hof-profile-cta-primary past-challonge-btn" style="text-decoration: none;">
+              <span>Ver Bracket en Challonge</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -6430,24 +6440,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!statsEl || !t.stats) return;
 
     statsEl.innerHTML = `
-      <div class="nfs-kpi-card kpi-purple">
+      <div class="nfs-kpi-card past-kpi-card">
         <div class="nfs-kpi-label">TOTAL PILOTOS</div>
-        <div class="nfs-kpi-value">${t.stats.totalPilots} Participantes</div>
+        <div class="nfs-kpi-value">${t.stats.totalPilots} <span class="past-kpi-unit">Participantes</span></div>
         <div class="nfs-kpi-meta">Parrilla Verificada Challonge</div>
       </div>
-      <div class="nfs-kpi-card kpi-orange">
+      <div class="nfs-kpi-card past-kpi-card">
         <div class="nfs-kpi-label">MATCHES DISPUTADOS</div>
-        <div class="nfs-kpi-value">${t.stats.totalMatches} Enfrentamientos</div>
+        <div class="nfs-kpi-value">${t.stats.totalMatches} <span class="past-kpi-unit">Duelos</span></div>
         <div class="nfs-kpi-meta">Doble Eliminación Directa</div>
       </div>
-      <div class="nfs-kpi-card kpi-gold">
+      <div class="nfs-kpi-card past-kpi-card is-champion">
         <div class="nfs-kpi-label">CAMPEÓN DEL TORNEO</div>
-        <div class="nfs-kpi-value" style="color: #fde047;">🥇 ${escapeHtml(t.stats.champion)}</div>
+        <div class="nfs-kpi-value past-winner-highlight">🥇 ${escapeHtml(t.stats.champion)}</div>
         <div class="nfs-kpi-meta">1er Lugar Oficial Homologado</div>
       </div>
-      <div class="nfs-kpi-card kpi-white">
+      <div class="nfs-kpi-card past-kpi-card is-runnerup">
         <div class="nfs-kpi-label">SUBCAMPEÓN</div>
-        <div class="nfs-kpi-value" style="color: #38bdf8;">🥈 ${escapeHtml(t.stats.runnerUp)}</div>
+        <div class="nfs-kpi-value past-runner-highlight">🥈 ${escapeHtml(t.stats.runnerUp)}</div>
         <div class="nfs-kpi-meta">2do Lugar Oficial Homologado</div>
       </div>
     `;
@@ -6460,27 +6470,27 @@ document.addEventListener("DOMContentLoaded", () => {
     let html = "";
     t.bracketSections.forEach((sec) => {
       html += `
-        <div class="nfs-torneo-controls-card" style="margin-bottom: 20px;">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px;">
-            <h3 style="font-size: 16px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px;">
+        <div class="nfs-torneo-controls-card past-bracket-section-card">
+          <div class="past-bracket-section-head">
+            <h3 class="past-bracket-section-title">
               <span>🌳</span>
               <span>${escapeHtml(sec.sectionTitle)}</span>
             </h3>
-            <span class="creator-slug" style="font-size: 10px;">
+            <span class="creator-slug past-rounds-pill">
               ${sec.rounds.length} Rondas
             </span>
           </div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+          <div class="past-bracket-rounds-grid">
       `;
 
       sec.rounds.forEach((round, rIdx) => {
         html += `
-          <div style="background: rgba(14, 16, 22, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px;">
-            <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: #ffb800; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 6px; display: flex; align-items: center; justify-content: space-between;">
+          <div class="past-bracket-round-col">
+            <div class="past-bracket-round-head">
               <span>R${rIdx + 1}: ${escapeHtml(round.roundName)}</span>
-              <span style="color: var(--text-muted); font-size: 9.5px;">${round.matches.length} Match(es)</span>
+              <span class="past-bracket-round-count">${round.matches.length} Match(es)</span>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="past-bracket-matches-list">
         `;
 
         round.matches.forEach((m) => {
@@ -6489,26 +6499,26 @@ document.addEventListener("DOMContentLoaded", () => {
           const isFinal = sec.sectionId === "finals";
 
           html += `
-            <div style="background: rgba(22, 25, 34, 0.85); border: 1px solid ${isFinal ? "rgba(255, 184, 0, 0.5)" : "rgba(255, 255, 255, 0.08)"}; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; ${isFinal ? "box-shadow: 0 0 16px rgba(255, 184, 0, 0.2);" : ""}">
-              <div style="display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 9.5px; color: var(--text-muted);">
+            <div class="past-match-card ${isFinal ? "is-grand-final" : ""}">
+              <div class="past-match-meta">
                 <span>MATCH #${m.id}</span>
-                ${isFinal ? '<span style="color: #ffb800; font-weight: 800;">👑 GRAN FINAL</span>' : ""}
+                ${isFinal ? '<span class="past-final-tag">👑 GRAN FINAL</span>' : ""}
               </div>
-              <div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; border-radius: 6px; background: ${p1Win ? "rgba(255, 184, 0, 0.15)" : "transparent"}; font-family: var(--font-mono); font-size: 11px; font-weight: ${p1Win ? "800" : "500"}; color: ${p1Win ? "#fff" : "var(--text-secondary)"};">
-                <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
-                  <span style="color: var(--text-muted); font-size: 10px;">#${m.p1.seed}</span>
-                  <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(m.p1.name)}</span>
-                  ${p1Win ? '<span style="color: #ffb800; font-weight: 800;">✓</span>' : ""}
+              <div class="past-match-row ${p1Win ? "is-winner" : ""}">
+                <div class="past-match-player">
+                  <span class="past-match-seed">#${m.p1.seed}</span>
+                  <span class="past-match-name" title="${escapeHtml(m.p1.name)}">${escapeHtml(m.p1.name)}</span>
+                  ${p1Win ? '<span class="past-match-win-check" aria-label="Ganador">✓</span>' : ""}
                 </div>
-                <span style="font-weight: 800; color: ${p1Win ? "#ffb800" : "var(--text-muted)"};">${m.p1.score}</span>
+                <span class="past-match-score">${m.p1.score}</span>
               </div>
-              <div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; border-radius: 6px; background: ${p2Win ? "rgba(255, 184, 0, 0.15)" : "transparent"}; font-family: var(--font-mono); font-size: 11px; font-weight: ${p2Win ? "800" : "500"}; color: ${p2Win ? "#fff" : "var(--text-secondary)"};">
-                <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
-                  <span style="color: var(--text-muted); font-size: 10px;">#${m.p2.seed}</span>
-                  <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(m.p2.name)}</span>
-                  ${p2Win ? '<span style="color: #ffb800; font-weight: 800;">✓</span>' : ""}
+              <div class="past-match-row ${p2Win ? "is-winner" : ""}">
+                <div class="past-match-player">
+                  <span class="past-match-seed">#${m.p2.seed}</span>
+                  <span class="past-match-name" title="${escapeHtml(m.p2.name)}">${escapeHtml(m.p2.name)}</span>
+                  ${p2Win ? '<span class="past-match-win-check" aria-label="Ganador">✓</span>' : ""}
                 </div>
-                <span style="font-weight: 800; color: ${p2Win ? "#ffb800" : "var(--text-muted)"};">${m.p2.score}</span>
+                <span class="past-match-score">${m.p2.score}</span>
               </div>
             </div>
           `;
@@ -6535,22 +6545,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     container.innerHTML = t.podium
       .map((item) => {
-        let cardClass = "kpi-purple";
-        if (item.place === 1) cardClass = "kpi-gold";
-        else if (item.place === 2) cardClass = "kpi-white";
-        else if (item.place === 3) cardClass = "kpi-orange";
+        const tierClass = item.place === 1 ? "is-place-1" : item.place === 2 ? "is-place-2" : item.place === 3 ? "is-place-3" : "";
 
         return `
-          <div class="nfs-kpi-card ${cardClass}" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="nfs-kpi-card past-podium-card ${tierClass}">
             <div>
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-                <span class="info-card-badge" style="font-size: 10.5px;">${item.medal} ${escapeHtml(item.rankName)}</span>
-                <span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted);">Seed #${item.seed}</span>
+              <div class="past-podium-top">
+                <span class="info-card-badge past-podium-badge">${item.medal} ${escapeHtml(item.rankName)}</span>
+                <span class="past-podium-seed">Seed #${item.seed}</span>
               </div>
-              <h3 style="font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 6px;">${escapeHtml(item.name)}</h3>
-              <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">${escapeHtml(item.note)}</p>
+              <h3 class="past-podium-winner-name">${escapeHtml(item.name)}</h3>
+              <p class="past-podium-note">${escapeHtml(item.note)}</p>
             </div>
-            <div style="margin-top: 14px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); text-transform: uppercase;">
+            <div class="past-podium-foot">
               ${escapeHtml(t.shortTitle)}
             </div>
           </div>
@@ -6566,11 +6573,11 @@ document.addEventListener("DOMContentLoaded", () => {
     tbody.innerHTML = t.participants
       .map((p) => {
         return `
-          <tr>
-            <td style="text-align: center; font-family: var(--font-mono); font-weight: 800; color: #ffb800;">#${p.seed}</td>
-            <td style="font-weight: 700; color: #fff;">${escapeHtml(p.name)}</td>
-            <td style="font-family: var(--font-mono); font-size: 12px; color: #38bdf8;">${escapeHtml(p.finalPos)}</td>
-            <td style="text-align: right;"><span class="creator-slug" style="font-size: 10.5px;">Verificado Challonge</span></td>
+          <tr class="past-roster-row">
+            <td style="text-align: center;"><span class="nfs-cyber-rank-num rank-rest">#${p.seed}</span></td>
+            <td class="past-roster-driver-name">${escapeHtml(p.name)}</td>
+            <td class="past-roster-final-pos">${escapeHtml(p.finalPos)}</td>
+            <td style="text-align: right;"><span class="creator-slug past-verified-chip">Verificado Challonge</span></td>
           </tr>
         `;
       })
